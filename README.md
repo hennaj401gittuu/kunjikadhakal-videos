@@ -87,3 +87,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 - chars.py: new shoes 'socks_dark', 'socks_grey', 'barefoot'; spec flag camera=True (DSLR on neck strap); props 'tea', 'camera'; `bag` now optional on kurta; guest specs SARASWATHI, KUNJAMMA, SHIBU, ANU, BABU. ARJUN/MEENU unchanged.
 - Voices: tempo raised ~7% vs ep 1 to fit 8:00-8:30 (N 147 Hz, A 139 Hz, M 225 Hz measured). First draft was 9:47 — trimmed to 8:17.
 - Path gotcha: import script.py from det2 BEFORE det is on sys.path (bgs2 appends det, never inserts at 0).
+
+## Light-switch logic riddle (9:16, added 29 Nov 2026, Kandupidi run B)
+- `pz/riddle_switch.py` (+ `switch_verify.py` brute force: impossible by sight alone, needs the bulb's heat): 3 switches outside a closed windowless room, 1 old yellow bulb, enter once (ANSWER never shown: 1 on 10 min then off, 2 on; lit=2, warm=1, cold=3). New art: `bulb()` (on/off glow, '?'), `switch()` (toggle ON/OFF, numbered badge), `panel()`, `cell_outside()` (brick cell front with iron door + paper sign), `cell_inside()` (cutaway room with cot + closed door), `eye_no()` (NO WINDOW icon). LED clock counts down from 10:00 through the Short. `python3 riddle_switch.py stills|render`.

@@ -77,3 +77,13 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Hat logic riddle (9:16, added 28 Nov 2026, Kandupidi run C)
 - `pz/riddle_hats.py` (+ `hats_verify.py` brute-force check): 3 prisoners in a line facing a wall, 5 hats (3 white/2 black), "I don't know" x2 then "I KNOW!" (ANSWER: white, never shown). Reuses riddle_bridge.py art (sky, wall, led, prisoner, paper, dashed_arrow, thought). New: `hat()` top hat on a suspect() head (hidden '?' / W / B), `wall_slab()` vertical WALL, hat table, SEES 2/1/0 eye-line arrows, spotlight answer beats, LED 10:00 clock counting down through the whole Short, end card "Type ANSWER in the comments!" + Follow (no channel name). `python3 riddle_hats.py stills|render`.
+
+## Temple-festival whodunit (9:16, added 29 Nov 2026, Kandupidi run A)
+- `pz/case_pooram.py`: 1 TRUTH case. New wd.py `flat()` location 'pooram' (Kerala temple with tiered copper roofs, glowing lamp tower, caparisoned elephant with golden nettipattam + red umbrella, TEMPLE OFFICE with red window, festoon bulbs). ANSWER: Gopalan.
+
+## Detective Arjun episode 2: Who Stole the Wedding Gold? (16:9 long, added 29 Nov 2026) — `detective2/`
+- Run from /home/claude/det2 with episode-1 files in /home/claude/det (chars.py, bgs.py). `bgs2.py` registers new cached backgrounds into bgs.BUILDERS: 'thar' / 'thar_dark' (Thrissur tharavadu in rain, wedding pandal with serial bulbs, neighbours' lit houses), 'room' / 'room_dark' (bride's room: window showing neighbours, dressing table, bed), 'view' (night through the window), 'dining' (sadya hall, lights on), 'verandah'.
+- `ep2.py` = generic episode engine (same shot system as ep.py, but self-contained): dynamic props almirah(open/shut), wall_clock(crooked, dust-free patch, key), powder spill + sock print, gold_chain, umbrella, police_jeep, rain overlay + rain/thunder audio. Cards: view (LIGHTS ON markers), MAIN SWITCH lever, WHO SAW THE KEY (ticks/X), sole options (bare/chappal/sock/leather), front-door shoes, camera-back LCD photo with timestamp + FAKE ALIBI stamp, recap, camera-bag gold.
+- chars.py: new shoes 'socks_dark', 'socks_grey', 'barefoot'; spec flag camera=True (DSLR on neck strap); props 'tea', 'camera'; `bag` now optional on kurta; guest specs SARASWATHI, KUNJAMMA, SHIBU, ANU, BABU. ARJUN/MEENU unchanged.
+- Voices: tempo raised ~7% vs ep 1 to fit 8:00-8:30 (N 147 Hz, A 139 Hz, M 225 Hz measured). First draft was 9:47 — trimmed to 8:17.
+- Path gotcha: import script.py from det2 BEFORE det is on sys.path (bgs2 appends det, never inserts at 0).

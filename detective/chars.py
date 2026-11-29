@@ -70,6 +70,23 @@ JOSE = dict(name='JOSE', h=0.97, sex='m', skin='#c08a60', hair='#2a2622', hairst
             top='blazer', top_col='#2e2a52', shirt='#f2ead2', tie='#b8862a', bottom='trousers', bot_col='#24243a', shoe='leather_black',
             hat=None, glasses=None, build=1.05)
 
+# Episode 2 (The Wedding Gold) guests
+SARASWATHI = dict(name='SARASWATHI', h=0.84, sex='f', skin='#c48a5c', hair='#5a5450', hairstyle='bun', stache=None, beard=None,
+                  top='saree', top_col='#f2ead2', shirt='#c8302a', bottom='saree', bot_col='#f2ead2', border='#d8a83a', shoe='barefoot',
+                  hat=None, glasses=None, build=1.05)
+KUNJAMMA = dict(name='KUNJAMMA', h=0.81, sex='f', skin='#9a6440', hair='#7a7470', hairstyle='bun', stache=None, beard=None,
+                top='saree', top_col='#3a5a9a', shirt='#e8e0c8', bottom='saree', bot_col='#3a5a9a', border='#c83a3a', shoe='barefoot',
+                hat=None, glasses=None, build=1.1)
+SHIBU = dict(name='SHIBU', h=0.97, sex='m', skin='#bf8458', hair='#15110e', hairstyle='curly', stache='light', beard=None,
+             top='work', top_col='#2a2a32', shirt='#2a2a32', bottom='trousers', bot_col='#5a5a66', shoe='socks_dark',
+             hat=None, glasses=None, build=0.95, camera=True)
+ANU = dict(name='ANU', h=0.85, sex='f', skin='#d4a070', hair='#120e0c', hairstyle='bun', stache=None, beard=None,
+           top='kurta', top_col='#d8487a', shirt='#ffffff', bottom='churidar', bot_col='#f6d8e2', shoe='barefoot',
+           hat=None, glasses=None, build=0.88, dupatta='#ffd23f')
+BABU = dict(name='BABU', h=0.93, sex='m', skin='#9a6440', hair='#15110e', hairstyle='receding', stache='thick_grey', beard=None,
+            top='work', top_col='#2f7a4a', shirt='#2f7a4a', bottom='trousers', bot_col='#4a3a2a', shoe='socks_grey',
+            hat=None, glasses=None, build=1.1)
+
 # ------------------------------------------------------------------ geometry
 def geo(spec):
     h = 900*spec['h']; hh = h/7.4; f = spec['sex'] == 'f'; b = spec.get('build', 1.0)
@@ -145,6 +162,16 @@ def shoe(ctx, spec, x, y, hh, f, sd):
         ctx.set_source_rgba(*hexc('#c8a050')); ctx.set_line_width(2.5); ctx.stroke()
         for j in range(3): ctx.move_to(-f*L*0.1, -Hh*(1.7 - j*0.35)); ctx.line_to(f*L*0.1, -Hh*(1.6 - j*0.35))
         ctx.set_source_rgba(*hexc('#f2e2b0')); ctx.set_line_width(2.5); ctx.stroke()
+    elif k.startswith('socks'):
+        col = '#26262c' if k == 'socks_dark' else '#8a8a92'
+        ctx.move_to(-f*L*0.36, -Hh*1.6); ctx.line_to(f*L*0.1, -Hh*1.6); ctx.curve_to(f*L*0.15, -Hh*0.9, f*L*0.6, -Hh*0.95, f*L*0.62, -Hh*0.3)
+        ctx.curve_to(f*L*0.62, -Hh*0.05, f*L*0.5, 0, f*L*0.4, 0); ctx.line_to(-f*L*0.34, 0); ctx.curve_to(-f*L*0.42, -Hh*0.3, -f*L*0.4, -Hh*1.0, -f*L*0.36, -Hh*1.6); ctx.close_path()
+        shade(ctx, col, -L*0.4, L*0.6, 0.18, 0.25); ctx.fill_preserve(); outline(ctx, 2, 0.45)
+        for j in range(4): ctx.move_to(-f*L*0.34, -Hh*(1.5 - j*0.12)); ctx.line_to(f*L*0.08, -Hh*(1.5 - j*0.12))
+        ctx.set_source_rgba(1, 1, 1, 0.18); ctx.set_line_width(2); ctx.stroke()
+    elif k == 'barefoot':
+        ellipse(ctx, f*L*0.12, -Hh*0.42, L*0.46, Hh*0.42); shade(ctx, spec['skin'], -L*0.3, L*0.5); ctx.fill_preserve(); outline(ctx, 1.6, 0.35)
+        for j in range(4): ellipse(ctx, f*(L*0.46 + j*L*0.035), -Hh*0.3 + j*1.5, L*0.045, Hh*0.11); ctx.set_source_rgba(*hexc(dk(spec['skin'], 0.12))); ctx.fill()
     else:  # flat sandals (women)
         col = '#a8703a' if k == 'flat_sandal' else '#c08a50'
         ellipse(ctx, f*L*0.1, -Hh*0.5, L*0.44, Hh*0.45); shade(ctx, spec['skin'], -L*0.3, L*0.5); ctx.fill()
@@ -204,10 +231,11 @@ def torso(ctx, spec, g, pose, t):
             ctx.line_to(sd*sw*0.82, wy + hh*0.6); ctx.curve_to(sd*sw*0.85, sh + hh*1.2, sd*sw*0.8, sh + hh*0.5, sd*sw*0.75, sh + hh*0.05); ctx.close_path()
             vshade(ctx, dcol, sh, wy, 0.0, 0.15); ctx.fill_preserve(); outline(ctx, 1.8, 0.3)
         # sling bag strap + bag
-        ctx.move_to(-sw*0.6, sh - hh*0.02); ctx.line_to(hw*0.95, hy + hh*0.1); ctx.set_source_rgba(*hexc(dk(spec['bag'], 0.3))); ctx.set_line_width(hh*0.07); ctx.stroke()
-        rrect(ctx, hw*0.65, hy - hh*0.05, hh*0.62, hh*0.5, hh*0.1); shade(ctx, spec['bag'], hw*0.6, hw*0.6 + hh*0.62); ctx.fill_preserve(); outline(ctx, 2, 0.5)
-        ctx.move_to(hw*0.65, hy + hh*0.12); ctx.curve_to(hw*0.8, hy + hh*0.22, hw*0.65 + hh*0.5, hy + hh*0.22, hw*0.65 + hh*0.62, hy + hh*0.12)
-        ctx.set_source_rgba(*hexc(dk(spec['bag'], 0.25))); ctx.set_line_width(3); ctx.stroke()
+        if spec.get('bag'):
+          ctx.move_to(-sw*0.6, sh - hh*0.02); ctx.line_to(hw*0.95, hy + hh*0.1); ctx.set_source_rgba(*hexc(dk(spec['bag'], 0.3))); ctx.set_line_width(hh*0.07); ctx.stroke()
+          rrect(ctx, hw*0.65, hy - hh*0.05, hh*0.62, hh*0.5, hh*0.1); shade(ctx, spec['bag'], hw*0.6, hw*0.6 + hh*0.62); ctx.fill_preserve(); outline(ctx, 2, 0.5)
+          ctx.move_to(hw*0.65, hy + hh*0.12); ctx.curve_to(hw*0.8, hy + hh*0.22, hw*0.65 + hh*0.5, hy + hh*0.22, hw*0.65 + hh*0.62, hy + hh*0.12)
+          ctx.set_source_rgba(*hexc(dk(spec['bag'], 0.25))); ctx.set_line_width(3); ctx.stroke()
     elif top == 'blazer':
         bot = hy + hh*0.35
         body_path(bot, hw*1.02); shade(ctx, col, -sw, sw); ctx.fill_preserve(); outline(ctx, 2.6, 0.5)
@@ -339,6 +367,19 @@ def draw_prop(ctx, prop, x, y, hh, f, side, t):
         ctx.save(); ctx.translate(x, y - hh*0.2); ctx.rotate(0.12*f)
         ctx.rectangle(-hh*0.2, -hh*0.4, hh*0.4, hh*0.6); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill_preserve(); outline(ctx, 1.5, 0.4)
         for k in range(5): ctx.rectangle(-hh*0.14, -hh*0.32 + k*hh*0.1, hh*0.28, 2); ctx.set_source_rgba(0.2, 0.2, 0.2, 0.7); ctx.fill()
+        ctx.restore()
+    elif prop == 'tea':
+        ctx.save(); ctx.translate(x, y - hh*0.05)
+        rrect(ctx, -hh*0.45, -hh*0.05, hh*0.9, hh*0.08, hh*0.03); ctx.set_source_rgba(*hexc('#c0c4cc')); ctx.fill()
+        for k in (-1, 1):
+            ctx.move_to(k*hh*0.25 - hh*0.09, -hh*0.32); ctx.line_to(k*hh*0.25 + hh*0.09, -hh*0.32); ctx.line_to(k*hh*0.25 + hh*0.07, -hh*0.05); ctx.line_to(k*hh*0.25 - hh*0.07, -hh*0.05); ctx.close_path()
+            ctx.set_source_rgba(0.85, 0.9, 1, 0.5); ctx.fill(); ctx.rectangle(k*hh*0.25 - hh*0.075, -hh*0.24, hh*0.15, hh*0.19); ctx.set_source_rgba(*hexc('#b8742a', 0.9)); ctx.fill()
+        ctx.restore()
+    elif prop == 'camera':
+        ctx.save(); ctx.translate(x, y - hh*0.15)
+        rrect(ctx, -hh*0.35, -hh*0.2, hh*0.7, hh*0.42, hh*0.06); ctx.set_source_rgba(*hexc('#2a2a30')); ctx.fill_preserve(); outline(ctx, 1.5, 0.5)
+        ctx.arc(f*hh*0.05, 0, hh*0.15, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#0c0c10')); ctx.fill()
+        ctx.arc(f*hh*0.05, 0, hh*0.08, 0, 2*math.pi); ctx.set_source_rgba(0.25, 0.35, 0.6, 1); ctx.fill()
         ctx.restore()
     elif prop == 'cuff':
         ctx.arc(x, y - hh*0.05, hh*0.12, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#c0c4cc')); ctx.set_line_width(hh*0.05); ctx.stroke()
@@ -511,6 +552,19 @@ def head(ctx, spec, g, pose, t):
         ctx.arc(0, hc - ry*0.85, rx*0.16, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#d8a83a')); ctx.fill()
         ctx.move_to(-rx*1.0 + f*rx*0.3, hc - ry*0.4); ctx.line_to(f*rx*1.4, hc - ry*0.38); ctx.line_to(f*rx*1.1, hc - ry*0.5); ctx.close_path(); ctx.set_source_rgba(*hexc('#1a1a1a')); ctx.fill()
 
+def camera_strap(ctx, spec, g):
+    """photographer's DSLR hanging on a neck strap"""
+    hh, sh, sw, wy = g['hh'], g['sh'], g['sw'], g['wy']
+    cy = sh + hh*1.15
+    ctx.move_to(-hh*0.28, sh - hh*0.02); ctx.line_to(-hh*0.42, cy - hh*0.15); ctx.move_to(hh*0.28, sh - hh*0.02); ctx.line_to(hh*0.42, cy - hh*0.15)
+    ctx.set_source_rgba(*hexc('#141418')); ctx.set_line_width(hh*0.06); ctx.stroke()
+    rrect(ctx, -hh*0.5, cy - hh*0.22, hh*1.0, hh*0.55, hh*0.08); shade(ctx, '#2a2a30', -hh*0.5, hh*0.5); ctx.fill_preserve(); outline(ctx, 2, 0.5)
+    rrect(ctx, -hh*0.48, cy - hh*0.34, hh*0.3, hh*0.14, hh*0.03); ctx.set_source_rgba(*hexc('#2a2a30')); ctx.fill()
+    ctx.arc(hh*0.05, cy + hh*0.05, hh*0.22, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#0c0c10')); ctx.fill()
+    ctx.arc(hh*0.05, cy + hh*0.05, hh*0.13, 0, 2*math.pi); ctx.set_source_rgba(0.25, 0.35, 0.6, 1); ctx.fill()
+    ctx.arc(hh*0.0, cy, hh*0.05, 0, 2*math.pi); ctx.set_source_rgba(1, 1, 1, 0.6); ctx.fill()
+    ctx.rectangle(hh*0.28, cy - hh*0.16, hh*0.12, hh*0.07); ctx.set_source_rgba(*hexc('#d82a2a')); ctx.fill()
+
 def human(ctx, x, y, s, spec, pose=None, t=0.0, shadow=True):
     pose = dict(pose or {}); pose.setdefault('face', 1)
     g = geo(spec); hh = g['hh']
@@ -524,6 +578,7 @@ def human(ctx, x, y, s, spec, pose=None, t=0.0, shadow=True):
     legs(ctx, spec, g, pose, t)
     ctx.save(); ctx.translate(0, g['hy']*(1 - breathe));
     torso(ctx, spec, g, pose, t)
+    if spec.get('camera'): camera_strap(ctx, spec, g)
     if spec['bottom'] == 'mundu': mundu(ctx, spec, g, pose, t)
     arm(ctx, spec, g, -1, al, pose, t)
     arm(ctx, spec, g, 1, ar, pose, t)

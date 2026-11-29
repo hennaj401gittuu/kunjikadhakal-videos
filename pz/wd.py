@@ -489,6 +489,79 @@ def flat(ctx, t, s):
         ctx.move_to(ox+32, by-360); ctx.line_to(ox+32, by-440); ctx.set_source_rgba(1, 1, 1, 0.8); ctx.set_line_width(4); ctx.stroke()
         ctx.move_to(ox+32, by-440); ctx.line_to(ox+92, by-425 + 6*math.sin(t*5)); ctx.line_to(ox+32, by-405); ctx.close_path()
         ctx.set_source_rgba(*hexc('#e8283c')); ctx.fill()
+    if scene == 'pooram':
+        # temple festival night: Kerala temple with tiered copper roofs, glowing lamp tower, caparisoned elephant with umbrella, office with a red window
+        ctx.set_source_rgba(*hexc('#08101e')); ctx.rectangle(0, 1180, W, 40); ctx.fill()
+        for px in (40, 1000):
+            ctx.move_to(px, 1190); ctx.curve_to(px+10, 1050, px+30, 980, px+40, 900); ctx.set_line_width(14); ctx.stroke()
+            for kk in range(6):
+                a = -math.pi/2 + (kk-2.5)*0.6 + 0.04*math.sin(t*2+kk); ctx.move_to(px+40, 900); ctx.line_to(px+40+math.cos(a)*110, 900+math.sin(a)*110+40); ctx.set_line_width(12); ctx.stroke()
+        # temple: white wall + two tiered sloping roofs
+        tx0, tx1 = 150, 930
+        ctx.rectangle(tx0, 1000, tx1-tx0, 220); fill_stroke(ctx, '#d8cdb6', 6)
+        for k in range(10):
+            rrect(ctx, tx0+20+k*76, 1040, 34, 150, 6); ctx.set_source_rgba(*hexc('#6b3a1e')); ctx.fill()
+        for (y0, y1, ins) in ((1000, 900, 0), (900, 790, 120)):
+            ctx.move_to(tx0-60+ins, y0); ctx.line_to(tx0+70+ins, y1); ctx.line_to(tx1-70-ins, y1); ctx.line_to(tx1+60-ins, y0); ctx.close_path()
+            g = cairo.LinearGradient(0, y1, 0, y0); g.add_color_stop_rgba(0, *hexc('#7a3a22')); g.add_color_stop_rgba(1, *hexc('#3a1a10'))
+            ctx.set_source(g); ctx.fill_preserve(); ctx.set_source_rgba(*hexc('#1a0a05')); ctx.set_line_width(5); ctx.stroke()
+            ctx.set_source_rgba(0, 0, 0, 0.3); ctx.set_line_width(3)
+            for j in range(1, 12): u = j/12; ctx.move_to(lerp(tx0-60+ins, tx1+60-ins, u), y0); ctx.line_to(lerp(tx0+70+ins, tx1-70-ins, u), y1); ctx.stroke()
+        ctx.rectangle((tx0+tx1)/2-8, 720, 16, 70); ctx.set_source_rgba(*hexc('#e8b84a')); ctx.fill()
+        ctx.arc((tx0+tx1)/2, 715, 16, 0, 2*math.pi); ctx.fill()
+        # temple office window glowing red
+        a = 0.75 + 0.25*math.sin(t*6)
+        rrect(ctx, 700, 1060, 110, 80, 8); ctx.set_source_rgba(*hexc('#ff2a2a', a)); ctx.fill()
+        rg = cairo.RadialGradient(755, 1100, 10, 755, 1100, 280); rg.add_color_stop_rgba(0, 1, 0.1, 0.1, 0.45*a); rg.add_color_stop_rgba(1, 1, 0, 0, 0)
+        ctx.set_source(rg); ctx.paint()
+        rrect(ctx, 610, 940, 290, 60, 10); fill_stroke(ctx, '#1d2a5a', 4)
+        text(ctx, 'TEMPLE OFFICE', 755, 982, 32, '#ffd23f')
+        # lamp tower (deepastambham) with flickering flames
+        lx = 990
+        ctx.move_to(lx-40, 1220); ctx.line_to(lx-14, 760); ctx.line_to(lx+14, 760); ctx.line_to(lx+40, 1220); ctx.close_path(); fill_stroke(ctx, '#8a6a2a', 4)
+        for k in range(9):
+            y = 800 + k*48; hw = 26 + k*7
+            ctx.rectangle(lx-hw, y, hw*2, 8); ctx.set_source_rgba(*hexc('#c8a050')); ctx.fill()
+            for j in range(-2, 3):
+                fx = lx + j*hw/2.2; fl = 10 + 4*math.sin(t*12 + k*3 + j)
+                ctx.move_to(fx-6, y); ctx.curve_to(fx-6, y-fl, fx, y-fl-6, fx, y-fl-8); ctx.curve_to(fx, y-fl-6, fx+6, y-fl, fx+6, y); ctx.close_path()
+                ctx.set_source_rgba(1, 0.75, 0.2, 0.95); ctx.fill()
+        rg = cairo.RadialGradient(lx, 980, 20, lx, 980, 330); rg.add_color_stop_rgba(0, 1, 0.7, 0.2, 0.35); rg.add_color_stop_rgba(1, 1, 0.6, 0.1, 0)
+        ctx.set_source(rg); ctx.paint()
+        # ground
+        ctx.rectangle(0, 1220, W, H); g = cairo.LinearGradient(0, 1220, 0, H); g.add_color_stop_rgba(0, *hexc('#3a2a1e')); g.add_color_stop_rgba(1, *hexc('#120c08')); ctx.set_source(g); ctx.fill()
+        # caparisoned elephant (left foreground) with golden nettipattam and a red silk umbrella
+        ex, ey = 330, 1440
+        ctx.save(); ctx.translate(ex, ey)
+        ctx.set_source_rgba(0, 0, 0, 0.35); ctx.save(); ctx.scale(1, 0.18); ctx.arc(0, 330/0.18*0.18, 260, 0, 2*math.pi); ctx.restore(); ctx.fill()
+        for lxx in (-150, -60, 70, 160):
+            rrect(ctx, lxx-34, 60, 68, 270, 24); ctx.set_source_rgba(*hexc('#3e3a44')); ctx.fill()
+        ctx.save(); ctx.scale(1.25, 0.8); ctx.arc(0, 0, 210, 0, 2*math.pi); ctx.restore()
+        g = cairo.RadialGradient(-40, -80, 30, 0, 0, 280); g.add_color_stop_rgba(0, *hexc('#6a6672')); g.add_color_stop_rgba(1, *hexc('#2e2a34')); ctx.set_source(g); ctx.fill()
+        ctx.arc(250, -70, 110, 0, 2*math.pi); ctx.set_source(g); ctx.fill()
+        ctx.move_to(300, -10); ctx.curve_to(360, 80, 340, 200, 300, 280); ctx.curve_to(290, 300, 270, 290, 275, 270); ctx.curve_to(300, 190, 300, 100, 250, 20); ctx.close_path(); ctx.set_source_rgba(*hexc('#3e3a44')); ctx.fill()
+        ctx.move_to(240, 0); ctx.curve_to(270, 40, 300, 50, 320, 40); ctx.set_source_rgba(*hexc('#f2ead6')); ctx.set_line_width(12); ctx.stroke()
+        ctx.move_to(210, -170); ctx.line_to(300, -170); ctx.line_to(330, -40); ctx.line_to(255, 40); ctx.line_to(180, -40); ctx.close_path()
+        g2 = cairo.LinearGradient(180, -170, 330, 40); g2.add_color_stop_rgba(0, *hexc('#ffe08a')); g2.add_color_stop_rgba(1, *hexc('#b07a18')); ctx.set_source(g2); ctx.fill()
+        for k in range(5):
+            for j in range(k+1):
+                ctx.arc(225 + j*22 + (4-k)*11, -150 + k*36, 7, 0, 2*math.pi); ctx.set_source_rgba(1, 0.95, 0.6, 0.9); ctx.fill()
+        ctx.arc(225, -60, 9, 0, 2*math.pi); ctx.set_source_rgba(0.05, 0.05, 0.05, 1); ctx.fill()
+        rrect(ctx, -200, -220, 330, 60, 14); ctx.set_source_rgba(*hexc('#c2203a')); ctx.fill()
+        ctx.move_to(-40, -220); ctx.line_to(-40, -470); ctx.set_source_rgba(*hexc('#c8a050')); ctx.set_line_width(8); ctx.stroke()
+        ctx.move_to(-200, -450); ctx.curve_to(-120, -560, 40, -560, 120, -450); ctx.close_path()
+        g3 = cairo.LinearGradient(0, -560, 0, -450); g3.add_color_stop_rgba(0, *hexc('#ff4a5a')); g3.add_color_stop_rgba(1, *hexc('#9a0a1e')); ctx.set_source(g3); ctx.fill()
+        for k in range(9):
+            xx = -190 + k*38; ctx.arc(xx, -440 + 4*math.sin(t*3+k), 9, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#ffd23f')); ctx.fill()
+        ctx.restore()
+        # festoon bulbs
+        for k in range(22):
+            u = k/21; x = 20 + u*1040; y = 680 + 70*math.sin(u*math.pi)
+            on = (k + int(t*4)) % 3 != 0
+            ctx.arc(x, y, 9, 0, 2*math.pi); ctx.set_source_rgba(*(hexc(('#ffd23f', '#ff5a5a', '#5ad0ff')[k % 3], 1 if on else 0.35))); ctx.fill()
+        ctx.move_to(20, 680)
+        for k in range(61): u = k/60; ctx.line_to(20 + u*1040, 680 + 70*math.sin(u*math.pi))
+        ctx.set_source_rgba(1, 1, 1, 0.4); ctx.set_line_width(2); ctx.stroke()
     tape(ctx, 1640, -0.04, t)
 
 def lineup(ctx, t, s, sus, beat_t0):

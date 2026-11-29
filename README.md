@@ -90,3 +90,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Light-switch logic riddle (9:16, added 29 Nov 2026, Kandupidi run B)
 - `pz/riddle_switch.py` (+ `switch_verify.py` brute force: impossible by sight alone, needs the bulb's heat): 3 switches outside a closed windowless room, 1 old yellow bulb, enter once (ANSWER never shown: 1 on 10 min then off, 2 on; lit=2, warm=1, cold=3). New art: `bulb()` (on/off glow, '?'), `switch()` (toggle ON/OFF, numbered badge), `panel()`, `cell_outside()` (brick cell front with iron door + paper sign), `cell_inside()` (cutaway room with cot + closed door), `eye_no()` (NO WINDOW icon). LED clock counts down from 10:00 through the Short. `python3 riddle_switch.py stills|render`.
+
+## Swap-trick money Short (9:16, added 29 Nov 2026, Kandupidi run C)
+- `money/swap_short.py` (+ `ledger_swap.py`): money_short.py variant with goods instead of change: VASU BAKERY / MINI TEXTILES shop row, Vasu (striped shirt), customer in `shades()` dark glasses, Mini (saree). New `box()` props (cake ₹250 / halwa ₹500) with per-beat `items` specs ('shelf', holder key, or ('move', from, to, delay)), `walk` now a list (several characters can walk in/out in one beat), `paydelay`. End card says "Follow for more mysteries!" (no channel name). Voice ('male', 0.88, 1.27) measured 122.5 Hz. ANSWER: ₹250 (never shown).

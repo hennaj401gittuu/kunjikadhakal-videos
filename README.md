@@ -93,3 +93,13 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Swap-trick money Short (9:16, added 29 Nov 2026, Kandupidi run C)
 - `money/swap_short.py` (+ `ledger_swap.py`): money_short.py variant with goods instead of change: VASU BAKERY / MINI TEXTILES shop row, Vasu (striped shirt), customer in `shades()` dark glasses, Mini (saree). New `box()` props (cake ₹250 / halwa ₹500) with per-beat `items` specs ('shelf', holder key, or ('move', from, to, delay)), `walk` now a list (several characters can walk in/out in one beat), `paydelay`. End card says "Follow for more mysteries!" (no channel name). Voice ('male', 0.88, 1.27) measured 122.5 Hz. ANSWER: ₹250 (never shown).
+
+## Two-guards logic riddle (9:16, added 30 Nov 2026, Kandupidi run A)
+- `pz/riddle_guards.py` (+ `guards_verify.py` checks every world): two arched iron gates (FREEDOM / hungry LIONS with glowing eyes in the dark), two identical guards (one always truthful, one always lies), ONE question to ONE guard. New art: `gate()` (stone arch, sliding iron bars, inside 'free'/'lions'), `bricks()` prison wall with torches, `sign()` FREEDOM/LIONS paper signs with paw prints, `truth_tag()` ALWAYS TRUTH / ALWAYS LIES pills. ANSWER (never shown): ask either guard "Which gate would the OTHER guard say is freedom?" and take the other gate.
+
+## Hard Malayalam Riddles #2 (16:9 long, added 30 Nov 2026) — `riddles2/`
+- Run from /home/claude/riddles2 with riddles/ and detective/ copied to /home/claude. `rv2.py` is GENERATED: riddles/rv.py minus the #1 riddle functions + `rv2_new.py` (worlds, props, cards, shot table) — edit rv2_new.py and rebuild (see the assembler in this session's notes: drop a1..a6/a3_card/trip_state/draw_item/b_ans_t/shot from rv.py, insert rv2_new.py before the overlays section, point imports at script2). Beats can set `inbox=True` when the answer card draws its own green box.
+- `rbgs2.py` registers 'well' (Wayanad tharavadu yard, laterite well with pulley) and 'wellcut' (30 ft cross-section, FT px/ft) into rbgs.BUILDERS.
+- New props: chips `packet()`/`chip()`, `frog()`, steel measuring `can()` with oil window, `barrel()`, burning `wick()` (uneven, flames at lit ends), `matchbox()`, snake boat `chundan()`, `boat_grid()` (25 boats A1..E5 with eliminations).
+- Riddles: ages (Babu 40, son 10), Meenu's chips half+1 x3 = 14, frog 30 ft well day 28, 5 L/3 L oil = 4 L in 6 steps, two wicks = 45 min, 25 boats/5 lanes top 3 = 7 races. `verify2.py` checks all.
+- Voices: N ('male',1.05,1.09), A ('male',0.97,1.06), M ('female',0.92,1.06) — the 1.03 draft ran 9:00; at 1.09 plus 3 lines cut = 8:24.

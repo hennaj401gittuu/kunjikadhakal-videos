@@ -57,6 +57,24 @@ Only the +x side (right) and +y side (left) of things are visible, so put cut-aw
 
 Draw order is automatic (back to front); if something hides wrongly add `zi=<number>` (bigger = drawn later).
 
+## NEW HOUSE STYLE for Shorts (approved by the owner 1 Dec 2026) – FULLSCREEN + FAILURE CHAIN
+References the owner loves: "How a Log Becomes a Raft", "How a Nail Becomes an Airplane Rivet". Copy the METHOD, never
+their topics. example_failure_chain.py ("How a Clay Pot Becomes a Fridge") is the approved test: copy its setup.
+- `FULLSCREEN = True`: no floating block. The ground runs endlessly to a straight horizon with sky, sun and hazy hills;
+  the camera is low and close so the object being built fills most of the frame. Use a big ground,
+  e.g. `ground(-15, -15, 40, 40, style)`, and build around (5, 5).
+- `BACKDROP = [...]`: distant scenery (palms, dunes, huts, rocks, pines...) in world coords around (0,0), spread
+  about -12..12; it is drawn small along the horizon with parallax and never blows up when the camera zooms.
+  Near props on the build's ground get `bg=True` so the camera ignores them when framing.
+- `CAPTION_WORDS = 2` (1-3 word captions).
+- FAILURE CHAIN script: 6-10 "But... so you..." turns. EVERY failure has a physical cause you can picture ("the
+  ropes rub on the logs all day and snap one by one") and is SHOWN happening with `act()` before the fix pops in.
+- Titles: "YOU BUILD A" / "<THING>" or "HOW A <EVERYDAY THING>" / "BECOMES A <PRO THING>" (line 1 <= 16 chars).
+- 150-185 words, 55-66 s. Remove the mascot after the hook if he would block close-ups; bring him back to cheer at the end.
+- `act(id_or_ids, kind, dx, dy, dz, at, dur)`: move | fall | sink | shake | rock | fade an object already on screen.
+  The camera frames the start AND end of a move. `crack(pts)` draws a zig-zag crack.
+- Give labels/counters ids (`id="lbl"`, `id="cnt"`) and remove them, or they stay on screen.
+
 ## The formula (every video)
 1. Hook line: "You…"/"If you…" puts the viewer in the problem (beat 0, under 12 words, no greeting).
 2. Simple first fix → it isn't enough ("But…").

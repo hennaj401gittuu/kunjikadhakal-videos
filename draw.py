@@ -278,6 +278,45 @@ def draw_ground(cr, cam, o, t, alpha):
     stroke_path(cr, [P(x, y + d, 0), P(x + w, y + d, 0), P(x + w, y, 0)], shade(topc, 1.25), 3 * cam.zoom, alpha * 0.6)
 
 
+def draw_ground_full(cr, cam, o, t, alpha, hz=16, sky="#2F8FCB"):
+    """FULLSCREEN ground: an endless plane from a straight horizon to the bottom of the frame,
+    distant hazy hills, texture specks and atmospheric haze (no floating block)."""
+    topc, strata = GROUNDS.get(o["style"], GROUNDS["grass"])
+    hy = cam.oy - hz * cam.S * cam.sf * cam.zoom
+    hy = max(VH * 0.25, min(VH * 0.42, hy))
+    far = tuple((a + b) / 2 for a, b in zip(rgb(topc), rgb(sky)))
+    # distant hills (parallax with yaw)
+    rnd = random.Random(3)
+    off = cam.yaw * 14
+    for layer, (amp, col, sp) in enumerate([(70, far, 0.6), (45, tuple((a * 2 + b) / 3 for a, b in zip(rgb(topc), far)), 1.0)]):
+        cr.move_to(-50, hy + 5)
+        for xx in range(-50, VW + 60, 30):
+            yy = hy - amp * (0.55 + 0.45 * math.sin((xx + off * sp) / (180 + 60 * layer) + layer * 2)) * (0.7 + 0.3 * math.sin((xx + off * sp) / 77.0))
+            cr.line_to(xx, yy)
+        cr.line_to(VW + 60, hy + 5); cr.close_path()
+        cr.set_source_rgba(*col, alpha); cr.fill()
+    # ground plane
+    g = cairo.LinearGradient(0, hy, 0, VH)
+    g.add_color_stop_rgb(0, *tuple((a * 3 + b) / 4 for a, b in zip(rgb(topc), far)))
+    g.add_color_stop_rgb(0.35, *shade(topc, 1.0))
+    g.add_color_stop_rgb(1, *shade(topc, 0.92))
+    cr.rectangle(0, hy, VW, VH - hy); cr.set_source(g); cr.fill()
+    # texture specks on the plane (world-anchored so they move with the camera)
+    x, y, w, d = o["x"], o["y"], o["w"], o["d"]
+    rnd = random.Random(7)
+    for i in range(int(min(1400, w * d * 1.2))):
+        px, py = x + rnd.random() * w, y + rnd.random() * d
+        sx, sy = cam.P(px, py, 0)
+        if sy < hy + 8 or sy > VH + 20 or sx < -30 or sx > VW + 30:
+            continue
+        k = min(1.0, (sy - hy) / 260.0)
+        ellipse(cr, sx, sy, 7 * cam.zoom * (0.4 + 0.6 * k), 3 * cam.zoom * (0.4 + 0.6 * k), shade(topc, 0.88), alpha * 0.5 * k)
+    # haze just above the horizon
+    h = cairo.LinearGradient(0, hy - 90, 0, hy + 160)
+    h.add_color_stop_rgba(0, *far, 0); h.add_color_stop_rgba(0.4, *far, 0.55 * alpha); h.add_color_stop_rgba(1, *far, 0)
+    cr.rectangle(0, hy - 90, VW, 250); cr.set_source(h); cr.fill()
+
+
 def draw_patch(cr, cam, o, scene, t, alpha):
     g = scene.get(o.get("g") or "ground")
     if not g:
@@ -671,8 +710,13 @@ def draw_measure(cr, cam, o, alpha, grow=1.0):
     outlined_text(cr, o["text"], mx + side * 120, my, 72, fill=YEL, alpha=alpha, ow=12)
 
 
+SUN_Y = [None]
+
+
 def draw_sun(cr, t, alpha):
     x, y = (fx_(0.83), fy(0.29)) if not LONG else (fx_(0.72), fy(0.3))
+    if SUN_Y[0] is not None:
+        y = fy(SUN_Y[0])
     for k, r in enumerate((150, 115, 85)):
         circle(cr, x, y, r + math.sin(t * 1.2) * 4, "#FFE9A6" if k < 2 else "#FFD66B", alpha * (0.25 if k == 0 else 0.45 if k == 1 else 1))
 

@@ -149,6 +149,37 @@ def fx(kind, **kw):
     return _o("fx", fx=kind, id=kw.pop("id", f"fx_{kind}"), **kw)
 
 
+def act(target, kind="move", dx=0.0, dy=0.0, dz=0.0, at=0.3, dur=1.2, amp=0.12, freq=7.0, **kw):
+    """ANIMATE an object that is already on screen, during this beat (show the FAILURE happening).
+    kind: move  - slide by (dx,dy,dz) and stay there (logs drift apart, a wall slides, a boat floats away)
+          fall  - drop by dz (default -2.5) with gravity and fade out (nut falls off, a stone drops)
+          sink  - slowly go down by dz (default -0.6) (raft sits too low, house sinks into mud)
+          shake - wobble in place for dur (wind gusts, earthquake, loose knot)
+          rock  - roll/tilt side to side with growing swing (raft rolls over in waves)
+          fade  - disappear (melts, washes away)
+    at = seconds after the beat starts, dur = seconds. target = an object id or a list of ids."""
+    ids = [target] if isinstance(target, str) else list(target)
+    if kind == "fall" and not dz:
+        dz = -2.5
+    if kind == "sink" and not dz:
+        dz = -0.6
+    return {"kind": "act", "ids": ids, "akind": kind, "dx": dx, "dy": dy, "dz": dz, "at": at, "dur": dur,
+            "amp": amp, "freq": freq, "id": "_act"}
+
+
+def crack(pts, color="#2B1B10", width=5, **kw):
+    """Zig-zag crack line along 3D points (a weld cracks, ice cracks, a wall splits). Pops in like any object."""
+    out = []
+    for i, p in enumerate(pts):
+        out.append(p)
+        if i < len(pts) - 1:
+            q = pts[i + 1]
+            m = [(p[j] + q[j]) / 2 for j in range(3)]
+            m[2] += 0.12 if i % 2 == 0 else -0.12
+            out.append(tuple(m))
+    return _o("line3", pts=out, color=color, width=width, crack=True, **kw)
+
+
 def remove(*ids):
     return {"kind": "remove", "ids": list(ids), "id": "_rm"}
 

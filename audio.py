@@ -88,7 +88,18 @@ env = np.abs(voice)
 b2, a2 = butter(1, 4 / (SR / 2)); env = lfilter(b2, a2, env)
 env = env / (env.max() + 1e-6)
 duck = 1 - 0.55 * np.clip(env * 4, 0, 1)
-mix = voice * 1.0 + music * 0.16 * duck + sfx * 0.45
+# sound effects: quieter, softened (no harsh highs) and ducked under the narration so they never cover the voice.
+# Optional script setting SFX_LEVEL (default 0.2; was 0.45 before 1 Dec 2026, which the owner found too loud).
+SFX_LEVEL = 0.2
+for _ln in open("script.py").read().splitlines():
+    if _ln.replace(" ", "").startswith("SFX_LEVEL="):
+        try:
+            SFX_LEVEL = float(_ln.split("=", 1)[1].split("#")[0])
+        except ValueError:
+            pass
+b3, a3 = butter(2, 4500 / (SR / 2)); sfx = lfilter(b3, a3, sfx).astype(np.float32)
+sfx_duck = 1 - 0.6 * np.clip(env * 4, 0, 1)
+mix = voice * 1.0 + music * 0.16 * duck + sfx * SFX_LEVEL * sfx_duck
 fade = np.ones(N, np.float32); fl = int(0.6 * SR); fade[-fl:] = np.linspace(1, 0, fl)
 mix *= fade
 mix /= np.abs(mix).max() + 1e-6

@@ -1,0 +1,404 @@
+"""9:16 money-story Short (paper-cut Kerala shop row) for Kandupidi.
+Story: The Gold Chain Lodge (Guruvayur, Mohanan / Traveller / Sainaba). Answer verified in ledger_chain.py.
+python3 money_short.py stills | render"""
+import sys, math, os, random, subprocess, cairo
+sys.path.insert(0, '/home/claude/pz'); sys.path.insert(0, '/home/claude/money'); sys.path.insert(0, '/home/claude/ml')
+import money as M            # reuse paper-cut helpers (person, note, bubble, stamp, sign, clock5, paper)
+import wd
+wd.W, wd.H = 1080, 1920; M.W, M.H = 1080, 1920
+from wd import text, text_w, caption, pill, render_raw
+from pz import Timeline, clamp, prog, sprog, back, hexc, rrect, sfx2, SR, A, lerp
+import numpy as np, soundfile as sf
+paper, person, note, bubble, stamp, sign, clock5 = M.paper, M.person, M.note, M.bubble, M.stamp, M.sign, M.clock5
+W, H = 1080, 1920
+GROUND = 1180; BAND = 1200
+STORY = ('male', 0.88, 1.41)     # deeper warm storyteller (target ~110-125 Hz)
+OUT = '/home/claude/money/outs'; os.makedirs(OUT, exist_ok=True)
+NAME = 'KP_Gold_Chain_Lodge_Mini'
+
+# ------------------------------------------------------------------ background
+_bg = {}
+def street(night=False):
+    if night in _bg: return _bg[night]
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
+    g = cairo.LinearGradient(0, 0, 0, 900)
+    if night: g.add_color_stop_rgba(0, *hexc('#141a3c')); g.add_color_stop_rgba(1, *hexc('#3a3a6e'))
+    else: g.add_color_stop_rgba(0, *hexc('#f59a5e')); g.add_color_stop_rgba(1, *hexc('#fcd9a8'))
+    ctx.set_source(g); ctx.paint()
+    sx, sy = 800, 300
+    if night:
+        ctx.arc(sx, sy, 90, 0, 2*math.pi); paper(ctx, '#f4f1d8', 0, 0)
+        ctx.arc(sx+40, sy-25, 80, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#1d2350')); ctx.fill()
+        rnd = random.Random(4)
+        for k in range(60):
+            ctx.arc(rnd.uniform(0, W), rnd.uniform(0, 650), rnd.uniform(1.5, 3.5), 0, 2*math.pi); ctx.set_source_rgba(1, 1, 0.9, rnd.uniform(0.4, 0.9)); ctx.fill()
+    else:
+        ctx.arc(sx, sy, 170, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#fff3d6', 0.55)); ctx.fill()
+        ctx.arc(sx, sy, 125, 0, 2*math.pi); paper(ctx, '#fffaf0', 0, 0)
+    rnd = random.Random(7)
+    hc = (('#5fb3a7', '#3f978d', '#2b7a73') if not night else ('#2c4a5a', '#233e4e', '#1a3040'))
+    for k, (y0, col) in enumerate(((640, hc[0]), (700, hc[1]), (760, hc[2]))):
+        ctx.move_to(0, H); ph = rnd.uniform(0, 6)
+        for xx in range(0, W+40, 40): ctx.line_to(xx, y0 + 40*math.sin(xx/220 + ph + k))
+        ctx.line_to(W, H); ctx.close_path(); paper(ctx, col, 0, -6)
+    for px in (60, 1020):
+        ctx.set_source_rgba(*hexc('#2a5a3a' if not night else '#10261a')); ctx.set_line_width(14)
+        ctx.move_to(px, 800); ctx.curve_to(px+10, 700, px+20, 620, px+30, 540); ctx.stroke()
+        for kk in range(7):
+            a = -math.pi/2 + (kk-3)*0.5
+            ctx.move_to(px+30, 540); ctx.curve_to(px+30+math.cos(a)*70, 540+math.sin(a)*60, px+30+math.cos(a)*130, 540+math.sin(a)*80+30, px+30+math.cos(a)*150, 540+math.sin(a)*70+70)
+            ctx.set_line_width(10); ctx.stroke()
+    shops = (('MOHAN LODGE', 30, '#f6d48a'), ('SAINU JEWELLERS', 555, '#a8d8a0'))
+    for i, (nm, x0, col) in enumerate(shops):
+        w0 = 495; top = 540 + i*20
+        ctx.rectangle(x0, top, w0, GROUND - top); paper(ctx, col)
+        ctx.move_to(x0-20, top+10); ctx.line_to(x0+w0/2, top-70); ctx.line_to(x0+w0+20, top+10); ctx.close_path(); paper(ctx, '#b5452f')
+        rrect(ctx, x0+40, top+22, w0-80, 64, 10); paper(ctx, '#2b2622')
+        text(ctx, nm, x0+w0/2, top+68, 34, '#ffe9a8')
+        for k in range(7):
+            ctx.rectangle(x0+k*w0/7, top+96, w0/7, 22); ctx.set_source_rgba(*hexc('#ffffff' if k % 2 else '#d9483b')); ctx.fill()
+        rrect(ctx, x0+30, top+140, 130, GROUND-top-140, 8); paper(ctx, '#6b4428')
+        rrect(ctx, x0+w0-190, top+150, 150, 110, 8); paper(ctx, '#fff4dc' if not night else '#f7d36a')
+        ctx.set_source_rgba(0.4, 0.25, 0.1, 0.6); ctx.set_line_width(5); ctx.move_to(x0+w0-115, top+150); ctx.line_to(x0+w0-115, top+260); ctx.stroke()
+    ctx.rectangle(0, GROUND-6, W, 30); paper(ctx, '#c9a57a', 0, -4)
+    if night:
+        ctx.set_source_rgba(0.05, 0.06, 0.2, 0.45); ctx.rectangle(0, 0, W, BAND); ctx.fill()
+    ctx.move_to(0, BAND+12)
+    for xx in range(0, W+30, 30): ctx.line_to(xx, BAND + 8*math.sin(xx*0.37) + 4*math.sin(xx*1.3))
+    ctx.line_to(W, H); ctx.line_to(0, H); ctx.close_path(); paper(ctx, '#1e3a8a', 0, -6)
+    ctx.set_source_rgba(1, 1, 1, 0.04)
+    for k in range(250):
+        ctx.arc(rnd.uniform(0, W), rnd.uniform(BAND, H), rnd.uniform(1, 3), 0, 2*math.pi); ctx.fill()
+    _bg[night] = surf
+    return surf
+
+def clouds(ctx, t, night=False):
+    for i, (x0, y0, s) in enumerate(((100, 170, 0.8), (600, 120, 0.65), (900, 470, 0.7))):
+        x = (x0 + t*14*(1+i*0.3)) % (W+400) - 200
+        ctx.save(); ctx.translate(x, y0); ctx.scale(s, s)
+        for (dx, dy, r) in ((0, 0, 50), (55, -20, 60), (115, 0, 48), (60, 18, 50)): ctx.new_sub_path(); ctx.arc(dx, dy, r, 0, 2*math.pi)
+        paper(ctx, '#fff8ee' if not night else '#4a4f80', 5, 7); ctx.restore()
+
+# ------------------------------------------------------------------ props
+def cap(ctx, x, y, s, face, t):
+    bob = 3*math.sin(t*3 + x)
+    hx, hy = x, y + (bob - 430 - 40)*s
+    ctx.save(); ctx.translate(hx, hy); ctx.scale(s, s)
+    ctx.arc(0, 0, 66, math.pi, 2*math.pi); ctx.close_path(); paper(ctx, '#3a3a3a', 2, 3)
+    ctx.move_to(face*10, -2); ctx.line_to(face*110, 6); ctx.line_to(face*100, 18); ctx.line_to(-face*40, 10); ctx.close_path(); paper(ctx, '#262626', 2, 2)
+    ctx.restore()
+
+def sack(ctx, x, y, s=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    ctx.move_to(-70, 0); ctx.curve_to(-90, -80, -70, -150, -45, -165); ctx.line_to(45, -165); ctx.curve_to(70, -150, 90, -80, 70, 0); ctx.close_path(); paper(ctx, '#e9d8b0', 4, 5)
+    ctx.set_source_rgba(0.5, 0.35, 0.15, 1); ctx.set_line_width(7); ctx.move_to(-48, -158); ctx.line_to(48, -158); ctx.stroke()
+    for k in range(5): ctx.arc(-30+k*15, -178 - 6*math.sin(k), 9, 0, 2*math.pi); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+    text(ctx, 'RICE', 0, -60, 38, '#7a2a10'); text(ctx, '₹600', 0, -18, 30, '#2b2622')
+    ctx.restore()
+
+def bulb(ctx, x, y, p, t):
+    if p <= 0: return
+    ctx.save(); ctx.translate(x, y); sc = back(p); ctx.scale(sc, sc)
+    for k in range(12):
+        a = k*math.pi/6 + t*0.6; r0, r1 = 120, 165 + 12*math.sin(t*8+k)
+        ctx.move_to(math.cos(a)*r0, math.sin(a)*r0); ctx.line_to(math.cos(a)*r1, math.sin(a)*r1)
+        ctx.set_source_rgba(*hexc('#ffd23f')); ctx.set_line_width(12); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.stroke()
+    ctx.arc(0, -10, 95, 0, 2*math.pi); paper(ctx, '#ffe25a', 5, 6)
+    ctx.arc(-30, -40, 25, 0, 2*math.pi); ctx.set_source_rgba(1, 1, 1, 0.6); ctx.fill()
+    rrect(ctx, -45, 70, 90, 70, 12); paper(ctx, '#8a8a8a', 3, 3)
+    for k in range(3): ctx.rectangle(-45, 82+k*20, 90, 6); ctx.set_source_rgba(0.35, 0.35, 0.35, 1); ctx.fill()
+    ctx.restore()
+
+def bignote(ctx, x, y, p, t, mark=True):
+    if p <= 0: return
+    ctx.save(); ctx.translate(x, y); sc = back(p); ctx.scale(sc*2.4, sc*2.4); ctx.rotate(-0.06)
+    note(ctx, 0, 0, '₹1000', 1.0)
+    ctx.restore()
+    if mark:
+        mp = prog(t, 0, 1) if False else 1
+        ctx.save(); ctx.translate(x + 120, y + 55)
+        ctx.set_source_rgba(*hexc('#1a3fbf')); ctx.set_line_width(7); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(-28, 0); ctx.line_to(-6, 18); ctx.line_to(30, -22); ctx.stroke()   # little pen tick
+        ctx.restore()
+
+def circle_mark(ctx, x, y, p):
+    if p <= 0: return
+    ctx.save(); ctx.set_source_rgba(*hexc('#d9283b')); ctx.set_line_width(9)
+    ctx.arc(x, y, 70, -math.pi/2, -math.pi/2 + 2*math.pi*clamp(p)); ctx.stroke(); ctx.restore()
+
+def comment_box(ctx, y, s, t, t0):
+    rrect(ctx, 70, y, 940, 260, 26); paper(ctx, '#ffffff', 8, 10)
+    ctx.arc(150, y+75, 40, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#8fc7e8')); ctx.fill()
+    text(ctx, 'Add a comment...', 215, y+90, 38, '#9a9a9a', align='l')
+    n = int(clamp((t-t0-0.3)/1.2)*len(s)); word = s[:n]
+    text(ctx, word, 215, y+195, 70, '#2b2622', align='l')
+    if (t*2) % 1 < 0.6: ctx.rectangle(215 + text_w(ctx, word, 70) + 8 if word else 215, y+138, 7, 72); ctx.set_source_rgba(*hexc('#d9283b')); ctx.fill()
+
+def follow_btn(ctx, x, y, t, following=False):
+    pp = 1 + 0.07*math.sin(t*8)
+    ctx.save(); ctx.translate(x, y); ctx.scale(pp, pp); rrect(ctx, -250, -62, 500, 124, 62)
+    ctx.set_source_rgba(*hexc('#e62117' if not following else '#555555')); ctx.fill()
+    text(ctx, '+ FOLLOW' if not following else 'FOLLOWING', 0, 20, 58, '#ffffff'); ctx.restore()
+
+# ------------------------------------------------------------------ characters
+def stripes(ctx, x, y, s, t):
+    bob = 3*math.sin(t*3 + x)
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.translate(0, bob)
+    rrect(ctx, -70, -360, 140, 175, 40); ctx.clip()
+    for k in range(-4, 5): ctx.rectangle(-70 + k*34 + 12, -360, 12, 175); ctx.set_source_rgba(1, 1, 1, 0.45); ctx.fill()
+    ctx.restore()
+
+
+CH = {'K': ('Mohanan', '#2f6fd6', '#f4f1e8', False), 'C': ('Traveller', '#2fa86a', '#3a3a50', False), 'A': ('Sainaba', '#d23a7a', '#f2b632', True)}
+
+def link(ctx, x, y, vert, s=1.0, col='#f2c230', cut=False):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    if vert: ctx.scale(0.55, 1.0)
+    else: ctx.scale(1.0, 0.62)
+    ctx.arc(0, 0, 34, 0, 2*math.pi); ctx.restore()
+    ctx.set_source_rgba(0.35, 0.22, 0.02, 0.35); ctx.set_line_width(16*s); ctx.stroke_preserve()
+    ctx.set_source_rgba(*hexc(col)); ctx.set_line_width(11*s); ctx.stroke_preserve()
+    ctx.set_source_rgba(1, 0.97, 0.75, 0.8); ctx.set_line_width(3*s); ctx.stroke()
+    if cut:
+        ctx.set_source_rgba(*hexc('#d9283b')); ctx.set_line_width(5*s)
+        ctx.move_to(x-12*s, y-26*s); ctx.line_to(x+12*s, y-14*s); ctx.stroke()
+
+def chain(ctx, cx, cy, s, p=1.0, spread=0.0, nums=False):
+    """7 interlocking links, centred; spread>0 pulls every link apart (all cut)"""
+    if p <= 0: return
+    ctx.save(); ctx.translate(cx, cy); sc = back(p); ctx.scale(sc, sc)
+    step = 52*s + spread*55*s
+    for k in range(7):
+        x = (k-3)*step
+        link(ctx, x, 0, k % 2 == 1, s, cut=spread > 0.05)
+        if nums: text(ctx, str(k+1), x, 78*s, 34*s, '#2b2622')
+    ctx.restore()
+
+def scissors(ctx, x, y, p, t):
+    if p <= 0: return
+    ctx.save(); ctx.translate(x, y); sc = back(p); ctx.scale(sc, sc); ctx.rotate(-0.5 + 0.12*math.sin(t*10))
+    for sg in (-1, 1):
+        ctx.save(); ctx.rotate(sg*0.22)
+        ctx.move_to(0, 0); ctx.line_to(110, sg*-8); ctx.line_to(0, sg*-16); ctx.close_path(); paper(ctx, '#d8dde3', 2, 3)
+        ctx.arc(-40, sg*14, 22, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#d9283b')); ctx.set_line_width(10); ctx.stroke()
+        ctx.restore()
+    ctx.arc(0, 0, 6, 0, 2*math.pi); ctx.set_source_rgba(0.2, 0.2, 0.2, 1); ctx.fill()
+    ctx.restore()
+
+def moon_icons(ctx, x, y, n, p):
+    for k in range(n):
+        q = prog(p*n - k, 0, 1)
+        if q <= 0: continue
+        ctx.save(); ctx.translate(x + (k-(n-1)/2)*120, y); ctx.scale(back(q), back(q))
+        ctx.arc(0, 0, 44, 0, 2*math.pi); paper(ctx, '#1d2350', 3, 4)
+        ctx.arc(-4, 0, 26, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#f7e08a')); ctx.fill()
+        ctx.arc(8, -8, 22, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#1d2350')); ctx.fill()
+        text(ctx, str(k+1), 0, 90, 34, '#2b2622'); ctx.restore()
+
+def draw_chain(ctx, t, b):
+    c = b.get('chain')
+    if not c: return
+    kind = c[0]; t0 = b['t0']
+    if kind == 'big': chain(ctx, W/2, c[1], 1.9, prog(t, t0+0.2, 0.4), nums=len(c) > 2)
+    elif kind == 'hand':                       # small chain held near the traveller
+        chain(ctx, c[1], c[2], 0.75, 1.0)
+    elif kind == 'apart':
+        chain(ctx, W/2, c[1], 1.15, 1.0, spread=sprog(t, t0+0.6, 1.0))
+    elif kind == 'moons':
+        moon_icons(ctx, W/2, c[1], 7, prog(t, t0+0.2, 1.6))
+
+def pos_at(tl, i, t):
+    b = tl.beats[i]; cur = b.get('pos') or {}
+    prev = {}
+    for j in range(i-1, -1, -1):
+        if tl.beats[j].get('pos'): prev = tl.beats[j]['pos']; break
+    out = {}; walks = b.get('walk') or []
+    for k, x in cur.items():
+        if k in walks:
+            x0 = prev.get(k, 1300)
+            p = sprog(t, b['t0'] + b.get('walkdelay', {}).get(k, 0.0), 1.5)
+            out[k] = (lerp(x0, x, p), 0 < p < 1)
+        else: out[k] = (x, False)
+    return out
+
+S = 1.12
+def draw_people(ctx, t, b, ps, talker=None, arm_of=None):
+    xs = {k: v[0] for k, v in ps.items()}
+    for k in ('A', 'K', 'C'):
+        if k not in ps: continue
+        x, moving = ps[k]
+        if x > 1250: continue
+        nm, sh, lo, fem = CH[k]
+        others = [xs[o] for o in xs if o != k and xs[o] < 1250]
+        face = 1 if (not others or sum(others)/len(others) > x) else -1
+        if moving and k in (b.get('walk') or []):
+            face = 1 if (b['pos'][k] > x) else -1
+        y = GROUND - 10 - (abs(math.sin(t*12))*18 if moving else 0)
+        talk = abs(math.sin(t*13))*0.8 if (talker == k and b['t0'] < t < b['t1']) else 0
+        arm = clamp(prog(t, b['t0'], 0.4)) if arm_of == k else 0.0
+        person(ctx, x, y, S, sh, lo, fem, talk, arm, face, nm if b['sc'] in ('st', 'hook') and not moving else None, t)
+        if k == 'K': stripes(ctx, x, y, S, t)
+        if k == 'C': cap(ctx, x, y, S, face, t)
+
+def hand(ps, k):
+    x = ps[k][0]; return x, GROUND - 300*S
+
+
+BEATS = [
+ dict(id='h1', sc='hook', ml='നിങ്ങൾക്ക് ബുദ്ധിയുണ്ടോ? നമുക്ക് നോക്കാം!', en='Do you have *brains?* Let\'s *see!*', pos=dict(K=230, A=850)),
+ dict(id='s1', sc='st', ml='മോഹനന്റെ ലോഡ്ജിൽ, ഒരു യാത്രക്കാരൻ വന്നു. ബസ്സിൽ വെച്ച് പഴ്സ് പോയി.', en='A traveller comes to *Mohanan\'s lodge.* He lost his *purse* on the bus!', pos=dict(K=230, C=830), walk=['C'], bub=('C', 'PURSE GONE!', '#d9283b')),
+ dict(id='s2', sc='st', ml='കയ്യിൽ കുറച്ച് ചില്ലറ മാത്രം. പിന്നെ, ഏഴ് കണ്ണികളുള്ള ഒരു സ്വർണ്ണ ചെയിനും.', en='Only a little *cash,* and a *gold chain* with *7 links.*', pos=dict(K=230, C=830), chain=('big', 380, 'n')),
+ dict(id='s3', sc='st', ml='മോഹനൻ പറഞ്ഞു: ഒരു രാത്രിക്ക്, ഒരു കണ്ണി. എല്ലാ ദിവസവും രാവിലെ തരണം. മുൻകൂറും വേണ്ട, കടവും പറ്റില്ല!', en='Mohanan: "*1 link per night.* Pay *every morning.* No advance, no credit!"', pos=dict(K=230, C=830), bub=('K', '1 LINK = 1 NIGHT', '#1a3fbf')),
+ dict(id='s4', sc='st', ml='യാത്രക്കാരൻ, ഏഴ് രാത്രി താമസിക്കും.', en='The traveller will stay *7 nights.*', pos=dict(K=230, C=830), chain=('moons', 400)),
+ dict(id='s5', sc='st', ml='വേണമെങ്കിൽ, മോഹനൻ കണ്ണികൾ ബാക്കിയായി തിരിച്ചും കൊടുക്കും.', en='Mohanan can also *give links back* as change.', pos=dict(K=230, C=830), bub=('K', 'I CAN GIVE CHANGE', '#2b2622')),
+ dict(id='s6', sc='st', ml='കണ്ണി മുറിക്കാൻ, അടുത്ത കടയിലെ സൈനബ വേണം. ഒരു മുറിക്ക്, നൂറു രൂപ!', en='Cutting is done by jeweller *Sainaba:* *₹100 per cut!*', pos=dict(K=-300, C=330, A=850), walk=['C', 'A'], pay=('C', 'A', '₹100'), paydelay=1.6, sign='1 CUT = ₹100', scis=True),
+ dict(id='s7', sc='st', ml='മോഹനൻ ചിരിച്ചു: എല്ലാ കണ്ണിയും മുറിച്ചോളൂ! ആറ് മുറി, അറുനൂറ് രൂപ!', en='Mohanan laughs: "Cut them all! *6 cuts* = *₹600!*"', pos=dict(K=230, C=830), walk=['K', 'C'], chain=('apart', 430), stampit='₹600?!'),
+ dict(id='s8', sc='st', ml='യാത്രക്കാരൻ പറഞ്ഞു: അത്രയും പണം എന്റെ കയ്യിലില്ല! ഏറ്റവും കുറച്ച് മുറി മതി!', en='Traveller: "Too much! I want the *fewest cuts!*"', pos=dict(K=230, C=830), bub=('C', 'FEWEST CUTS!', '#d9283b')),
+ dict(id='q1', sc='q', ml='ഇനി ചോദ്യം.', en='Now the *question:*', pos=dict(K=230, C=830)),
+ dict(id='q2', sc='q', ml='ഏഴ് രാത്രിയും കൃത്യമായി കൊടുക്കാൻ, ഏറ്റവും കുറഞ്ഞത് എത്ര രൂപ സൈനബയ്ക്ക് കൊടുക്കണം?', en='What is the *least* he must pay *Sainaba?*', pos=dict(K=230, C=830), box=True),
+ dict(id='th', sc='think', ml='ഉത്തരം ആലോചിക്കൂ!', en='Think about the *answer...*', post=4.3),
+ dict(id='c1', sc='cta', ml='നിങ്ങളുടെ ഉത്തരം കമന്റിൽ ടൈപ്പ് ചെയ്യൂ!', en='Type *ANSWER* in the comments!'),
+ dict(id='c2', sc='share', ml='ബുദ്ധിമാനാണെന്ന് കരുതുന്ന കൂട്ടുകാരന് ഇത് അയച്ചു കൊടുക്കൂ!', en='Send this to your friend who thinks he is *smart!*', pos=dict(K=300, C=780)),
+ dict(id='c3', sc='follow', ml='കൂടുതൽ കടങ്കഥകൾക്കായി, ഫോളോ ചെയ്യൂ!', en='*Follow* for more mysteries!', post=1.4),
+]
+
+def draw_factory(tl):
+    def draw(ctx, t):
+        i = 0
+        for j, b in enumerate(tl.beats):
+            if t >= b['t0'] - 0.12: i = j
+        b = tl.beats[i]; t0, t1 = b['t0'], b['t1']; sc = b['sc']
+        z = 1.0 + 0.06*(1 - sprog(t, t0-0.12, 0.35)) + 0.015*prog(t, t0, t1-t0+0.5)
+        ctx.save(); ctx.translate(W/2, H*0.45); ctx.scale(z, z); ctx.translate(-W/2, -H*0.45)
+        ctx.set_source_surface(street(False)); ctx.paint(); clouds(ctx, t, False)
+        ps = pos_at(tl, i, t)
+        if sc in ('hook', 'st', 'q', 'share'):
+            talker = b['bub'][0] if 'bub' in b else None
+            arm_of = b['pay'][0] if 'pay' in b else None
+            draw_people(ctx, t, b, ps, talker, arm_of)
+            draw_chain(ctx, t, b)
+            if 'pay' in b:
+                a, c, lab = b['pay']; pp = sprog(t, t0 + b.get('paydelay', 0.3), 1.1)
+                (xa, ya), (xc, yc) = hand(ps, a), hand(ps, c)
+                if pp > 0:
+                    if pp < 1: note(ctx, lerp(xa, xc, pp), ya - 150*math.sin(math.pi*pp), lab, 1.0, 0.25*math.sin(pp*6))
+                    else: note(ctx, xc, ya - 40, lab, 0.9)
+            if 'bub' in b:
+                k, s, col = b['bub']
+                if k in ps:
+                    hw = text_w(ctx, s, 64)/2 + 60
+                    bubble(ctx, clamp(ps[k][0], hw, W - hw), 420, s, prog(t, t0+0.2, 0.3), size=64, col=col)
+            if 'sign' in b: sign(ctx, W/2, 400 if 'bub' not in b else 250, b['sign'], prog(t, t0+0.2, 0.35))
+            if b.get('scis'): scissors(ctx, 190, 420, prog(t, t0+0.4, 0.3), t)
+            if 'stampit' in b:
+                stamp(ctx, W/2, 250, b['stampit'], prog(t, t0+1.4, 0.35), size=96)
+            if sc == 'hook':
+                bulb(ctx, W/2, 300, prog(t, t0+0.15, 0.4), t)
+                text(ctx, '?', 120, 520 + 12*math.sin(t*4), 140, '#ffd23f'); text(ctx, '?', 960, 500 + 12*math.sin(t*4+1), 140, '#ffd23f')
+            if sc == 'q':
+                if b['id'] == 'q1':
+                    p = back(prog(t, t0+0.1, 0.4)); ctx.save(); ctx.translate(W/2, 360); ctx.scale(p, p)
+                    ctx.arc(0, 0, 170, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#ffd23f', 0.25)); ctx.fill()
+                    text(ctx, '?', 0, 110, 330, '#ffd23f'); ctx.restore()
+                    bubble(ctx, 850, 260, '₹100 x ?', prog(t, t0+0.5, 0.3), size=60, col='#d9283b')
+                else:
+                    bubble(ctx, W/2, 300, 'Least cost ₹?', prog(t, t0+0.15, 0.35), size=80)
+                    pill(ctx, W/2, 470, 760, 90, '#2b2622', '7 LINKS  •  7 NIGHTS', size=46, p=prog(t, t0+0.9, 0.3))
+                    for k, (qx, qy) in enumerate(((140, 250), (950, 260), (120, 720), (960, 720))):
+                        text(ctx, '?', qx, qy + 10*math.sin(t*4+k), 120, '#ffd23f', alpha=prog(t, t0+0.3+k*0.1, 0.2))
+            if sc == 'share':
+                bubble(ctx, W/2, 360, 'Send to a friend who thinks he is smart!', prog(t, t0, 0.3), size=40)
+                for k, x in enumerate((300, 780)): text(ctx, '?', x, 520 + 10*math.sin(t*5+k), 120, '#ffd23f', alpha=prog(t, t0+0.4, 0.2))
+        elif sc == 'think':
+            ctx.set_source_rgba(0.05, 0.05, 0.15, 0.55); ctx.rectangle(0, 0, W, BAND); ctx.fill()
+            bubble(ctx, W/2, 230, 'Least cost ₹?', 1.0, size=68)
+            clock5(ctx, W/2, 640, t, b['t1'] + 0.1, r=170)
+            pill(ctx, W/2, 960, 640, 96, '#d9483b', 'THINK...', size=54, p=prog(t, t0, 0.3))
+        elif sc in ('cta', 'follow'):
+            ctx.set_source_rgba(0.05, 0.05, 0.15, 0.45); ctx.rectangle(0, 0, W, BAND); ctx.fill()
+            comment_box(ctx, 300, 'ANSWER', t, tl.by['c1']['t0'])
+            if sc == 'follow':
+                follow_btn(ctx, W/2, 820, t, following=(t - t0) > 2.6)
+                text(ctx, 'MORE MYSTERIES DAILY', W/2, 1010, 56, '#ffd23f')
+            else:
+                pill(ctx, W/2, 720, 760, 96, '#2fa86a', 'ANSWER in the comments!', size=46, p=prog(t, t0+0.2, 0.3))
+        ctx.restore()
+        fl = 1 - prog(t, t0 - 0.12, 0.12)
+        if 0 < fl < 1 and i: ctx.set_source_rgba(1, 1, 1, 0.25*fl); ctx.paint()
+        caption(ctx, b.get('en'), t, t0, t1, y=1300, size=70, maxw=980)
+    return draw
+
+# ------------------------------------------------------------------ audio
+def coin():
+    out = np.zeros(int(0.5*SR))
+    for k, f in enumerate((2637, 3520)): A.add(out, A.bell(f, 0.4, 9)*0.3, int(k*0.06*SR))
+    return out
+def register():
+    out = np.zeros(int(0.9*SR)); rng = np.random.default_rng(3); n = int(0.12*SR)
+    A.add(out, A.hp(rng.standard_normal(n), 2000)*np.exp(-np.arange(n)/SR*40)*0.4, 0)
+    A.add(out, A.bell(1568, 0.8, 4)*0.45, int(0.1*SR)); A.add(out, A.bell(2093, 0.7, 4)*0.3, int(0.1*SR))
+    return out
+def pluck_bed(dur):
+    n = int(dur*SR); y = np.zeros(n)
+    scale = [62, 64, 66, 69, 71, 74, 76, 78]       # D major pentatonic-ish
+    pat = [0, 2, 4, 2, 5, 4, 2, 3, 1, 3, 4, 6, 5, 3, 2, 1]
+    step = 0.3; rng = np.random.default_rng(2); k = 0
+    while k*step < dur:
+        m = scale[pat[k % len(pat)]]
+        A.add(y, A.pluck(A.mtof(m), 0.9, dec=3.5)*(0.5 if k % 2 else 0.7), int(k*step*SR))
+        if k % 8 == 0:
+            A.add(y, A.bass(A.mtof([50, 47, 43, 45][(k//8) % 4]), 2.4)*0.5, int(k*step*SR))
+        k += 1
+    padd = A.pad([A.mtof(62), A.mtof(66), A.mtof(69)], dur)*0.15
+    return y + padd[:n]
+
+def build_mix(path, tl, sfx, total):
+    n = int((total+1)*SR); v = np.zeros(n); fx = np.zeros(n)
+    for b in tl.beats:
+        if b['wav']:
+            y, sr = sf.read(b['wav']); y = y if y.ndim == 1 else y.mean(1); A.add(v, y, int(b['t0']*SR))
+    for (t, kind, g) in sfx:
+        s_ = {'coin': coin, 'register': register}.get(kind, lambda: sfx2(kind))()*g
+        if kind == 'tick': s_ = s_[:int(0.05*SR)]
+        A.add(fx, s_, int(t*SR))
+    bed = pluck_bed(total+1); bed = bed/np.abs(bed).max()
+    env = np.convolve(np.abs(v), np.ones(int(0.2*SR))/int(0.2*SR), mode='same'); duck = 1 - 0.55*np.clip(env/0.05, 0, 1)
+    mix = (v*1.0 + bed[:n]*0.2*duck + fx*0.7)[:int(total*SR)]
+    tmp = path + '.tmp.wav'; sf.write(tmp, mix.astype(np.float32), SR)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '44100', path], check=True); os.remove(tmp)
+
+def sfx_list(tl):
+    sfx = []
+    for i, b in enumerate(tl.beats):
+        if i: sfx.append((b['t0']-0.12, 'whoosh', 0.5))
+        if b['sc'] == 'hook': sfx.append((b['t0']+0.15, 'pop', 0.8))
+        if 'pay' in b: sfx.append((b['t0']+b.get('paydelay',0.3)+1.0, 'register', 0.7))
+        for kind, spec in (b.get('items') or {}).items():
+            if isinstance(spec, tuple): sfx.append((b['t0']+spec[3], 'pop', 0.5))
+        if 'pay2' in b: sfx.append((b['t0']+2.9, 'register', 0.7))
+        if b['sc'] == 'night': sfx.append((b['t0']+1.4, 'coin', 0.5))
+        if 'bub' in b or 'sign' in b: sfx.append((b['t0']+0.2, 'pop', 0.6))
+        if 'stampit' in b: sfx.append((b['t0']+1.6, 'thud', 0.8)); sfx.append((b['t0']+1.7, 'wrong', 0.4))
+        if b['sc'] == 'mark': sfx.append((b['t0']+1.0, 'pop', 0.6))
+        if b['sc'] == 'q': sfx.append((b['t0']+0.15, 'thud', 0.6))
+        if b['sc'] == 'think':
+            for k in range(5): sfx.append((b['t1']+0.1+k, 'tick', 0.6))
+        if b['sc'] == 'cta':
+            for k in range(6): sfx.append((b['t0']+0.3+k*0.2, 'tick', 0.25))
+        if b['sc'] == 'follow': sfx.append((b['t0']+2.6, 'right', 0.5))
+    return sfx
+
+if __name__ == '__main__':
+    tl = Timeline(BEATS, lead=0.15, gap=0.08, think=0, spk=STORY)
+    total = tl.end + 0.4
+    draw = draw_factory(tl)
+    print('TOTAL', round(total, 1))
+    if 'stills' in sys.argv:
+        k = 0
+        for b in tl.beats:
+            for tt in ((b['t0'] + 0.9, b['t1'] - 0.05) if b['sc'] != 'think' else (b['t1'] + 2.0,)):
+                surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf); draw(ctx, tt)
+                surf.write_to_png(f'{OUT}/s{k:02d}.png'); k += 1
+    else:
+        aud = f'{OUT}/{NAME}.wav'; build_mix(aud, tl, sfx_list(tl), total)
+        render_raw(f'{OUT}/{NAME}.mp4', total, draw, aud)

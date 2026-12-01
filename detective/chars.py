@@ -87,6 +87,26 @@ BABU = dict(name='BABU', h=0.93, sex='m', skin='#9a6440', hair='#15110e', hairst
             top='work', top_col='#2f7a4a', shirt='#2f7a4a', bottom='trousers', bot_col='#4a3a2a', shoe='socks_grey',
             hat=None, glasses=None, build=1.1)
 
+# Episode 3 (The School Trophy) guests
+THOMAS = dict(name='THOMAS', h=0.95, sex='m', skin='#c08a60', hair='#8a8580', hairstyle='combed_grey', stache='neat', beard=None,
+              top='work', top_col='#f2efe6', shirt='#f2efe6', bottom='mundu', bot_col='#f4f1e8', border='#d8a83a', shoe='chappal_blue',
+              hat=None, glasses='round', build=1.05)
+KUNJAPPAN = dict(name='KUNJAPPAN', h=0.90, sex='m', skin='#8e5a36', hair='#6a6560', hairstyle='short', stache='thick_grey', beard=None,
+                 top='uniform', top_col='#9a8a5a', shirt='#9a8a5a', bottom='mundu', bot_col='#e8e2cc', border='#6a5a3a', shoe='chappal_mud',
+                 hat=None, glasses=None, build=1.0)
+LATHA = dict(name='LATHA', h=0.84, sex='f', skin='#c48a5c', hair='#120e0c', hairstyle='bun', stache=None, beard=None,
+             top='saree', top_col='#6a3a9a', shirt='#e0b23a', bottom='saree', bot_col='#6a3a9a', border='#e0b23a', shoe='flat_sandal',
+             hat=None, glasses=None, build=0.95)
+SAJEEV = dict(name='SAJEEV', h=1.04, sex='m', skin='#b07a50', hair='#15110e', hairstyle='short', stache='light', beard='short',
+              top='work', top_col='#1f5ac8', shirt='#1f5ac8', bottom='trousers', bot_col='#1a2450', shoe='boots_football',
+              hat=None, glasses=None, build=1.08, whistle=True)
+VINOD = dict(name='VINOD', h=0.93, sex='m', skin='#9a6440', hair='#15110e', hairstyle='curly', stache='thick_grey', beard=None,
+             top='work', top_col='#e8dcc0', shirt='#e8dcc0', bottom='mundu', bot_col='#3a6a4a', border='#24402c', shoe='boots_yellow',
+             hat=None, glasses=None, build=1.15)
+MAMMU = dict(name='MAMMU', h=0.90, sex='m', skin='#a86e46', hair='#f0f0ea', hairstyle='receding', stache=None, beard='short',
+             top='work', top_col='#3a8a7a', shirt='#3a8a7a', bottom='mundu', bot_col='#f4f1e8', border='#3a8a7a', shoe='chappal_blue',
+             hat=None, glasses=None, build=1.0)
+
 # ------------------------------------------------------------------ geometry
 def geo(spec):
     h = 900*spec['h']; hh = h/7.4; f = spec['sex'] == 'f'; b = spec.get('build', 1.0)
@@ -146,6 +166,21 @@ def shoe(ctx, spec, x, y, hh, f, sd):
         shade(ctx, col, -L*0.4, L*0.6, 0.25, 0.2); ctx.fill_preserve(); outline(ctx, 2, 0.5)
         ellipse(ctx, f*L*0.25, -Hh*0.75, L*0.16, Hh*0.18); ctx.set_source_rgba(1, 1, 1, 0.35); ctx.fill()
         ctx.rectangle(-f*L*0.38 - (L*0.2 if f < 0 else 0), -Hh*0.28, L*0.2, Hh*0.28); ctx.set_source_rgba(*hexc(dk(col, 0.5))); ctx.fill()  # heel block
+    elif k == 'boots_football':
+        col = '#16161c'
+        ctx.move_to(-f*L*0.38, -Hh*1.25); ctx.line_to(f*L*0.05, -Hh*1.25); ctx.curve_to(f*L*0.2, -Hh*0.95, f*L*0.62, -Hh*0.85, f*L*0.66, -Hh*0.3)
+        ctx.line_to(f*L*0.66, -Hh*0.12); ctx.line_to(-f*L*0.38, -Hh*0.12); ctx.close_path(); shade(ctx, col, -L*0.4, L*0.6, 0.22, 0.2); ctx.fill_preserve(); outline(ctx, 2, 0.5)
+        for j in range(3): ctx.move_to(-f*L*(0.05 - j*0.12), -Hh*1.1); ctx.line_to(f*L*(0.12 + j*0.12), -Hh*0.35)
+        ctx.set_source_rgba(1, 1, 1, 0.85); ctx.set_line_width(hh*0.035); ctx.stroke()
+        for j in range(4): ctx.rectangle(-f*L*0.3 + f*j*L*0.27 - L*0.04, -Hh*0.13, L*0.08, Hh*0.13); ctx.set_source_rgba(*hexc('#5a4a3a')); ctx.fill()
+        ellipse(ctx, f*L*0.1, -Hh*0.2, L*0.5, Hh*0.16); ctx.set_source_rgba(*hexc('#5a3e22', 0.85)); ctx.fill()   # mud
+        for j in range(5): ctx.move_to(f*(-L*0.2 + j*L*0.12), -Hh*0.25); ctx.line_to(f*(-L*0.18 + j*L*0.12), -Hh*0.5)
+        ctx.set_source_rgba(*hexc('#4aa83a')); ctx.set_line_width(2.2); ctx.stroke()   # grass bits
+    elif k == 'chappal_mud':
+        ctx.rectangle(-f*L*0.35 - (L*0.95 if f < 0 else 0), -Hh*0.25, L*0.95, Hh*0.25); ctx.set_source_rgba(*hexc('#2a6ad8')); ctx.fill()
+        ellipse(ctx, f*L*0.12, -Hh*0.55, L*0.42, Hh*0.42); shade(ctx, spec['skin'], -L*0.3, L*0.5); ctx.fill()
+        ctx.move_to(f*L*0.25, -Hh*0.3); ctx.line_to(-f*L*0.05, -Hh*0.85); ctx.set_source_rgba(*hexc('#1a4aa8')); ctx.set_line_width(hh*0.07); ctx.stroke()
+        ellipse(ctx, f*L*0.1, -Hh*0.15, L*0.55, Hh*0.16); ctx.set_source_rgba(*hexc('#5a3e22', 0.85)); ctx.fill()
     elif k == 'chappal_blue':
         ctx.rectangle(-f*L*0.35 - (L*0.95 if f < 0 else 0), -Hh*0.25, L*0.95, Hh*0.25); ctx.set_source_rgba(*hexc('#2a6ad8')); ctx.fill()
         ellipse(ctx, f*L*0.12, -Hh*0.55, L*0.42, Hh*0.42); shade(ctx, spec['skin'], -L*0.3, L*0.5); ctx.fill()
@@ -565,6 +600,13 @@ def camera_strap(ctx, spec, g):
     ctx.arc(hh*0.0, cy, hh*0.05, 0, 2*math.pi); ctx.set_source_rgba(1, 1, 1, 0.6); ctx.fill()
     ctx.rectangle(hh*0.28, cy - hh*0.16, hh*0.12, hh*0.07); ctx.set_source_rgba(*hexc('#d82a2a')); ctx.fill()
 
+def whistle(ctx, spec, g):
+    hh = g['hh']; sw = g['sw']
+    ctx.move_to(-sw*0.35, g['sh'] - hh*0.12); ctx.curve_to(-sw*0.2, g['sh'] + hh*0.4, sw*0.2, g['sh'] + hh*0.4, sw*0.35, g['sh'] - hh*0.12)
+    ctx.set_source_rgba(*hexc('#d8283a')); ctx.set_line_width(hh*0.05); ctx.stroke()
+    rrect(ctx, -hh*0.12, g['sh'] + hh*0.32, hh*0.26, hh*0.14, hh*0.06); ctx.set_source_rgba(*hexc('#d8dce4')); ctx.fill_preserve(); outline(ctx, 1.5, 0.5)
+    ctx.rectangle(-sw*0.95, g['sh'] + hh*0.2, sw*0.1, hh*1.3); ctx.rectangle(sw*0.85, g['sh'] + hh*0.2, sw*0.1, hh*1.3)
+
 def human(ctx, x, y, s, spec, pose=None, t=0.0, shadow=True):
     pose = dict(pose or {}); pose.setdefault('face', 1)
     g = geo(spec); hh = g['hh']
@@ -579,6 +621,7 @@ def human(ctx, x, y, s, spec, pose=None, t=0.0, shadow=True):
     ctx.save(); ctx.translate(0, g['hy']*(1 - breathe));
     torso(ctx, spec, g, pose, t)
     if spec.get('camera'): camera_strap(ctx, spec, g)
+    if spec.get('whistle'): whistle(ctx, spec, g); ctx.new_path()
     if spec['bottom'] == 'mundu': mundu(ctx, spec, g, pose, t)
     arm(ctx, spec, g, -1, al, pose, t)
     arm(ctx, spec, g, 1, ar, pose, t)

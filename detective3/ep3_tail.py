@@ -1,0 +1,195 @@
+# ------------------------------------------------------------------ overlays
+BADGE = {'c1': 'CLUE 1/4', 'c2': 'CLUE 2/4', 'sus': 'SUSPECTS', 'c3': 'CLUE 3/4', 'c4': 'CLUE 4/4', 'who': 'WHO DID IT?', 'rev': 'THE REVEAL'}
+def overlays(ctx, t, b):
+    sec = b['sec']
+    if sec in BADGE:
+        q = prog(t, SEC_START[sec] + 0.3, 0.4)
+        lab = BADGE[sec]; w = text_w(ctx, lab, 30) + 50
+        rrect(ctx, 40, 40, w, 58, 14); ctx.set_source_rgba(0.03, 0.06, 0.18, 0.82*q); ctx.fill()
+        rrect(ctx, 40, 40, 10, 58, 4); ctx.set_source_rgba(*hexc('#ffd23f', q)); ctx.fill()
+        text(ctx, lab, 40 + w/2 + 5, 80, 30, '#ffffff', alpha=q)
+    if b.get('card') and t >= b['t0']:
+        q = prog(t, b['t0'] + 0.1, 0.35)
+        lab = b['card']; w = text_w(ctx, lab, 58) + 80
+        ctx.save(); ctx.translate(W/2, 170 if b.get('timer') else 140); ctx.scale(back(q), back(q))
+        rrect(ctx, -w/2, -55, w, 110, 22); ctx.set_source_rgba(0.02, 0.02, 0.06, 0.88); ctx.fill()
+        text(ctx, lab, 0, 22, 58, '#ffd23f'); ctx.restore()
+    if b.get('timer') and t >= b['tt0'] - 0.25:
+        p = clamp((t - b['tt0'])/(b['tt1'] - b['tt0']))
+        ctx.rectangle(0, 0, W, 18); ctx.set_source_rgba(0, 0, 0, 0.6); ctx.fill()
+        ctx.rectangle(0, 0, W*p, 18); ctx.set_source_rgba(*hexc('#ffd23f')); ctx.fill()
+        q = prog(t, b['tt0'] - 0.25, 0.3)
+        ctx.save(); ctx.translate(W/2, H - 110); ctx.scale(back(q), back(q))
+        rrect(ctx, -360, -48, 720, 96, 48); ctx.set_source_rgba(0.9, 0.12, 0.1, 0.92); ctx.fill()
+        for dx in (-300, -278): ctx.rectangle(dx, -20, 12, 40); ctx.set_source_rgba(1, 1, 1, 1); ctx.fill()
+        text(ctx, 'PAUSE THE VIDEO AND THINK', 22, 15, 38, '#ffffff'); ctx.restore()
+    if b.get('ans'):
+        q = prog(t, b['t0'] + b['d']*0.45, 0.35)
+        if q > 0:
+            lab = b['ans']; w = text_w(ctx, lab, 52) + 90
+            ctx.save(); ctx.translate(W/2, H - 120); ctx.scale(back(q), back(q))
+            rrect(ctx, -w/2, -52, w, 104, 22); ctx.set_source_rgba(0.04, 0.24, 0.12, 0.92); ctx.fill()
+            ctx.set_source_rgba(*hexc('#2ad06a')); ctx.set_line_width(7); rrect(ctx, -w/2, -52, w, 104, 22); ctx.stroke()
+            text(ctx, lab, 0, 18, 52, '#ffffff'); ctx.restore()
+
+def beat_at(t):
+    i = 0
+    for j, b in enumerate(B):
+        if t >= b['t0'] - 0.05: i = j
+    return i
+
+def plan(b):
+    s0 = b['t0'] - (0.05 if b is not B[0] else b['t0']); s1 = b['end']
+    n = len(b['shots']); seg = (s1 - s0)/n; out = []
+    for k, nm in enumerate(b['shots']):
+        a = s0 + k*seg
+        out.append((nm, a, a + seg, max(1, int(seg/2.1))))
+    return out
+
+def draw_frame(ctx, t, bi=None):
+    i = beat_at(t) if bi is None else bi
+    b = B[i]; pl = plan(b)
+    for (nm, a, z, nsub) in pl:
+        if a <= t < z or (nm, a, z, nsub) == pl[-1]: break
+    lt_ = t - a; dur = z - a
+    k = sub_index(lt_, dur, nsub); sd = dur/nsub; slt = lt_ - k*sd
+    fn, cams = shot(nm, b, t, lt_, dur)
+    ctx.save()
+    if cams:
+        c = cams[k % len(cams)]
+        p = clamp(slt/sd)
+        drift = ((-1)**(k + i))*14
+        cx, cy, z_ = kb(c, p, (drift, 0, 0.05))
+        cam(ctx, cx, cy, z_)
+    else:
+        s = 1 + 0.035*clamp(lt_/max(dur, 0.1)); ctx.translate(W/2, H/2); ctx.scale(s, s); ctx.translate(-W/2, -H/2)
+    fn(ctx)
+    ctx.restore()
+    if b.get('flash'):
+        ctx.rectangle(0, 0, W, 6); ctx.set_source_rgba(1, 1, 1, 0)
+    overlays(ctx, t, b)
+
+def frame(ctx, t):
+    i = beat_at(t); b = B[i]
+    draw_frame(ctx, t, i)
+    if i > 0 and B[i-1]['sec'] != b['sec'] and t < b['t0'] + 0.45 and t >= b['t0'] - 0.05:
+        a = 1 - clamp((t - b['t0'] + 0.05)/0.5)
+        ctx.push_group(); draw_frame(ctx, min(t, B[i-1]['end'] - 0.01), i - 1); ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
+    ctx.rectangle(0, 0, W, H); ctx.set_source(rad(W/2, H/2, 500, 1150, [(0, (0, 0, 0, 0)), (1, (0, 0, 0, 0.35))])); ctx.fill()
+    if t < 0.6: ctx.set_source_rgba(0, 0, 0, 1 - t/0.6); ctx.paint()
+    if t > TOTAL - 0.8: ctx.set_source_rgba(0, 0, 0, clamp((t - (TOTAL - 0.8))/0.8)); ctx.paint()
+
+# ------------------------------------------------------------------ audio
+def thunder(dur=2.6):
+    n = int(dur*SR); tt = np.arange(n)/SR
+    nz = np.random.default_rng(7).standard_normal(n)
+    crack = A.lp(nz, 3000)*np.exp(-tt*9)*0.6
+    rumble = A.lp(nz, 160)*(np.exp(-tt*1.4))*(1 - np.exp(-tt*20))*2.2
+    return crack + rumble
+def sting():
+    out = np.zeros(int(2.2*SR))
+    for f in (146.8, 174.6, 220.0, 293.7): A.add(out, A.pluck(f, 2.0, dec=1.2)*0.5, 0)
+    A.add(out, A.bell(587.3, 1.8, 2.0)*0.3, int(0.05*SR))
+    n = int(1.0*SR); tt = np.arange(n)/SR; A.add(out, A.lp(np.random.default_rng(1).standard_normal(n), 200)*np.exp(-tt*4)*0.8, 0)
+    return out
+def softtick():
+    n = int(0.05*SR); tt = np.arange(n)/SR; return np.sin(2*np.pi*1500*tt)*np.exp(-tt*90)*0.35
+def rain_noise(dur):
+    n = int(dur*SR); nz = np.random.default_rng(3).standard_normal(n)
+    return (A.lp(nz, 5000) - A.lp(nz, 900))*0.12
+
+def glass_crash():
+    n = int(1.6*SR); tt = np.arange(n)/SR; rng = np.random.default_rng(9)
+    out = A.hp(rng.standard_normal(n), 2500)*np.exp(-tt*5)*0.7
+    for k in range(14):
+        f = rng.uniform(2500, 7000); st = int(rng.uniform(0, 0.6)*SR); m = int(0.25*SR)
+        A.add(out, np.sin(2*np.pi*f*np.arange(m)/SR)*np.exp(-np.arange(m)/SR*25)*0.25, st)
+    return out
+
+def mystery_bed(dur):
+    n = int(dur*SR); y = np.zeros(n)
+    prog_ = [(50, [62, 65, 69]), (46, [62, 65, 70]), (48, [60, 64, 67]), (45, [61, 64, 69])]   # D minor (ep 3)
+    pat = [0, 2, 1, 2, 0, 1, 2, 1]
+    step = 0.42; k = 0
+    while k*step < dur:
+        bar = (k // 16) % 4; root, ch = prog_[bar]
+        m = ch[pat[k % 8] % 3] + (12 if k % 16 in (6, 14) else 0)
+        A.add(y, A.pluck(A.mtof(m), 0.6, dec=7, bright=0.6)*(0.45 if k % 2 else 0.6), int(k*step*SR))
+        if k % 8 == 0: A.add(y, A.bass(A.mtof(root - 12), 3.0)*0.55, int(k*step*SR))
+        if k % 16 == 0: A.add(y, A.bell(A.mtof(ch[2] + 12), 3.0, 1.2)*0.12, int((k*step + 0.21)*SR))
+        k += 1
+    blk = 16*step*4
+    for j in range(int(dur/blk) + 1):
+        for bi_, (root, ch) in enumerate(prog_):
+            st = j*blk + bi_*16*step
+            if st >= dur: break
+            A.add(y, A.pad([A.mtof(c - 12) for c in ch], 16*step + 0.6)*0.18, int(st*SR))
+    return y
+
+def build_audio(path):
+    n = int((TOTAL + 1)*SR); v = np.zeros(n); fx = np.zeros(n)
+    for b in B:
+        y, sr = sf.read(b['wav']); y = y if y.ndim == 1 else y.mean(1); A.add(v, y, int(b['t0']*SR))
+    for i, b in enumerate(B):
+        if i and B[i-1]['sec'] != b['sec']: A.add(fx, sfx2('whoosh')*0.45, int((b['t0'] - 0.25)*SR))
+        for (nm, a, z, nsub) in plan(b):
+            if a > b['t0'] + 0.3: A.add(fx, sfx2('whoosh')*0.12, int((a - 0.1)*SR))
+            if nm.startswith('ext') or nm.startswith('gate') or nm in ('police_away', 'mammu_cu', 'glass_out', 'shed_wide', 'dark_smash', 'torch_window'):
+                A.add(fx, rain_noise(z - a)*0.8, int(a*SR))
+        if b.get('sfx') == 'thunder': A.add(fx, thunder()*0.7, int(b['t0']*SR))
+        if b.get('sfx') == 'crash': A.add(fx, glass_crash()*0.8, int((b['t0'] + 1.2)*SR))
+        if b.get('sfx') == 'sting': A.add(fx, sting()*0.6, int((b['t0'] + 0.05)*SR))
+        if b.get('timer'):
+            tt = b['tt0']
+            while tt < b['tt1']: A.add(fx, softtick(), int(tt*SR)); tt += 0.5
+            A.add(fx, sfx2('right')*0.25, int(b['tt1']*SR))
+        if b.get('ans'): A.add(fx, sfx2('right')*0.3, int((b['t0'] + b['d']*0.45)*SR))
+    bed = mystery_bed(TOTAL + 1); bed = bed/np.abs(bed).max()
+    env = np.convolve(np.abs(v), np.ones(int(0.25*SR))/int(0.25*SR), mode='same'); duck = 1 - 0.6*np.clip(env/0.04, 0, 1)
+    tim = np.ones(n)
+    for b in B:
+        if b.get('timer'): tim[int(b['tt0']*SR):int(b['tt1']*SR)] = 0.55
+    mix_ = (v*1.0 + bed[:n]*0.16*duck*tim + fx*0.8)[:int(TOTAL*SR)]
+    tmp = path + '.tmp.wav'; sf.write(tmp, mix_.astype(np.float32), SR)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '44100', path], check=True); os.remove(tmp)
+
+def meta():
+    ch = []
+    for sid, lab in SECTIONS:
+        if sid == 'rev': continue
+        s = SEC_START[sid]; ch.append(('%02d:%02d' % (int(s)//60, int(s) % 60), lab))
+    return dict(total=TOTAL, chapters=ch)
+
+def render_part(part, nparts):
+    fps = 30; nf = int(TOTAL*fps); a = nf*part//nparts; z = nf*(part + 1)//nparts
+    out = f'{OUT}/part{part}.mp4'
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-',
+           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', out]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf)
+    import time; t0 = time.time()
+    for fi in range(a, z):
+        ctx.save(); ctx.set_source_rgb(0, 0, 0); ctx.paint(); frame(ctx, fi/fps); ctx.restore(); surf.flush(); p.stdin.write(surf.get_data())
+        if (fi - a) % 300 == 0: print(part, fi - a, z - a, round(time.time() - t0), flush=True)
+    p.stdin.close(); p.wait()
+
+if __name__ == '__main__':
+    mode = sys.argv[1]
+    print('TOTAL', round(TOTAL, 1))
+    if mode == 'stills':
+        ts = [float(x) for x in sys.argv[2:]] if len(sys.argv) > 2 else [b['t0'] + 0.8 for b in B]
+        os.makedirs(f'{OUT}/st', exist_ok=True)
+        for j, tt in enumerate(ts):
+            surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf); frame(ctx, tt)
+            small = cairo.ImageSurface(cairo.FORMAT_ARGB32, 640, 360); c2 = cairo.Context(small); c2.scale(1/3, 1/3); c2.set_source_surface(surf); c2.paint()
+            small.write_to_png(f'{OUT}/st/s{j:03d}.png')
+    elif mode == 'audio':
+        build_audio(f'{OUT}/{NAME}.wav'); json.dump(meta(), open(f'{OUT}/meta.json', 'w'), indent=1); print(meta())
+    elif mode == 'video':
+        render_part(int(sys.argv[2]), int(sys.argv[3]))
+    elif mode == 'final':
+        n = int(sys.argv[2])
+        open(f'{OUT}/list.txt', 'w').write(''.join(f"file 'part{k}.mp4'\n" for k in range(n)))
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/list.txt', '-i', f'{OUT}/{NAME}.wav',
+                        '-c:v', 'libx264', '-preset', 'medium', '-b:v', '1000k', '-maxrate', '1600k', '-bufsize', '3200k', '-pix_fmt', 'yuv420p',
+                        '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', f'{OUT}/{NAME}.mp4'], check=True)

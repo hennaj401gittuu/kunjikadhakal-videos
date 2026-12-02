@@ -125,3 +125,10 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Afterimage TRY IT Short (9:16, added 1 Dec 2026, Kandupidi run C)
 - `tryit/afterimage_short.py`: black & white photo turns COLOUR (negative colour afterimage). `scene_rgb()` draws a flat Kerala backwater picture (blue sky, yellow sun, green palms/grass, red boat); `images()` makes 'nat', 'inv' (YCbCr chroma flipped x1.35, luminance compressed) and 'grey' (luma) versions; `picture()` with a fixation dot. 20 s stare (T.CD_LEN=20) with NO zoom/flash on 'stare'/'grey' beats, picture switches to grey exactly at the countdown end. New art: `phone()`, `eye()` (droopy tired lid), colour `cell()` with zzz, `swatch()` + `arrow()` opposite-colour cards, NEGATIVE AFTERIMAGE name card. Female voice ('female', 0.95, 1.08) measured 220-237 Hz; 71.9 s. `python3 afterimage_short.py stills|render`.
+
+## Rain story-riddle Short (9:16, added 2 Dec 2026, Kandupidi run A)
+- `money/rain_short.py`: fish_short.py look. Monsoon village road bg (`rain_bg()`), animated `rain()` streaks + puddle `splashes()`, `cloud_band()`, `silhouette()` (push_group mask), neck-down giant close-up trick (M.person at s=5.5, head above frame), wet `postbag()`, post-office interior. ANSWER: bald (never show the head). Storyteller voice ≈122 Hz.
+
+## Hard Malayalam Riddles #3 (16:9, added 2 Dec 2026) — `riddles3/`
+- `rv3.py` = rv2.py generic parts + new worlds/props: water-hyacinth `clump()` coverage layers on the river bg (cached per fraction), `tablet()`, `sock()`, `egg()`, `coop()`, `uruli()` payasam pot, `kid()` icons, taste table. `rbgs3.py` adds backgrounds 'room' (night bedroom + almirah drawer) and 'kitchen' (sadya shed, 8 hearths). `verify3.py` checks all answers. Narrator ('male',1.05,1.06) ≈150 Hz; 64 beats = 8:29.
+- Poppins has no ➜ / ✓ glyphs: use '=' or words.

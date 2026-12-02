@@ -7,7 +7,7 @@ import numpy as np, soundfile as sf, subprocess, os
 
 W, H = 1080, 1920
 FONT = 'Poppins'
-NARR = ('male', 1.15, 1.20)   # matches the reference narrator (~155 Hz, fast)
+from pz import NARR          # clear female narrator (owner's rule, 1 Dec 2026)
 FLOOR = 1500                  # stage floor line (feet)
 
 # ------------------------------------------------------------------ logic
@@ -709,29 +709,37 @@ def build(case, out_dir, name, stills=False):
     return tl, sol[0]
 
 def suspense_bed(dur):
-    """dark ticking suspense bed: low drone + pulsing bass + clock ticks"""
-    n = int(dur*SR); t = np.arange(n)/SR
-    drone = 0.25*np.sin(2*np.pi*55*t) + 0.15*np.sin(2*np.pi*82.4*t) + 0.08*np.sin(2*np.pi*110*t*(1+0.002*np.sin(t)))
-    pulse = np.sin(2*np.pi*55*t) * (np.mod(t, 0.6) < 0.18) * np.exp(-np.mod(t, 0.6)*10) * 0.9
-    tick = np.zeros(n)
-    for k in range(int(dur/0.3)):
-        i0 = int(k*0.3*SR); m = int(0.02*SR)
-        if i0+m < n: tick[i0:i0+m] += np.sin(2*np.pi*(2400 if k % 2 else 1800)*np.arange(m)/SR)*np.exp(-np.arange(m)/SR*200)*0.25
-    hi = A.lp(np.random.default_rng(1).standard_normal(n), 900)*0.05
-    return drone + pulse + tick + hi
+    """light suspense bed (1 Dec 2026 rule): soft high ticks, high string pad, sparse plucks - no bass drones"""
+    n = int(dur*SR); y = np.zeros(n)
+    chords = [(69, 72, 76), (67, 71, 74), (65, 69, 72), (64, 68, 71)]; k = 0
+    while k*4.0 < dur:
+        A.add(y, A.pad([A.mtof(m) for m in chords[k % 4]], 5.2)*0.35, int(k*4.0*SR)); k += 1
+    rng = np.random.default_rng(11); notes = [81, 76, 79, 77, 76, 74, 72, 76]
+    for j in range(int(dur/0.75)):
+        if rng.random() < 0.5: A.add(y, A.pluck(A.mtof(notes[j % 8]), 1.0, 5.0)*0.16, int(j*0.75*SR))
+    for j in range(int(dur/0.5)):
+        m = int(0.02*SR); tt = np.arange(m)/SR
+        A.add(y, np.sin(2*np.pi*(2600 if j % 2 else 2100)*tt)*np.exp(-tt*220)*0.08, int(j*0.5*SR))
+    return A.lp(y, 5000)
+
+def _rms_db(x):
+    x = x[np.abs(x) > 1e-4]
+    return 20*np.log10(np.sqrt(np.mean(x**2)) + 1e-9) if len(x) else -120
 
 def build_mix(path, tl, sfx, total):
+    """voice dominates: bed high-passed at 150 Hz, 20 dB under the voice, sidechain-ducked; -15 LUFS"""
     n = int((total+1)*SR); v = np.zeros(n); fx = np.zeros(n)
     for b in tl.beats:
         if b['wav']:
             y, sr = sf.read(b['wav']); y = y if y.ndim == 1 else y.mean(1); A.add(v, y, int(b['t0']*SR))
     for (t, kind, g) in sfx:
         s_ = sfx2(kind)*g; A.add(fx, s_ if kind != 'tick' else s_[:int(0.05*SR)], int(t*SR))
-    bed = suspense_bed(total+1); bed = bed/np.abs(bed).max()
-    env = np.convolve(np.abs(v), np.ones(int(0.2*SR))/int(0.2*SR), mode='same'); duck = 1 - 0.5*np.clip(env/0.05, 0, 1)
-    mix = (v*1.0 + bed[:n]*0.22*duck + fx*0.7)[:int(total*SR)]
-    tmp = path + '.tmp.wav'; sf.write(tmp, mix.astype(np.float32), SR)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '44100', path], check=True); os.remove(tmp)
+    bed = A.hp(suspense_bed(total+1)[:n], 150); fx = A.hp(fx, 150)
+    vr = _rms_db(v); bed = bed*10**((vr - 20 - _rms_db(bed))/20); fx = fx*min(1.0, 10**((vr - 8 - _rms_db(fx))/20))
+    env = np.convolve(np.abs(v), np.ones(int(0.2*SR))/int(0.2*SR), mode='same'); duck = 1 - 0.6*np.clip(env/0.03, 0, 1)
+    mix = (v + bed*duck + fx)[:int(total*SR)]
+    tmp = path + '.tmp.wav'; sf.write(tmp, (mix/np.abs(mix).max()*0.9).astype(np.float32), SR)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'highpass=f=80,loudnorm=I=-15:TP=-1.5', '-ar', '44100', path], check=True); os.remove(tmp)
 
 def render_raw(out, total, draw, audio, fps=30):
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-i', audio,

@@ -132,3 +132,8 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 ## Hard Malayalam Riddles #3 (16:9, added 2 Dec 2026) — `riddles3/`
 - `rv3.py` = rv2.py generic parts + new worlds/props: water-hyacinth `clump()` coverage layers on the river bg (cached per fraction), `tablet()`, `sock()`, `egg()`, `coop()`, `uruli()` payasam pot, `kid()` icons, taste table. `rbgs3.py` adds backgrounds 'room' (night bedroom + almirah drawer) and 'kitchen' (sadya shed, 8 hearths). `verify3.py` checks all answers. Narrator ('male',1.05,1.06) ≈150 Hz; 64 beats = 8:29.
 - Poppins has no ➜ / ✓ glyphs: use '=' or words.
+
+## VOICE FIX + Stroop TRY IT Short (2 Dec 2026, Kandupidi run B)
+- `pz/pz.py voice()`: owner's 1 Dec voice rule. NARR = ('female', 1.0, 0.95) natural pitch + clarity chain (highpass 110, -5 dB @250, +4 dB @3200, +2 dB @6000, compressor, loudnorm -15). MALE = ('male', 1.0, 0.94), WOMAN = ('female', 1.06, 0.95). Legacy tuples with pitch < 1.0 or tempo > 1.05 are mapped to NARR/MALE automatically (cache key prefixed 'v2').
+- `tryit/tryit_short.py build_mix()`: bed + sfx high-passed at 150 Hz, bed set 20 dB under the voice RMS and sidechain-ducked, writes .voice/.bed stems for checking, final -15 LUFS. Optional bed_fn.
+- `tryit/stroop_short.py`: SAY THE COLOUR, NOT THE WORD (Stroop effect). Multi-countdown TL (cds list), two 8 s rounds of 8 colour words (round 2 incongruent ink) with a yellow pacing pointer, answer chips, brain "reading = automatic" + WORD vs COLOUR fight scenes, STROOP EFFECT card. ~60 s. `python3 stroop_short.py stills|render`.

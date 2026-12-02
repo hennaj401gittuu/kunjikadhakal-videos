@@ -45,18 +45,30 @@ def clean(text):
     if bad: raise ValueError('bad chars %r in %s' % (set(bad), text))
     return t
 
-NARR = ('female', 1.0, 1.10)  # speaker, pitch, tempo (lively)
+# Voices (owner's rule, 1 Dec 2026): clear female narrator at natural pitch, never pitched down, never faster than 1.05.
+NARR = ('female', 1.0, 0.95)      # narrator for every video
+MALE = ('male', 1.0, 0.94)        # men's character lines
+WOMAN = ('female', 1.06, 0.95)    # women's character lines (slightly brighter)
+CLARITY = ('highpass=f=110,equalizer=f=250:t=q:w=1.2:g=-5,equalizer=f=3200:t=q:w=1.5:g=4,'
+           'equalizer=f=6000:t=q:w=2:g=2,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5')
+def norm_spk(spk):
+    """map legacy (speaker, pitch, tempo) tuples onto the allowed settings: pitch >= 1.0, tempo <= 1.05"""
+    name, P, T = spk
+    if P < 1.0 or T > 1.05 or P > 1.1:
+        return NARR if name == 'female' else MALE
+    return (name, P, T)
+
 def voice(text, spk=NARR):
-    text = clean(text)
-    key = hashlib.md5(('%s|%s|%s|%s' % (spk[0], spk[1], spk[2], text)).encode()).hexdigest()[:16]
+    text = clean(text); spk = norm_spk(spk)
+    key = hashlib.md5(('v2|%s|%s|%s|%s' % (spk[0], spk[1], spk[2], text)).encode()).hexdigest()[:16]
     out = f'{VO_DIR}/{key}.wav'
     if not os.path.exists(out):
         import mltts
         raw = out + '.raw.wav'; mltts.say(text, spk[0], raw)
         P, T = spk[1], spk[2]
-        af = (f'asetrate=22050*{P},aresample=44100,atempo={T/P:.4f},'
-              'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
-              'loudnorm=I=-17:TP=-2')
+        pre = f'asetrate=22050*{P},aresample=44100,atempo={T/P:.4f}' if P != 1.0 else f'aresample=44100,atempo={T}'
+        af = (pre + ',silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,'
+              + CLARITY)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', '44100', '-ac', '1', out], check=True)
         os.remove(raw)
     return out

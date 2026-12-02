@@ -11,7 +11,7 @@ from wd import text, text_w, pill
 from pz import voice, wav_dur, clamp, prog, sprog, back, hexc, rrect, sfx2, SR, A, lerp, smooth
 import numpy as np, soundfile as sf
 W, H = 1080, 1920
-VOICE = ('female', 0.95, 1.08)
+VOICE = ('female', 1.0, 0.95)   # clear narrator (see pz.NARR)
 OUT = '/home/claude/tryit/outs'; os.makedirs(OUT, exist_ok=True)
 NAME = 'KP_Your_Arm_Will_Float_Mini'
 FEET = 1470
@@ -548,7 +548,12 @@ def ambient_bed(dur):
         if rng.random() < 0.55: A.add(y, A.bell(A.mtof(notes[j % len(notes)]), 1.6, 3)*0.12, int(j*0.9*SR))
     return A.lp(y, 3500)
 
-def build_mix(path, tl, sfx, total):
+def rms_db(x):
+    x = x[np.abs(x) > 1e-4]
+    return 20*np.log10(np.sqrt(np.mean(x**2)) + 1e-9) if len(x) else -120
+
+def build_mix(path, tl, sfx, total, bed_fn=None):
+    """voice dominates: bed high-passed at 150 Hz, set 20 dB under the voice RMS and sidechain-ducked; soft sfx; -15 LUFS"""
     n = int((total + 1)*SR); v = np.zeros(n); fx = np.zeros(n)
     for b in tl.beats:
         y, sr = sf.read(b['wav']); y = y if y.ndim == 1 else y.mean(1); A.add(v, y, int(b['t0']*SR))
@@ -556,11 +561,14 @@ def build_mix(path, tl, sfx, total):
         s_ = sfx2(kind)*g
         if kind == 'tick': s_ = s_[:int(0.05*SR)]
         A.add(fx, s_, int(t*SR))
-    bed = ambient_bed(total + 1); bed = bed/np.abs(bed).max()
-    env = np.convolve(np.abs(v), np.ones(int(0.2*SR))/int(0.2*SR), mode='same'); duck = 1 - 0.5*np.clip(env/0.05, 0, 1)
-    mix = (v*1.0 + bed[:n]*0.22*duck + fx*0.6)[:int(total*SR)]
-    tmp = path + '.tmp.wav'; sf.write(tmp, mix.astype(np.float32), SR)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '44100', path], check=True); os.remove(tmp)
+    bed = (bed_fn or ambient_bed)(total + 1)[:n]; bed = A.hp(bed, 150); fx = A.hp(fx, 150)
+    vr = rms_db(v); bed = bed * 10**((vr - 20 - rms_db(bed))/20)
+    env = np.convolve(np.abs(v), np.ones(int(0.2*SR))/int(0.2*SR), mode='same'); duck = 1 - 0.6*np.clip(env/0.03, 0, 1)
+    fx = fx * min(1.0, 10**((vr - 8 - rms_db(fx))/20))
+    mix = (v + bed*duck + fx)[:int(total*SR)]
+    for nm, st in (('voice', v), ('bed', bed*duck)): sf.write(path + f'.{nm}.wav', st[:int(total*SR)].astype(np.float32), SR)
+    tmp = path + '.tmp.wav'; sf.write(tmp, (mix/np.abs(mix).max()*0.9).astype(np.float32), SR)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'highpass=f=80,loudnorm=I=-15:TP=-1.5', '-ar', '44100', path], check=True); os.remove(tmp)
 
 def sfx_list(tl):
     sfx = []; cd0 = tl.cd0

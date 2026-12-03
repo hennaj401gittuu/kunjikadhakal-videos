@@ -365,7 +365,7 @@ def arm(ctx, spec, g, side, mode, pose, t):
         ctx.arc(cx_, cy_, w2*0.52, 0, 2*math.pi); ctx.set_source_rgba(*hexc(dk(fc, 0.18))); ctx.fill()
         if spec['top'] == 'blazer': ctx.arc(cx_, cy_, w2*0.4, 0, 2*math.pi); ctx.set_source_rgba(*hexc(spec['shirt'])); ctx.fill()
     # hand
-    ctx.arc(hx, hy, hh*0.15, 0, 2*math.pi); shade(ctx, spec['skin'], hx - hh*0.15, hx + hh*0.15); ctx.fill_preserve(); outline(ctx, 2, 0.4)
+    ctx.arc(hx, hy, hh*0.15, 0, 2*math.pi); shade(ctx, spec.get('hand', spec['skin']), hx - hh*0.15, hx + hh*0.15); ctx.fill_preserve(); outline(ctx, 2, 0.4)
     if mode == 'point':
         ctx.move_to(hx, hy); ctx.line_to(hx + side*hh*0.32, hy - hh*0.02); ctx.set_line_width(hh*0.08); shade(ctx, spec['skin'], hx, hx + hh*0.3); ctx.stroke()
     if prop: draw_prop(ctx, prop, hx, hy, hh, f, side, t)

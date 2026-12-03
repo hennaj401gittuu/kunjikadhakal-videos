@@ -1,0 +1,20 @@
+import sys, cairo, math
+sys.argv = ['x', 'none']
+sys.path.insert(0, '/home/claude/det4')
+exec(open('/home/claude/det4/ep4.py').read().split("if __name__ == '__main__':")[0])
+s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+c.save(); c.translate(W/2, H/2); c.scale(1.25, 1.25); c.translate(-960, -560)
+bgs.paint(c, 'hb_jetty')
+glow(c, 960, 600, 700, (1, 0.85, 0.5), 0.18)
+rod(c, 1080, 1000, 1330, 640, 0, line_to=(1420, 900), ps=1.6)
+bucket(c, 1010, 1030, 1.1, ice=True, box=0.6)
+human(c, 1330, 1010, 0.62, TONY, dict(face=-1, expr='smug', arm_l='hip', arm_r='hold', hold_prop='fish'), 0.3)
+human(c, 300, 1030, 0.6, CHACKO, dict(face=1, expr='scared', arm_l='up', arm_r='up'), 0.3)
+human(c, 720, 1040, 0.66, ARJUN, dict(face=1, expr='shock', arm_r='point', arm_l='hip'), 0.3)
+c.restore()
+c.rectangle(0, 0, W, 250); c.set_source_rgba(0, 0, 0, 1); c.fill()
+text(c, 'WHO STOLE THE CASH BOX?', W/2, 178, 124, '#ffffff')
+s.write_to_png('/home/claude/det4/out/thumb_full.png')
+from PIL import Image
+im = Image.open('/home/claude/det4/out/thumb_full.png').convert('RGB'); im.save('/home/claude/det4/out/KP_Who_Stole_the_Houseboat_Cash_Box_thumb.jpg', quality=90)
+im.resize((320, 180)).save('/home/claude/det4/out/thumb_small.png')

@@ -152,3 +152,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 - ep4_tail: audio per the 1 Dec voice rule (no bass in the bed, bed + sfx high-passed 150 Hz, bed 21 dB under the voice RMS + ducked, writes .voice/.bed stems, -15 LUFS).
 - chars.py: optional spec key 'hand' (hand colour, e.g. grease). ARJUN/MEENU unchanged.
 - Voices: N ('female',1.0,0.93), men ('male',1.0,0.94), Meenu ('female',1.06,0.95), Saramma ('female',1.03,0.95). 72 beats = 8:20. CULPRIT: Tony.
+
+## 3-door Which Door Short (9:16, added 3 Dec 2026, Kandupidi run B)
+- `pz/door_vulture.py`: door_tusker.py variant with 3 doors (DX 200/540/880). New rooms: `room_hornets()` (paper `nest()`s + 150 animated `hornet()`s), `room_spikes(drop)` (descending spiked ceiling slab on chains, yellow down arrows), `room_vultures(spread, exit_glow)` (perched `vulture()`s on `branch()`es, bald heads, hooked beaks, spread wings, optional green EXIT door), DEAD ANIMALS / LIVING PEOPLE `card()`s. ANSWER: door 3 (vultures are scavengers). Clear female narrator; 54.9 s, -15 LUFS, bed 23 dB under the voice. `python3 door_vulture.py stills|render`.

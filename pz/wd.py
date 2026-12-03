@@ -562,6 +562,75 @@ def flat(ctx, t, s):
         ctx.move_to(20, 680)
         for k in range(61): u = k/60; ctx.line_to(20 + u*1040, 680 + 70*math.sin(u*math.pi))
         ctx.set_source_rgba(1, 1, 1, 0.4); ctx.set_line_width(2); ctx.stroke()
+    if scene == 'kochinets':
+        # Fort Kochi at night: Chinese fishing nets on cantilever poles over the sea, net hut with a red window, old street lamp
+        ctx.rectangle(0, 1220, W, H); ctx.set_source_rgba(*hexc('#0d1838')); ctx.fill()
+        for k in range(14):
+            yy = 1250 + k*45; xx = (k*113 + t*26) % W
+            ctx.set_source_rgba(0.6, 0.7, 1, 0.16); ctx.rectangle(xx, yy, 150, 4); ctx.fill()
+        def cnet(px, py, s_, lift):
+            # pivot platform
+            ctx.save(); ctx.translate(px, py); ctx.scale(s_, s_)
+            ctx.set_source_rgba(*hexc('#2a1c12')); ctx.set_line_width(10)
+            for lx in (-60, -20, 20, 60): ctx.move_to(lx, 0); ctx.line_to(lx*0.6, 120); ctx.stroke()
+            rrect(ctx, -90, -14, 180, 24, 4); ctx.set_source_rgba(*hexc('#3a2818')); ctx.fill()
+            ang = -0.55 - 0.08*lift
+            ex, ey = math.cos(ang)*560, math.sin(ang)*560 + 0
+            # main boom out over the water (to the right)
+            ctx.move_to(-260*math.cos(ang), -260*math.sin(ang)); ctx.line_to(ex, ey)
+            ctx.set_source_rgba(*hexc('#4a3220')); ctx.set_line_width(16); ctx.stroke()
+            # cross spars and net frame
+            nx, ny = ex, ey + 40
+            sp = 200
+            ax, ay = nx - sp, ny + 70; bx, by_ = nx + sp, ny + 70
+            ctx.set_line_width(7)
+            for (qx, qy) in ((ax, ay), (bx, by_), (nx, ny+170), (nx, ny-30)):
+                ctx.move_to(ex, ey); ctx.line_to(qx, qy); ctx.stroke()
+            # hanging net bowl
+            ctx.move_to(ax, ay); ctx.curve_to(ax+40, ay+220+lift*-60, bx-40, by_+220+lift*-60, bx, by_)
+            ctx.set_source_rgba(0.9, 0.9, 0.8, 0.8); ctx.set_line_width(5); ctx.stroke()
+            for k in range(1, 8):
+                u = k/8; x0 = ax + (bx-ax)*u
+                ctx.move_to(x0, ay); ctx.line_to(x0 + (nx-x0)*0.1, ay + 200*math.sin(u*math.pi) - lift*50)
+                ctx.set_source_rgba(0.9, 0.9, 0.8, 0.45); ctx.set_line_width(3); ctx.stroke()
+            ctx.move_to(ax, ay); ctx.line_to(bx, by_); ctx.set_source_rgba(0.85, 0.85, 0.75, 0.5); ctx.set_line_width(3); ctx.stroke()
+            # counterweight stones on ropes at the back
+            cx_, cy_ = -260*math.cos(ang), -260*math.sin(ang)
+            for k in range(4):
+                sx_ = cx_ + 20 + k*14; sy_ = cy_ + 60 + k*28
+                ctx.move_to(cx_+10, cy_); ctx.line_to(sx_, sy_); ctx.set_source_rgba(*hexc('#8a7a5a')); ctx.set_line_width(3); ctx.stroke()
+                ctx.arc(sx_, sy_+12, 14, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#6a6a72')); ctx.fill()
+            # lamp at the tip
+            ctx.arc(ex, ey, 10, 0, 2*math.pi); ctx.set_source_rgba(1, 0.85, 0.4, 0.9); ctx.fill()
+            ctx.restore()
+        # shore wall
+        ctx.rectangle(0, 1200, 760, 40); ctx.set_source_rgba(*hexc('#2e2a2a')); ctx.fill()
+        cnet(530, 1105, 0.85, 0.3 + 0.3*math.sin(t*0.8))
+        # net hut on the left with red window
+        hx0, hx1, ht = 50, 410, 900
+        ctx.rectangle(hx0, ht, hx1-hx0, 1240-ht); fill_stroke(ctx, '#5a3e26', 6)
+        ctx.set_source_rgba(0, 0, 0, 0.22); ctx.set_line_width(4)
+        for k in range(1, 8): ctx.move_to(hx0 + k*45, ht); ctx.line_to(hx0 + k*45, 1240); ctx.stroke()
+        ctx.move_to(hx0-40, ht); ctx.line_to((hx0+hx1)/2, ht-130); ctx.line_to(hx1+40, ht); ctx.close_path(); fill_stroke(ctx, '#7a3a24', 6)
+        rrect(ctx, hx0+30, ht+24, hx1-hx0-60, 80, 10); fill_stroke(ctx, '#1d2a5a', 5)
+        text(ctx, 'NET HUT', (hx0+hx1)/2, ht+82, 52, '#ffd23f')
+        a = 0.75 + 0.25*math.sin(t*6)
+        rrect(ctx, hx0+40, ht+150, 110, 80, 8); ctx.set_source_rgba(*hexc('#ff2a2a', a)); ctx.fill()
+        rg = cairo.RadialGradient(hx0+95, ht+190, 10, hx0+95, ht+190, 280); rg.add_color_stop_rgba(0, 1, 0.1, 0.1, 0.45*a); rg.add_color_stop_rgba(1, 1, 0, 0, 0)
+        ctx.set_source(rg); ctx.paint()
+        rrect(ctx, hx0+200, ht+160, 100, 180, 6); fill_stroke(ctx, '#2a1a10', 5)
+        # fish baskets by the door
+        for k, bx_ in enumerate((hx0+330, hx0+380)):
+            ctx.move_to(bx_-24, 1240); ctx.line_to(bx_-30, 1190); ctx.line_to(bx_+30, 1190); ctx.line_to(bx_+24, 1240); ctx.close_path(); fill_stroke(ctx, '#a07a3a', 4)
+        # old street lamp
+        lx = 445
+        ctx.move_to(lx, 1240); ctx.line_to(lx, 860); ctx.set_source_rgba(*hexc('#1a1a1a')); ctx.set_line_width(12); ctx.stroke()
+        rrect(ctx, lx-26, 820, 52, 50, 8); ctx.set_source_rgba(1, 0.85, 0.45, 1); ctx.fill()
+        lg = cairo.RadialGradient(lx, 845, 10, lx, 845, 220); lg.add_color_stop_rgba(0, 1, 0.85, 0.45, 0.4); lg.add_color_stop_rgba(1, 1, 0.8, 0.4, 0)
+        ctx.set_source(lg); ctx.paint()
+        # sign board
+        rrect(ctx, 60, 1300, 420, 90, 12); fill_stroke(ctx, '#f2ead6', 5)
+        text(ctx, 'FORT KOCHI', 270, 1362, 50, '#7a1a1a')
     tape(ctx, 1640, -0.04, t)
 
 def lineup(ctx, t, s, sus, beat_t0):
@@ -651,7 +720,7 @@ def build(case, out_dir, name, stills=False):
     beats = []
     for b in case['beats']:
         d = dict(b); beats.append(d)
-    tl = Timeline(beats, lead=0.15, gap=0.12, think=1.5, spk=NARR)
+    tl = Timeline(beats, lead=0.15, gap=0.2, think=1.5, spk=NARR)
     total = tl.end + 0.8
     by = tl.by
 

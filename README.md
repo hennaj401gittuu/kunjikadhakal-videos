@@ -155,3 +155,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## 3-door Which Door Short (9:16, added 3 Dec 2026, Kandupidi run B)
 - `pz/door_vulture.py`: door_tusker.py variant with 3 doors (DX 200/540/880). New rooms: `room_hornets()` (paper `nest()`s + 150 animated `hornet()`s), `room_spikes(drop)` (descending spiked ceiling slab on chains, yellow down arrows), `room_vultures(spread, exit_glow)` (perched `vulture()`s on `branch()`es, bald heads, hooked beaks, spread wings, optional green EXIT door), DEAD ANIMALS / LIVING PEOPLE `card()`s. ANSWER: door 3 (vultures are scavengers). Clear female narrator; 54.9 s, -15 LUFS, bed 23 dB under the voice. `python3 door_vulture.py stills|render`.
+
+## Fort Kochi whodunit (9:16, added 3 Dec 2026, Kandupidi run C)
+- `pz/case_kochinets.py`: 1 TRUTH case where the killer's own statement is the only true one. New wd.py `flat()` location 'kochinets' (Fort Kochi at night: big Chinese fishing net `cnet()` on a cantilever boom with counterweight stones and a dipping net bowl, NET HUT with red window, old street lamp, FORT KOCHI sign). Timeline gap raised to 0.2 s (voice rule). ANSWER: Pradeep.

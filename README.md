@@ -170,3 +170,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Athirappilly treehouse whodunit (9:16, added 4 Dec 2026, Kandupidi run B)
 - `pz/case_treehouse.py`: 1 TRUTH case (Rajan "Ashraf did it" / Shalini "I didn't" / Ashraf "Rajan is honest"). New wd.py `flat()` location 'treehouse' (Athirappilly at night: continuous waterfall curtain with flowing streaks + mist, jungle silhouettes, big tree with a treehouse on a railed platform, red window, rope ladder, hanging lanterns, fireflies, ATHIRAPPILLY / TREEHOUSE RESORT sign). Clear female narrator; 48.9 s, -15 LUFS, bed ~20 dB under the voice. ANSWER: Rajan.
+
+## Umbrella-refund money Short (9:16, added 4 Dec 2026, Kandupidi run C)
+- `money/refund_short.py` (+ `ledger_refund.py`): swap_short.py variant on the new audio rules — clear female narrator (pz.NARR), gap 0.2 s, no bass in the pluck bed (HP 150 Hz, bed 21 dB under the voice + sidechain duck, sfx HP 120 Hz), -15 LUFS; writes stem_voice/stem_bed wavs for the level check. New: open striped `box()` umbrella with ₹300 tag, `rain()` overlay (beat key rain=True), `enter=[k]` beat key makes a character walk in again from off-screen, green-cap `capx()`. ANSWER: ₹200. `python3 refund_short.py stills|audio|render`.

@@ -631,6 +631,85 @@ def flat(ctx, t, s):
         # sign board
         rrect(ctx, 60, 1300, 420, 90, 12); fill_stroke(ctx, '#f2ead6', 5)
         text(ctx, 'FORT KOCHI', 270, 1362, 50, '#7a1a1a')
+    if scene == 'treehouse':
+        # Athirappilly at night: waterfall on the right, jungle trees, big treehouse with one red window, rope ladder, lanterns
+        # distant waterfall cliff
+        ctx.move_to(640, 1240); ctx.line_to(660, 760); ctx.curve_to(760, 700, 980, 690, W, 720); ctx.line_to(W, 1240); ctx.close_path()
+        ctx.set_source_rgba(*hexc('#141a30')); ctx.fill()
+        # one continuous water curtain spilling over a curved lip
+        ctx.move_to(730, 735); ctx.curve_to(800, 715, 940, 715, 1010, 735); ctx.line_to(1040, 1240); ctx.line_to(700, 1240); ctx.close_path()
+        g = cairo.LinearGradient(0, 720, 0, 1240); g.add_color_stop_rgba(0, 0.78, 0.88, 0.98, 0.9); g.add_color_stop_rgba(1, 0.62, 0.78, 0.95, 0.55)
+        ctx.set_source(g); ctx.fill()
+        rnd3 = random.Random(5)
+        for k in range(34):
+            x0 = rnd3.uniform(735, 1000); ph = rnd3.uniform(0, 500); ln = rnd3.uniform(80, 200)
+            yy = 730 + ((ph + t*300) % 520); spread = (yy-730)/510*0.12
+            xs = x0 + (x0-870)*spread
+            ctx.move_to(xs, yy); ctx.line_to(xs + (x0-870)*0.03, min(1240, yy+ln))
+            ctx.set_source_rgba(1, 1, 1, rnd3.uniform(0.35, 0.8)); ctx.set_line_width(rnd3.uniform(3, 7)); ctx.stroke()
+        ctx.move_to(730, 735); ctx.curve_to(800, 715, 940, 715, 1010, 735); ctx.set_source_rgba(1, 1, 1, 0.9); ctx.set_line_width(6); ctx.stroke()
+        for (rx, ry, rw) in ((690, 760, 60), (1010, 770, 70)):
+            ctx.move_to(rx, ry); ctx.line_to(rx + (rw if rx > 900 else -rw)*0.3, 1240); ctx.set_source_rgba(*hexc('#0e1326')); ctx.set_line_width(rw); ctx.stroke()
+        mist = cairo.RadialGradient(880, 1220, 20, 880, 1220, 300); mist.add_color_stop_rgba(0, 1, 1, 1, 0.45); mist.add_color_stop_rgba(1, 1, 1, 1, 0)
+        ctx.set_source(mist); ctx.paint()
+        # jungle silhouettes
+        rnd2 = random.Random(7)
+        for k in range(16):
+            x = rnd2.uniform(-40, W+40); r = rnd2.uniform(70, 140); y = rnd2.uniform(1080, 1180)
+            ctx.arc(x, y, r, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#0a1a14')); ctx.fill()
+        ctx.rectangle(0, 1200, W, H); ctx.set_source_rgba(*hexc('#0c1c16')); ctx.fill()
+        for k in range(30):
+            x = (k*41) % W; ctx.move_to(x, 1260); ctx.line_to(x+10, 1215 - (k % 3)*14); ctx.line_to(x+20, 1260); ctx.set_source_rgba(*hexc('#143024')); ctx.fill()
+        # big tree trunk
+        tx = 330
+        ctx.move_to(tx-80, 1250); ctx.curve_to(tx-60, 1000, tx-50, 700, tx-40, 460); ctx.line_to(tx+40, 460); ctx.curve_to(tx+50, 700, tx+60, 1000, tx+90, 1250); ctx.close_path()
+        g = cairo.LinearGradient(tx-80, 0, tx+90, 0); g.add_color_stop_rgba(0, *hexc('#2a1a10')); g.add_color_stop_rgba(0.5, *hexc('#5a3a22')); g.add_color_stop_rgba(1, *hexc('#2a1a10'))
+        ctx.set_source(g); ctx.fill()
+        for (cx_, cy_, r) in ((tx-170, 470, 170), (tx+150, 450, 180), (tx, 360, 190), (tx-260, 560, 110), (tx+270, 560, 120)):
+            ctx.arc(cx_, cy_, r, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#0f2a1c')); ctx.fill()
+            ctx.arc(cx_-r*0.25, cy_-r*0.25, r*0.55, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#17402a', 0.7)); ctx.fill()
+        # platform + hut
+        py = 900
+        rrect(ctx, tx-260, py, 520, 30, 6); fill_stroke(ctx, '#6a4a2a', 5)
+        for lx in (tx-240, tx+240):
+            ctx.move_to(lx, py+30); ctx.line_to(tx + (lx-tx)*0.25, py+180); ctx.set_source_rgba(*hexc('#4a3020')); ctx.set_line_width(12); ctx.stroke()
+        for k in range(9):  # railing
+            x = tx-250 + k*62; ctx.move_to(x, py); ctx.line_to(x, py-50); ctx.set_source_rgba(*hexc('#8a6a3a')); ctx.set_line_width(6); ctx.stroke()
+        ctx.move_to(tx-255, py-50); ctx.line_to(tx+255, py-50); ctx.stroke()
+        hx0, hx1, ht = tx-180, tx+180, 640
+        ctx.rectangle(hx0, ht, hx1-hx0, py-ht); fill_stroke(ctx, '#7a5430', 6)
+        ctx.set_source_rgba(0, 0, 0, 0.2); ctx.set_line_width(4)
+        for k in range(1, 9): ctx.move_to(hx0, ht + k*29); ctx.line_to(hx1, ht + k*29); ctx.stroke()
+        ctx.move_to(hx0-60, ht+10); ctx.line_to(tx, ht-150); ctx.line_to(hx1+60, ht+10); ctx.close_path(); fill_stroke(ctx, '#a8803a', 6)
+        ctx.set_source_rgba(0, 0, 0, 0.18); ctx.set_line_width(3)
+        for k in range(1, 10): u = k/10; ctx.move_to(tx, ht-150); ctx.line_to(hx0-60 + u*(hx1-hx0+120), ht+10); ctx.stroke()
+        a = 0.75 + 0.25*math.sin(t*6)
+        rrect(ctx, hx0+30, ht+60, 110, 90, 8); ctx.set_source_rgba(*hexc('#ff2a2a', a)); ctx.fill()
+        rg = cairo.RadialGradient(hx0+85, ht+105, 10, hx0+85, ht+105, 300); rg.add_color_stop_rgba(0, 1, 0.1, 0.1, 0.45*a); rg.add_color_stop_rgba(1, 1, 0, 0, 0)
+        ctx.set_source(rg); ctx.paint()
+        rrect(ctx, hx0+200, ht+70, 100, 190, 6); fill_stroke(ctx, '#2a1a10', 5)
+        # rope ladder
+        lx0, lx1 = tx+110, tx+170
+        sway = 6*math.sin(t*1.2)
+        ctx.set_source_rgba(*hexc('#c8a870')); ctx.set_line_width(5)
+        ctx.move_to(lx0, py+30); ctx.line_to(lx0+sway, 1240); ctx.stroke(); ctx.move_to(lx1, py+30); ctx.line_to(lx1+sway, 1240); ctx.stroke()
+        for k in range(1, 9):
+            u = k/9; yy = py+30 + u*(1240-py-30); ctx.move_to(lx0+sway*u, yy); ctx.line_to(lx1+sway*u, yy); ctx.stroke()
+        # hanging lanterns
+        for (qx, qy) in ((tx-235, py-120), (tx+235, py-120)):
+            ctx.move_to(qx, py-50); ctx.line_to(qx, qy); ctx.set_source_rgba(0.2, 0.2, 0.2, 1); ctx.set_line_width(3); ctx.stroke()
+            rrect(ctx, qx-16, qy, 32, 42, 6); ctx.set_source_rgba(1, 0.8, 0.4, 1); ctx.fill()
+            lg = cairo.RadialGradient(qx, qy+20, 5, qx, qy+20, 160); lg.add_color_stop_rgba(0, 1, 0.8, 0.4, 0.35); lg.add_color_stop_rgba(1, 1, 0.8, 0.4, 0)
+            ctx.set_source(lg); ctx.paint()
+        # fireflies
+        for k in range(14):
+            fx_ = (k*173 + 40*math.sin(t*0.7+k)) % W; fy_ = 1000 + (k*67 % 220) + 20*math.cos(t+k)
+            ctx.arc(fx_, fy_, 4, 0, 2*math.pi); ctx.set_source_rgba(0.85, 1, 0.4, 0.5 + 0.5*math.sin(t*4+k)); ctx.fill()
+        # sign board
+        rrect(ctx, 560, 1290, 470, 100, 12); fill_stroke(ctx, '#f2ead6', 5)
+        text(ctx, 'ATHIRAPPILLY', 795, 1352, 50, '#1a5a2a')
+        rrect(ctx, 600, 1395, 390, 56, 10); fill_stroke(ctx, '#1a5a2a', 4)
+        text(ctx, 'TREEHOUSE RESORT', 795, 1434, 32, '#ffffff')
     tape(ctx, 1640, -0.04, t)
 
 def lineup(ctx, t, s, sus, beat_t0):

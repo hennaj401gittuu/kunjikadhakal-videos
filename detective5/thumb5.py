@@ -1,0 +1,21 @@
+import sys, cairo, math
+sys.argv = ['x', 'none']
+sys.path.insert(0, '/home/claude/det5')
+exec(open('/home/claude/det5/ep5.py').read().split("if __name__ == '__main__':")[0])
+s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+c.save(); c.translate(W/2, H/2); c.scale(1.08, 1.08); c.translate(-1010, -500)
+bgs.paint(c, 'off')
+safe(c, 'open')
+glow(c, 1480, 700, 600, (1, 0.9, 0.6), 0.25)
+jasmine(c, SAFE[0] + 70, FLOOR - 60, 30)
+human(c, 1690, FLOOR - 40, 0.7, LAKSHMI, dict(face=-1, expr='scared', arm_l='up', arm_r='up'), 0.3)
+human(c, 560, FLOOR - 30, 0.74, ARJUN, dict(face=1, expr='shock', arm_r='point', arm_l='hip'), 0.3)
+human(c, 1080, FLOOR - 40, 0.68, ROHAN, dict(face=-1, expr='smug', arm_l='hip'), 0.3)
+dog(c, 250, FLOOR - 20, 0.62, 1, 'bark', 0.0)
+c.restore()
+c.rectangle(0, 0, W, 250); c.set_source_rgba(0, 0, 0, 1); c.fill()
+text(c, 'WHO STOLE THE PAYROLL?', W/2, 178, 118, '#ffffff')
+s.write_to_png('/home/claude/det5/out/thumb_full.png')
+from PIL import Image
+im = Image.open('/home/claude/det5/out/thumb_full.png').convert('RGB'); im.save('/home/claude/det5/out/KP_Who_Stole_the_Tea_Estate_Payroll_thumb.jpg', quality=90)
+im.resize((320, 180)).save('/home/claude/det5/out/thumb_small.png')

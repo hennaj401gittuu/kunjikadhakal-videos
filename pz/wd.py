@@ -710,6 +710,69 @@ def flat(ctx, t, s):
         text(ctx, 'ATHIRAPPILLY', 795, 1352, 50, '#1a5a2a')
         rrect(ctx, 600, 1395, 390, 56, 10); fill_stroke(ctx, '#1a5a2a', 4)
         text(ctx, 'TREEHOUSE RESORT', 795, 1434, 32, '#ffffff')
+    if scene == 'lighthouse':
+        # Thangassery lighthouse at night: sea + breakwater rocks, tall red-white striped tower with a sweeping beam, keeper's hut with one red window
+        ctx.rectangle(0, 1160, W, H); ctx.set_source_rgba(*hexc('#0d1838')); ctx.fill()
+        for k in range(16):
+            yy = 1180 + k*40; xx = (k*131 + t*22) % (W+200) - 100
+            ctx.set_source_rgba(0.6, 0.7, 1, 0.15); ctx.rectangle(xx, yy, 160, 4); ctx.fill()
+        lx, top = 300, 430
+        ang = math.sin(t*0.9)*0.5
+        for side in (1, -1):
+            a0 = ang + (0 if side > 0 else math.pi)
+            ex1 = lx + math.cos(a0)*1500; ey1 = top + 50 + math.sin(a0)*300
+            ctx.move_to(lx, top+50); ctx.line_to(ex1, ey1 - 130); ctx.line_to(ex1, ey1 + 130); ctx.close_path()
+            bg = cairo.RadialGradient(lx, top+50, 10, lx, top+50, 1300); bg.add_color_stop_rgba(0, 1, 0.95, 0.7, 0.5 if side > 0 else 0.22); bg.add_color_stop_rgba(1, 1, 0.95, 0.7, 0)
+            ctx.set_source(bg); ctx.fill()
+        ctx.move_to(0, 1250); ctx.curve_to(120, 1120, 420, 1110, 640, 1180); ctx.line_to(720, 1260); ctx.line_to(0, 1300); ctx.close_path()
+        ctx.set_source_rgba(*hexc('#161a26')); ctx.fill()
+        rnd4 = random.Random(9)
+        for k in range(12):
+            rx_ = rnd4.uniform(560, 1080); ry_ = rnd4.uniform(1230, 1290); r_ = rnd4.uniform(30, 60)
+            ctx.arc(rx_, ry_, r_, math.pi, 2*math.pi); ctx.set_source_rgba(*hexc('#232838')); ctx.fill()
+            ctx.arc(rx_-r_*0.3, ry_-r_*0.4, r_*0.3, 0, 2*math.pi); ctx.set_source_rgba(1, 1, 1, 0.06); ctx.fill()
+        for k in range(8):
+            fx_ = 600 + k*60 + 10*math.sin(t*2+k); ctx.arc(fx_, 1262, 14 + 6*math.sin(t*3+k), 0, 2*math.pi); ctx.set_source_rgba(1, 1, 1, 0.35); ctx.fill()
+        base_y, bw, tw = 1200, 110, 70
+        for k in range(8):
+            y0 = top + 120 + k*(base_y-top-120)/8; y1 = top + 120 + (k+1)*(base_y-top-120)/8
+            w0 = tw + (bw-tw)*(y0-top-120)/(base_y-top-120); w1 = tw + (bw-tw)*(y1-top-120)/(base_y-top-120)
+            ctx.move_to(lx-w0, y0); ctx.line_to(lx+w0, y0); ctx.line_to(lx+w1, y1); ctx.line_to(lx-w1, y1); ctx.close_path()
+            ctx.set_source_rgba(*hexc('#c8302c' if k % 2 == 0 else '#f2ece0')); ctx.fill()
+        sh = cairo.LinearGradient(lx-bw, 0, lx+bw, 0); sh.add_color_stop_rgba(0, 0, 0, 0.1, 0.0); sh.add_color_stop_rgba(0.55, 0, 0, 0.1, 0.0); sh.add_color_stop_rgba(1, 0, 0, 0.1, 0.5)
+        ctx.move_to(lx-tw, top+120); ctx.line_to(lx+tw, top+120); ctx.line_to(lx+bw, base_y); ctx.line_to(lx-bw, base_y); ctx.close_path(); ctx.set_source(sh); ctx.fill()
+        for wy in (650, 860, 1060):
+            rrect(ctx, lx-14, wy, 28, 44, 12); ctx.set_source_rgba(*hexc('#1a2440')); ctx.fill()
+        rrect(ctx, lx-100, top+100, 200, 22, 4); fill_stroke(ctx, '#222222', 4)
+        for k in range(9):
+            ctx.move_to(lx-95+k*23.7, top+100); ctx.line_to(lx-95+k*23.7, top+70); ctx.set_source_rgba(0.15, 0.15, 0.15, 1); ctx.set_line_width(4); ctx.stroke()
+        ctx.move_to(lx-100, top+70); ctx.line_to(lx+100, top+70); ctx.stroke()
+        ctx.rectangle(lx-60, top, 120, 100); ctx.set_source_rgba(1, 0.92, 0.6, 1); ctx.fill()
+        lg = cairo.RadialGradient(lx, top+50, 10, lx, top+50, 260); lg.add_color_stop_rgba(0, 1, 0.95, 0.7, 0.7); lg.add_color_stop_rgba(1, 1, 0.9, 0.6, 0)
+        ctx.set_source(lg); ctx.paint()
+        for k in range(1, 4):
+            ctx.move_to(lx-60+k*30, top); ctx.line_to(lx-60+k*30, top+100); ctx.set_source_rgba(0.2, 0.2, 0.2, 0.8); ctx.set_line_width(4); ctx.stroke()
+        ctx.move_to(lx-75, top); ctx.curve_to(lx-60, top-80, lx+60, top-80, lx+75, top); ctx.close_path(); fill_stroke(ctx, '#1d2a2a', 4)
+        ctx.move_to(lx, top-60); ctx.line_to(lx, top-110); ctx.set_line_width(5); ctx.stroke()
+        hx0, hx1, ht = 600, 1000, 900
+        ctx.rectangle(hx0, ht, hx1-hx0, 1240-ht); fill_stroke(ctx, '#d8ccb0', 6)
+        ctx.set_source_rgba(0, 0, 0, 0.14); ctx.rectangle(hx0+(hx1-hx0)*0.62, ht, (hx1-hx0)*0.38, 1240-ht); ctx.fill()
+        ctx.move_to(hx0-40, ht); ctx.line_to((hx0+hx1)/2, ht-140); ctx.line_to(hx1+40, ht); ctx.close_path(); fill_stroke(ctx, '#9a3a24', 6)
+        ctx.set_source_rgba(0, 0, 0, 0.2); ctx.set_line_width(3)
+        for k in range(1, 8):
+            yy = ht - 140 + k*18; hw = (k*18)*(hx1-hx0+80)/280
+            ctx.move_to((hx0+hx1)/2 - hw, yy); ctx.line_to((hx0+hx1)/2 + hw, yy); ctx.stroke()
+        a = 0.75 + 0.25*math.sin(t*6)
+        rrect(ctx, hx0+50, ht+70, 120, 90, 8); ctx.set_source_rgba(*hexc('#ff2a2a', a)); ctx.fill()
+        rg = cairo.RadialGradient(hx0+110, ht+115, 10, hx0+110, ht+115, 300); rg.add_color_stop_rgba(0, 1, 0.1, 0.1, 0.45*a); rg.add_color_stop_rgba(1, 1, 0, 0, 0)
+        ctx.set_source(rg); ctx.paint()
+        rrect(ctx, hx0+230, ht+110, 110, 230, 6); fill_stroke(ctx, '#3a2a1a', 5)
+        rrect(ctx, hx0+30, ht+190, 160, 44, 6); fill_stroke(ctx, '#1d2a5a', 4)
+        text(ctx, 'KEEPER', hx0+110, ht+223, 28, '#ffd23f')
+        rrect(ctx, 560, 1300, 480, 100, 12); fill_stroke(ctx, '#f2ead6', 5)
+        text(ctx, 'THANGASSERY', 800, 1362, 50, '#7a1a1a')
+        rrect(ctx, 620, 1405, 360, 56, 10); fill_stroke(ctx, '#7a1a1a', 4)
+        text(ctx, 'LIGHTHOUSE', 800, 1444, 34, '#ffffff')
     tape(ctx, 1640, -0.04, t)
 
 def lineup(ctx, t, s, sus, beat_t0):

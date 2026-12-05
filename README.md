@@ -186,3 +186,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Exact-change money Short (9:16, added 5 Dec 2026, Kandupidi run B)
 - `money/change_short.py` (+ `ledger_change.py`): refund_short.py variant (RAFEEQ FANCY / SHABNA BAKERY, torch prop `box()` with ₹150 tag on a display counter, TRICKED! stamp). Clear female narrator (NARR), bed ~24 dB under voice, -15 LUFS. ANSWER: ₹350 (never shown).
+
+## Surgeon story-riddle Short (9:16, added 5 Dec 2026, Kandupidi run C)
+- `money/surgeon_short.py` (+ `surgeon_verify.py`): rain_short.py look; new props scooter/helmet, night road with street lamps, CITY HOSPITAL + flashing ambulance, WARD 5 bed (lying figure), operation theatre (lamp, monitor, lit OT sign, table), gender-neutral `surgeon()` (scrubs, cap, mask, eyes only), arm `sling()`, `mini_card()`. Uses pz.NARR (clear female narrator) and change_short.build_mix (bed high-passed 150 Hz, ~21-25 dB under voice, -15 LUFS). ANSWER: surgeon is his mother. `python3 surgeon_short.py stills|render`.

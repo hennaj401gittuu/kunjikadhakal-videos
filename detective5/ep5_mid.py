@@ -146,7 +146,7 @@ def jeep(ctx, x, y, s=1.0, face=1, lights=True, police=False, t=0.0):
     ctx.set_source(lin(ctx, 0, -330, 0, -190, [(0, '#5a5236' if not police else '#2a3a8a'), (1, '#3a3420' if not police else '#1a2a6a')])); ctx.fill()
     ctx.rectangle(-40, -310, 140, 100); ctx.set_source_rgba(0.5, 0.7, 0.9, 0.45); ctx.fill()
     if police:
-        rrect(ctx, -160, -150, 260, 50, 8); ctx.set_source_rgba(*hexc('#1a3a8a')); ctx.fill(); text(ctx, 'POLICE', -30, -112, 36, '#ffffff')
+        rrect(ctx, -160, -150, 260, 50, 8); ctx.set_source_rgba(*hexc('#1a3a8a')); ctx.fill(); ctx.save(); ctx.translate(-30, -112); ctx.scale(face, 1); text(ctx, 'POLICE', 0, 0, 36, '#ffffff'); ctx.restore()
         on = int(t*4) % 2
         ctx.rectangle(-120, -352, 70, 22); ctx.set_source_rgba(1, 0.1, 0.1, 1 if on else 0.3); ctx.fill()
         ctx.rectangle(-50, -352, 70, 22); ctx.set_source_rgba(0.2, 0.4, 1, 0.3 if on else 1); ctx.fill()

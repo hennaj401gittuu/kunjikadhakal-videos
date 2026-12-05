@@ -1,0 +1,84 @@
+# Midnight Witness v4 — "Weird History" doodle format (from 6 Dec 2026)
+
+Modelled on the owner's two reference Shorts from the channel "Historical Doodle" (Cleopatra's crocodile-dung
+contraception; Byzantine princess Theophano mocked for her daily baths and her tiny golden fork). README_v3.md still
+applies for research/accuracy, never-repeat, safety rules, uploading and posting, except where this file says otherwise.
+Stick figures (stickscene.py) and render_short.py / render_seg.py are RETIRED for new videos: use doodle.py + render_doodle.py.
+
+## 1. Genre
+Weird, shocking, funny TRUE history about how people really lived: hygiene, beauty, medicine, food, sex-free romance
+and marriage customs, jobs, taxes, toilets, royal habits, strange laws, inventions of everyday things, famous people's odd
+habits. Always a famous name or a famous civilisation (Cleopatra, Roman emperors, Vikings, medieval monks, Versailles,
+Victorian London, Byzantine princesses, Tudor kings...). The twist is "they did WHAT?" plus a funny or ironic ending.
+Keep it family-friendly: no sexual detail, no gore, nothing mocking ethnic or religious groups (laugh at the practice,
+not at a people), no recent tragedies. Every fact from a source read in the run; legends marked "legend says".
+
+## 2. Script style (copy the reference)
+- Story told in quick past-tense sentences, like telling a friend a crazy fact. Short sentences, concrete objects.
+- Sentence 1 = the shocking claim in under 15 words ("In ancient Rome, the most valuable liquid wasn't wine.").
+  Sentence 2 = the punch ("It was urine."). No greeting, no "did you know", no channel name.
+- Then: who / how it worked / the most disgusting or surprising detail / a famous person's reaction / the ironic
+  ending or modern link ("That's why we still say money doesn't stink.").
+- Short: 130-165 words, 11-15 segments (one sentence each), 50-62 s. Long video: 1,500-2,100 words, 140-190 segments,
+  either one big story or "N strange things <civilisation> did" with 5-8 parts, each with its own mini-hook.
+- Script settings: MODE = "short" | "long", MOOD = "curious" (or "dark"), SPEED = 1.0, GAP = 0.2, PITCH = 0.96, EMPH = [key words].
+
+## 3. THE GOLDEN RULE: draw exactly what the sentence says
+The owner rejected a version where the pictures only showed people standing. EVERY segment must show the object,
+action or reaction the sentence mentions:
+- an object is mentioned -> it is on screen, big (an "insert" close-up or a thing in the scene);
+- an action is mentioned -> a person does it (pose / action / held item: stomping, sniffing, pinching nose, brushing...);
+- a reaction -> the face shows it (disgust, shock, laugh...) and the camera can shake;
+- a number or money -> coins, a tablet or a sign; smell -> stink lines; clean/shiny -> sparkle.
+Before rendering, go through the list sentence by sentence and check this. Max 3 people per scene; the main person
+always big. Use "insert" close-ups for 2-4 key objects per Short.
+
+## 4. Scene DSL (render_doodle.py)
+seg("doodle", text, bg=..., shot="wide"|"medium"|"close", people=[...], things=[...], focus=[x,y], zoom="in"|"out", fx=...)
+seg("insert", text, bg=..., obj={kind, s, y, stink, sparkle, spin, bob, label}, fx=...)   # one object filling the frame, background blurred
+seg("card", text, title=..., small=...)                                                     # long videos only: chapter card
+
+people item: {"look": LOOK, "x": 0-1, "emo": EMO, "pose": POSE, "held": THING, "action": ACTION, "facing": 1|-1,
+              "s": size mult, "y": feet (0-1 of H), "stink": True, "sparkle_teeth": True, "sweat": True}
+              or build a look inline: outfit, cloth, cloth2, skin, hair, haircol, head, headcloth, beard, jewel, makeup, female, body.
+things item:  {"kind", "x", "y" (base, 0-1 of H), "s", "front": True (drawn over people), "stink", "sparkle", "spin", "bob", "label" (sign text)}
+
+- LOOKS: cleopatra, egypt_woman, egypt_servant, egypt_old_woman, egypt_man, egypt_priest, pharaoh, emperor, roman_young,
+  roman_senator, roman_general, roman_woman, roman_worker, poet, queen, princess, king, noble_man, peasant_man,
+  peasant_woman, maid, monk, nun, bishop, doctor, lady_1700s, gentleman_1700s, victorian_man, victorian_woman, merchant, child.
+- outfits: egypt_dress, egypt_kilt, toga, gown, royal_robe, robe, monk, nun, kaftan, tunic, peasant, soldier, victorian.
+  hair: egypt_bob, bob, long, long_wavy, braids, bun, short, short_curly, receding, tonsure, bald.
+  head: egypt_band, headband, crown, tiara, veil, headscarf, wimple, cap, laurel, helmet, turban, tophat, wig_white.
+  skin: light, fair, tan, olive, brown, dark. jewel: collar, pearls, cross. makeup: kohl.
+- EMO: neutral, happy, bliss, smug, smirk, laugh, grin, shock, scared, disgust, sad, cry, worried, angry, proud.
+- POSE: stand, point, wave, cheer, hips, shock, hold, hold2, think, shrug, pray, cover_mouth, reach, stir, pinch_nose,
+  sniff, offer, brush, write, facepalm, both_out, carry.  ACTION: stomp, jump, walk, shake (head).
+- THINGS: pot_urine, vat, toga_pile, toga_clean, amphora, jar, bowl, scroll, scroll_open, quill, book, lamp, candle,
+  goblet, fork, crown, coins, big_coin, tax_tablet, sign (label=text), plate, bread, herbs, potion, dung, cat, chest,
+  bathtub, bed, table, throne, twig_brush, smoke, steam.
+- BACKGROUNDS: egypt_palace, egypt_house, egypt_bedroom, nile, temple, roman_street, fullery, bathhouse, throne_room,
+  castle_hall, banquet, church/byzantine, street/medieval_street, market, bedroom, apothecary/kitchen/workshop,
+  balcony/night, field/village/battlefield, plain.
+- fx: smoke, steam, sparkle, rays, shake (camera shake on a shock line), dark, flash.
+- If a story needs an object or setting that does not exist yet, ADD it to doodle.py (thing() or background()) in the
+  same flat-colour + thick-outline style, test-render it, and push it to mw-engine with the run.
+
+## 5. Look (matches the reference)
+Vertical 1080x1920 Shorts (long videos 1920x1080). Full-colour cartoon, thick dark outlines, warm lamp-lit grade,
+slow camera push-in (or pull-out) on every shot, quick cuts every 3-5 s with a soft whoosh, ONE big word on screen at a
+time (Bebas Neue, white with black outline, centre at 2/3 height; numbers and EMPH words in yellow), faint
+"Midnight Witness" mark top-right, light storybook music under the voice. No hook title box.
+
+## 6. Build
+Short:  python3 ENG/tts_all.py ; python3 ENG/render_doodle.py one 0 (and 2-3 more; LOOK at frames) ;
+        nohup python3 ENG/render_doodle.py work 0 2 & nohup python3 ENG/render_doodle.py work 1 2 & (wait for WORKER DONE) ;
+        python3 ENG/render_doodle.py final  -> short.mp4.  Cover: a frame of the most striking scene (ffmpeg -ss T) as cover.jpg.
+Long:   same with MODE = "long" -> video.mp4 (two-pass encode if over 95 MB). Thumbnail: a bright doodle scene of the
+        main person with the key object + 2-4 huge words (see section 7).
+Example: example_doodle_short.py (Roman urine tax, approved by the owner on 5 Dec 2026).
+
+## 7. Titles, thumbnails, captions
+- Short titles: curiosity + emoji + #Shorts, e.g. "Rome Taxed Pee. Here's Why 🏺 #Shorts", "Cleopatra's Disgusting Birth Control 🐊 #Shorts".
+- Long titles: "Disgusting Things <Civilisation> Did Every Day", "The Weirdest Habits of <Famous Person>", "What Life Was REALLY Like in <Place/Era>".
+- Long thumbnail: render a single 1280x720 doodle frame (render_doodle scene drawn at landscape) with the main person
+  reacting (disgust/shock) next to the key object, plus 2-4 huge yellow/white words (e.g. "THEY DRANK THIS?").

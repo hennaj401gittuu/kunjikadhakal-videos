@@ -5,7 +5,7 @@ import os
 MD=os.environ.get("MW_MODELS", os.path.expanduser("~/mwmodels"))
 k=Kokoro(f"{MD}/kokoro-v1.0.onnx",f"{MD}/voices-v1.0.bin")
 os.makedirs("vo",exist_ok=True)
-SR=24000; P=0.93
+SR=24000; P=float(globals().get("PITCH", 0.93)); SPEED=float(globals().get("SPEED", 0.9)); VOICE=globals().get("VOICE", "am_michael"); GAP=float(globals().get("GAP", 0.38))
 def lower(a):
     # pitch down via resample trick with ffmpeg
     sf.write("/tmp/x.wav",a,SR)
@@ -20,14 +20,14 @@ for i,(sc,p,t) in enumerate(S):
     sents=[x.strip() for x in re.split(r'(?<=[.!?:])\s+(?=[A-Z0-9])',t) if x.strip()]
     pieces=[];cur=0.0;st=[]
     for s_ in sents:
-        a,sr=k.create(s_,voice="am_michael",speed=0.9,lang="en-us")
+        a,sr=k.create(s_,voice=VOICE,speed=SPEED,lang="en-us")
         a=np.asarray(a,dtype=np.float32)
         # trim silence
         nz=np.where(np.abs(a)>0.01)[0]
         if len(nz): a=a[max(0,nz[0]-240):nz[-1]+2400]
-        a=lower(a)
+        a=lower(a) if P != 1.0 else a
         st.append([round(cur,3),round(cur+len(a)/SR,3),s_])
-        pieces.append(a); gap=np.zeros(int(SR*0.38)); pieces.append(gap); cur+=len(a)/SR+0.38
+        pieces.append(a); gap=np.zeros(int(SR*GAP)); pieces.append(gap); cur+=len(a)/SR+GAP
     aud=np.concatenate(pieces)
     sf.write(out,aud,SR)
     m={"i":i,"dur":round(len(aud)/SR,3),"sents":st}

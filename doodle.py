@@ -754,6 +754,55 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         c.set_source_rgb(*INK); c.set_line_width(3); c.new_path(); c.move_to(-8, 0); c.line_to(-8, -420); c.stroke(); c.new_path(); c.move_to(8, 0); c.line_to(8, -420); c.stroke()
         ellipse(c, 0, -430, 26, 26, GOLD, 4); poly(c, [(-10, -6), (10, -6), (6, 0), (-6, 0)], GOLD, 2)
         for k in range(3): ellipse(c, 0, -440 + k * 3, 12, 4, (1, 0.9, 0.5), 0, stroke=False) if k == 0 else None
+    elif kind == "razor":            # big old straight razor, blade open
+        poly(c, [(-14, 0), (14, 0), (18, -170), (-18, -170)], (0.32, 0.2, 0.12), lw)
+        for k in range(3): ellipse(c, 0, -40 - k * 50, 6, 6, GOLD, 2)
+        ellipse(c, 0, -172, 14, 14, (0.6, 0.62, 0.66), 3)
+        c.new_path(); c.move_to(-10, -175); c.line_to(-30, -330); c.curve_to(10, -360, 70, -340, 80, -300); c.line_to(14, -170); c.close_path(); fill_stroke(c, (0.86, 0.88, 0.92), lw)
+        c.set_source_rgba(1, 1, 1, 0.7); c.set_line_width(8); c.new_path(); c.move_to(-14, -200); c.line_to(-26, -310); c.stroke()
+    elif kind == "beard_token":      # Russian beard-tax token: coin with a beard + moustache, "PAID"
+        ellipse(c, 0, -110, 110, 110, col(colr, (0.72, 0.45, 0.25)), 6); ellipse(c, 0, -110, 92, 92, (0.82, 0.55, 0.3), 4)
+        c.new_path(); c.move_to(-50, -120); c.curve_to(-55, -60, -25, -40, 0, -35); c.curve_to(25, -40, 55, -60, 50, -120)
+        c.curve_to(30, -100, -30, -100, -50, -120); c.close_path(); fill_stroke(c, (0.6, 0.36, 0.18), 4)
+        blob(c, [(-45, -130), (-20, -140), (0, -128), (20, -140), (45, -130), (20, -118), (0, -122), (-20, -118)], (0.55, 0.32, 0.16), 3)
+        ellipse(c, -22, -165, 7, 7, INK, 0); ellipse(c, 22, -165, 7, 7, INK, 0)
+        c.select_font_face("Bebas Neue"); c.set_font_size(44); te = c.text_extents("PAID")
+        c.move_to(-te.x_advance / 2, -52); c.set_source_rgb(1, 0.92, 0.6); c.show_text("PAID")
+    elif kind == "comb":             # antler comb with teeth, in Viking style
+        poly(c, [(-130, -60), (130, -60), (130, -110), (-130, -110)], col(colr, (0.92, 0.86, 0.7)), lw)
+        for k in range(14):
+            xk = -122 + k * 18.5; poly(c, [(xk, -60), (xk + 10, -60), (xk + 8, 0), (xk + 2, 0)], col(colr, (0.92, 0.86, 0.7)), 2.5)
+        poly(c, [(-140, -105), (140, -105), (140, -125), (-140, -125)], (0.6, 0.42, 0.24), 4)
+        for k in range(5): ellipse(c, -100 + k * 50, -85, 9, 9, (0.6, 0.42, 0.24), 2)
+    elif kind == "coffin":           # simple wooden coffin standing upright
+        poly(c, [(-60, 0), (60, 0), (85, -260), (55, -360), (-55, -360), (-85, -260)], (0.5, 0.32, 0.18), lw)
+        poly(c, [(-10, -300), (10, -300), (10, -150), (-10, -150)], (0.85, 0.7, 0.4), 3)
+        poly(c, [(-45, -240), (45, -240), (45, -220), (-45, -220)], (0.85, 0.7, 0.4), 3)
+    elif kind == "cut_beard":        # a loose cut-off beard tied with a ribbon
+        blob(c, [(-60, -200), (60, -200), (70, -120), (30, -20), (0, 0), (-30, -20), (-70, -120)], col(colr, (0.5, 0.3, 0.15)), lw)
+        for k in range(5): c.set_source_rgba(*INK, 0.4); c.set_line_width(3); c.new_path(); c.move_to(-40 + k * 20, -170); c.curve_to(-40 + k * 20, -110, -30 + k * 15, -60, -10 + k * 5, -25); c.stroke()
+        poly(c, [(-62, -205), (62, -205), (62, -180), (-62, -180)], (0.8, 0.15, 0.2), 4)
+    elif kind == "tweezers":         # bronze Viking tweezers
+        c.set_source_rgb(0.78, 0.55, 0.25); c.set_line_width(16)
+        c.new_path(); c.move_to(0, -260); c.curve_to(-30, -200, -40, -80, -22, 0); c.stroke()
+        c.new_path(); c.move_to(0, -260); c.curve_to(30, -200, 40, -80, 22, 0); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(3)
+        for sx in (-1, 1):
+            c.new_path(); c.move_to(0, -268); c.curve_to(sx * -38, -200, sx * -48, -80, sx * -30, 0); c.stroke()
+        ellipse(c, 0, -262, 18, 12, (0.78, 0.55, 0.25), 3)
+        poly(c, [(-28, -150), (28, -150), (24, -138), (-24, -138)], GOLD, 2)
+    elif kind == "ear_pick":         # tiny bone ear pick on a ring
+        ellipse(c, 0, -250, 26, 26, None, 6)
+        poly(c, [(-7, -224), (7, -224), (5, -30), (-5, -30)], (0.95, 0.9, 0.78), 4)
+        ellipse(c, 0, -20, 14, 20, (0.95, 0.9, 0.78), 4)
+        for k in range(3): c.set_source_rgba(*INK, 0.5); c.set_line_width(2); c.new_path(); c.move_to(-6, -180 + k * 40); c.line_to(6, -172 + k * 40); c.stroke()
+    elif kind == "soap":             # chunky bar of grey-yellow lye soap with bubbles
+        poly(c, [(-110, 0), (110, 0), (120, -90), (-100, -90)], col(colr, (0.92, 0.86, 0.6)), lw)
+        poly(c, [(-100, -90), (120, -90), (95, -125), (-120, -125)], (0.97, 0.93, 0.72), lw)
+        c.select_font_face("Bebas Neue"); c.set_font_size(54); te = c.text_extents("LYE")
+        c.move_to(-te.x_advance / 2 + 5, -25); c.set_source_rgb(*INK); c.show_text("LYE")
+        for (bx, by, br) in [(-80, -160, 22), (-30, -190, 15), (40, -170, 26), (90, -210, 14), (0, -240, 18)]:
+            ellipse(c, bx, by, br, br, (0.85, 0.93, 1.0), 3)
     elif kind == "bandage":          # roll of linen bandage, unrolling
         ellipse(c, -40, -60, 60, 60, (0.98, 0.97, 0.94), lw); ellipse(c, -40, -60, 20, 20, (0.85, 0.83, 0.78), 3)
         poly(c, [(-40, 0), (140, 0), (150, -30), (-40, -30)], (0.98, 0.97, 0.94), 4)

@@ -189,3 +189,9 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Surgeon story-riddle Short (9:16, added 5 Dec 2026, Kandupidi run C)
 - `money/surgeon_short.py` (+ `surgeon_verify.py`): rain_short.py look; new props scooter/helmet, night road with street lamps, CITY HOSPITAL + flashing ambulance, WARD 5 bed (lying figure), operation theatre (lamp, monitor, lit OT sign, table), gender-neutral `surgeon()` (scrubs, cap, mask, eyes only), arm `sling()`, `mini_card()`. Uses pz.NARR (clear female narrator) and change_short.build_mix (bed high-passed 150 Hz, ~21-25 dB under voice, -15 LUFS). ANSWER: surgeon is his mother. `python3 surgeon_short.py stills|render`.
+
+## Malayalam on-screen text (from 5 Dec 2026) — `mltext.py` + `fonts/Manjari-Bold.ttf`
+- ALL on-screen text (captions, labels, bubbles, signs, cards, thumbnails) is now in MALAYALAM. Never draw Malayalam with cairo's toy text API (select_font_face/show_text): it does not shape conjuncts. Use `mltext.draw(ctx, text, cx, cy, size, color, stroke, hi, max_w, max_lines, anchor)`: shapes with Pillow + libraqm, wraps at spaces, shrinks to fit `max_w`, `*words*` in the highlight colour, thick outline. `mltext.measure()` for layout.
+- Font: Manjari Bold (traditional conjuncts). Do NOT use Baloo Chettan 2 (reformed-script forms look wrong). No emoji inside Malayalam text. Digits, ₹, ? and ! are fine.
+- Keep `mltext.py` and `fonts/` together (copy both next to your scene code). `python3 mltext.py` writes a test image: check that ന്റ, ത്ത, ണ്ണ, ച്ച, ഷ്ട look joined.
+- Existing modules still draw English with Poppins: when reusing them, replace their caption/label/bubble/card text calls with mltext.draw.

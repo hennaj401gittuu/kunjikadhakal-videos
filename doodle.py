@@ -180,6 +180,13 @@ def hair_back(c, cx, cy, r, style, hc, lw):
                     ellipse(c, cx + side * r * 1.05, cy + r * (0.2 + k * 0.38), r * 0.17, r * 0.2, shade(hc, 1.25), lw * 0.7)
     elif style == "bun":
         ellipse(c, cx, cy - r * 1.05, r * 0.42, r * 0.36, hc, lw)
+    elif style == "periwig":     # big curly baroque wig (Louis XIV era men)
+        for side in (-1, 1):
+            for k in range(6):
+                ellipse(c, cx + side * r * (1.05 + 0.08 * (k % 2)), cy + r * (-0.6 + k * 0.42), r * 0.36, r * 0.32, hc, lw * 0.8)
+        for k in range(7):
+            a = math.pi * (1.05 + k * 0.15)
+            ellipse(c, cx + math.cos(a) * r * 1.0, cy - r * 0.1 + math.sin(a) * r * 1.0, r * 0.38, r * 0.34, hc, lw * 0.8)
 
 
 def hair_front(c, cx, cy, r, style, hc, lw):
@@ -204,6 +211,11 @@ def hair_front(c, cx, cy, r, style, hc, lw):
             pts.append((cx + math.cos(a) * rr, cy - r * 0.05 + math.sin(a) * rr))
         pts += [(cx + r * 0.85, cy - r * 0.2), (cx + r * 0.3, cy - r * 0.55), (cx - r * 0.4, cy - r * 0.5), (cx - r * 0.95, cy - r * 0.15)]
         blob(c, pts, hc, lw, 0.3 if style != "short" else 0.5)
+    elif style == "periwig":
+        for k in range(7):
+            a = math.pi * (1.1 + k * 0.133)
+            ellipse(c, cx + math.cos(a) * r * 0.92, cy - r * 0.2 + math.sin(a) * r * 0.85, r * 0.3, r * 0.27, hc, lw * 0.8)
+        c.set_source_rgba(1, 1, 1, 0.15); c.set_line_width(r * 0.06); c.new_path(); c.arc(cx - r * 0.2, cy - r * 0.6, r * 0.4, math.pi * 1.1, math.pi * 1.5); c.stroke()
     elif style == "receding":
         for side in (-1, 1):
             blob(c, [(cx + side * r * 0.98, cy + r * 0.25), (cx + side * r * 1.05, cy - r * 0.35), (cx + side * r * 0.75, cy - r * 0.75), (cx + side * r * 0.82, cy - r * 0.2)], hc, lw)
@@ -512,6 +524,18 @@ LOOKS = {
     "victorian_woman": dict(outfit="gown", cloth="teal", cloth2="cream", skin="light", hair="bun", haircol="brown", jewel="pearls", female=True),
     "merchant": dict(outfit="kaftan", cloth="green", skin="tan", hair="short", haircol="black", head="turban", headcloth="cream", beard="black", female=False),
     "child": dict(outfit="tunic", cloth="blue", cloth2="brown", skin="tan", hair="short", haircol="brown", body="child", female=False),
+    # Versailles (Louis XIV era)
+    "louis_xiv": dict(outfit="victorian", cloth=(0.18, 0.24, 0.62), cloth2="white", skin="fair", hair="periwig", haircol="black", head="crown", female=False),
+    "louis_xiv_nightgown": dict(outfit="robe", cloth="cream", skin="fair", hair="periwig", haircol="black", female=False),
+    "courtier": dict(outfit="victorian", cloth="maroon", cloth2="white", skin="light", hair="periwig", haircol="brown", female=False),
+    "courtier_2": dict(outfit="victorian", cloth="teal", cloth2="cream", skin="fair", hair="periwig", haircol="blonde", female=False),
+    "court_lady": dict(outfit="gown", cloth="blue", cloth2="cream", skin="light", hair="bun", haircol="brown", jewel="pearls", female=True),
+    "palatine": dict(outfit="gown", cloth="green", cloth2="gold", skin="fair", hair="bun", haircol="brown", jewel="pearls", female=True, body="round"),
+    "lully": dict(outfit="victorian", cloth="black", cloth2="white", skin="tan", hair="periwig", haircol="brown", female=False),
+    "royal_surgeon": dict(outfit="victorian", cloth="black", cloth2="white", skin="fair", hair="periwig", haircol="grey", female=False),
+    "royal_doctor": dict(outfit="robe", cloth="black", skin="fair", hair="periwig", haircol="grey", female=False),
+    "swiss_guard": dict(outfit="soldier", cloth="red", cloth2="blue", skin="fair", hair="short", haircol="brown", beard="brown", female=False),
+    "valet": dict(outfit="victorian", cloth="navy", cloth2="white", skin="fair", hair="short", haircol="white", head="wig_white", female=False),
 }
 
 
@@ -655,6 +679,103 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
     elif kind == "throne":
         poly(c, [(-110, 0), (-110, -360), (-70, -410), (70, -410), (110, -360), (110, 0)], GOLD, 6)
         poly(c, [(-80, -150), (-80, -340), (80, -340), (80, -150)], (0.55, 0.1, 0.15), 5)
+    elif kind == "chaise_percee":   # royal 'pierced chair': velvet box-chair with a hidden pot
+        poly(c, [(-120, 0), (-120, -170), (120, -170), (120, 0)], (0.55, 0.33, 0.16), lw)
+        poly(c, [(-100, -20), (-100, -150), (100, -150), (100, -20)], (0.62, 0.40, 0.2), 4)
+        for sx in (-120, 120): poly(c, [(sx - 10, -170), (sx + 10, -170), (sx + 10, -260), (sx - 10, -260)], GOLD, 4)
+        poly(c, [(-130, -170), (130, -170), (120, -200), (-120, -200)], (0.7, 0.12, 0.18), lw)
+        poly(c, [(-110, -260), (110, -260), (110, -420), (-110, -420)], (0.7, 0.12, 0.18), lw)
+        for k in range(3): ellipse(c, -60 + k * 60, -340, 10, 10, GOLD, 3)
+        ellipse(c, 0, -186, 55, 12, (0.15, 0.1, 0.08), 3)
+        # pot peeking out underneath
+        ellipse(c, 0, -10, 70, 16, (0.97, 0.97, 0.97), 4); ellipse(c, 0, -10, 70, 6, (0.25, 0.4, 0.75), 0, stroke=False)
+    elif kind == "chamber_pot":
+        c.new_path(); c.move_to(-90, -110); c.curve_to(-100, -20, -60, 0, 0, 0); c.curve_to(60, 0, 100, -20, 90, -110); c.close_path(); fill_stroke(c, (0.98, 0.97, 0.95), lw)
+        ellipse(c, 0, -110, 100, 22, (0.98, 0.97, 0.95), lw); ellipse(c, 0, -110, 82, 14, col(colr, (0.93, 0.8, 0.3)), 3)
+        c.set_source_rgb(0.25, 0.4, 0.75); c.set_line_width(8); c.new_path(); c.move_to(-95, -95); c.curve_to(-30, -88, 30, -88, 95, -95); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.arc(112, -65, 30, -math.pi / 2, math.pi / 2); c.stroke()
+        for k in range(3): ellipse(c, -40 + k * 40, -45, 10, 10, (0.25, 0.4, 0.75), 2)
+    elif kind == "sword":            # court smallsword, point up
+        poly(c, [(-7, -40), (7, -40), (2, -300), (-2, -300)], (0.85, 0.87, 0.9), 3)
+        poly(c, [(-50, -40), (50, -40), (50, -28), (-50, -28)], GOLD, 4)
+        poly(c, [(-9, -28), (9, -28), (9, 0), (-9, 0)], (0.3, 0.2, 0.12), 3); ellipse(c, 0, 4, 14, 14, GOLD, 3)
+        c.set_source_rgba(1, 1, 1, 0.6); c.set_line_width(2); c.new_path(); c.move_to(-1, -50); c.line_to(-1, -280); c.stroke()
+    elif kind == "tricorne":         # black three-cornered hat
+        c.new_path(); c.move_to(-120, -20); c.curve_to(-60, -10, 60, -10, 120, -20); c.curve_to(100, -90, 60, -120, 0, -125); c.curve_to(-60, -120, -100, -90, -120, -20); c.close_path()
+        fill_stroke(c, (0.12, 0.11, 0.13), lw)
+        c.set_source_rgb(*GOLD); c.set_line_width(6); c.new_path(); c.move_to(-112, -28); c.curve_to(-60, -18, 60, -18, 112, -28); c.stroke()
+        ellipse(c, -70, -40, 14, 14, (0.95, 0.95, 0.95), 3)
+    elif kind == "shirt":            # white linen shirt with lace ruffles
+        poly(c, [(-80, 0), (-90, -170), (-150, -150), (-170, -210), (-80, -260), (80, -260), (170, -210), (150, -150), (90, -170), (80, 0)], (0.99, 0.99, 0.97), lw)
+        for k in range(5): ellipse(c, 0, -240 + k * 22, 26, 10, (0.95, 0.94, 0.9), 2)
+        for sx in (-160, 160): ellipse(c, sx, -180, 18, 26, (0.95, 0.94, 0.9), 2)
+    elif kind == "perfume":
+        blob(c, [(-50, 0), (-62, -60), (-30, -110), (-16, -130), (16, -130), (30, -110), (62, -60), (50, 0)], col(colr, (0.95, 0.6, 0.75)), lw, 0.45)
+        ellipse(c, 0, -150, 22, 24, GOLD, 4)
+        c.set_source_rgba(1, 1, 1, 0.45); c.set_line_width(8); c.new_path(); c.arc(-15, -55, 30, math.pi * 0.9, math.pi * 1.35); c.stroke()
+        c.set_source_rgba(1, 0.75, 0.85, 0.5); c.set_line_width(4)
+        for k in range(3):
+            c.new_path(); c.move_to(30 + k * 18, -165)
+            c.curve_to(55 + k * 18, -185 - math.sin(t * 3 + k) * 8, 30 + k * 18, -210, 60 + k * 18, -235); c.stroke()
+    elif kind == "pheasant":         # whole roast bird on a silver platter
+        ellipse(c, 0, -14, 150, 32, (0.85, 0.86, 0.88), lw)
+        blob(c, [(-100, -30), (-110, -80), (-60, -130), (30, -135), (100, -100), (110, -40)], (0.78, 0.45, 0.2), lw)
+        for sx in (-70, 85): c.set_source_rgb(0.95, 0.92, 0.85); c.set_line_width(10); c.new_path(); c.move_to(sx, -60); c.line_to(sx + (-30 if sx < 0 else 30), -120); c.stroke()
+        c.set_source_rgba(1, 1, 1, 0.3); c.set_line_width(10); c.new_path(); c.arc(-20, -85, 45, math.pi * 1.1, math.pi * 1.5); c.stroke()
+        for k in range(4): ellipse(c, -110 + k * 70, -25, 14, 9, (0.3, 0.55, 0.25), 2)
+    elif kind == "soup":             # bowl of soup with steam
+        c.new_path(); c.move_to(-90, -50); c.curve_to(-85, 20, 85, 20, 90, -50); c.close_path(); fill_stroke(c, (0.96, 0.95, 0.92), lw)
+        c.set_source_rgb(0.25, 0.4, 0.75); c.set_line_width(6); c.new_path(); c.move_to(-80, -30); c.curve_to(-30, -18, 30, -18, 80, -30); c.stroke()
+        ellipse(c, 0, -50, 90, 18, (0.96, 0.95, 0.92), lw); ellipse(c, 0, -50, 76, 12, col(colr, (0.75, 0.55, 0.25)), 0, stroke=False)
+        for k in range(3):
+            ph = (t * 0.6 + k * 0.33) % 1
+            c.set_source_rgba(1, 1, 1, 0.55 * (1 - ph)); c.set_line_width(7); c.new_path(); c.move_to(-30 + k * 30, -60 - ph * 30)
+            c.curve_to(-45 + k * 30, -90 - ph * 40, -15 + k * 30, -110 - ph * 40, -30 + k * 30, -140 - ph * 40); c.stroke()
+    elif kind == "pliers":           # old tooth-pulling pliers
+        c.set_source_rgb(0.55, 0.57, 0.6); c.set_line_width(18)
+        c.new_path(); c.move_to(-20, 0); c.curve_to(-25, -80, -10, -150, 15, -230); c.stroke()
+        c.new_path(); c.move_to(20, 0); c.curve_to(25, -80, 10, -150, -15, -230); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(3)
+        c.new_path(); c.move_to(-20, 0); c.curve_to(-25, -80, -10, -150, 15, -230); c.stroke()
+        c.new_path(); c.move_to(20, 0); c.curve_to(25, -80, 10, -150, -15, -230); c.stroke()
+        ellipse(c, 0, -130, 14, 14, (0.4, 0.42, 0.45), 3)
+        ellipse(c, 0, -250, 26, 30, (0.98, 0.97, 0.9), 4)
+    elif kind == "tooth":            # big cartoon molar
+        c.new_path(); c.move_to(-80, -200); c.curve_to(-110, -120, -70, -60, -60, 0); c.curve_to(-40, 10, -20, -60, 0, -70)
+        c.curve_to(20, -60, 40, 10, 60, 0); c.curve_to(70, -60, 110, -120, 80, -200); c.curve_to(40, -235, 20, -200, 0, -215); c.curve_to(-20, -200, -40, -235, -80, -200); c.close_path()
+        fill_stroke(c, col(colr, (0.98, 0.96, 0.88)), lw)
+        c.set_source_rgba(1, 1, 1, 0.6); c.set_line_width(10); c.new_path(); c.arc(-30, -150, 30, math.pi * 1.0, math.pi * 1.5); c.stroke()
+    elif kind == "scalpel":          # Félix's curved royal blade
+        poly(c, [(-8, 0), (8, 0), (8, -110), (-8, -110)], (0.45, 0.3, 0.18), 4)
+        c.new_path(); c.move_to(-8, -110); c.curve_to(-30, -170, -10, -230, 40, -260); c.curve_to(10, -210, 5, -160, 8, -110); c.close_path(); fill_stroke(c, (0.85, 0.87, 0.9), 4)
+        poly(c, [(-16, -104), (16, -104), (16, -116), (-16, -116)], GOLD, 3)
+    elif kind == "staff":            # tall conductor's cane
+        c.set_source_rgb(0.42, 0.26, 0.14); c.set_line_width(16); c.new_path(); c.move_to(0, 0); c.line_to(0, -420); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(3); c.new_path(); c.move_to(-8, 0); c.line_to(-8, -420); c.stroke(); c.new_path(); c.move_to(8, 0); c.line_to(8, -420); c.stroke()
+        ellipse(c, 0, -430, 26, 26, GOLD, 4); poly(c, [(-10, -6), (10, -6), (6, 0), (-6, 0)], GOLD, 2)
+        for k in range(3): ellipse(c, 0, -440 + k * 3, 12, 4, (1, 0.9, 0.5), 0, stroke=False) if k == 0 else None
+    elif kind == "bandage":          # roll of linen bandage, unrolling
+        ellipse(c, -40, -60, 60, 60, (0.98, 0.97, 0.94), lw); ellipse(c, -40, -60, 20, 20, (0.85, 0.83, 0.78), 3)
+        poly(c, [(-40, 0), (140, 0), (150, -30), (-40, -30)], (0.98, 0.97, 0.94), 4)
+        for k in range(4): c.set_source_rgba(*INK, 0.25); c.set_line_width(2); c.new_path(); c.move_to(k * 35, -2); c.line_to(k * 35, -28); c.stroke()
+    elif kind == "wig":              # huge curly periwig on a stand
+        c.set_source_rgb(0.4, 0.26, 0.14); c.set_line_width(12); c.new_path(); c.move_to(0, 0); c.line_to(0, -150); c.stroke()
+        ellipse(c, 0, -4, 60, 12, (0.4, 0.26, 0.14), 4)
+        hc = col(colr, HAIRS["black"])
+        for k in range(14):
+            a = math.pi * (0.95 + k * 0.08)
+            ellipse(c, math.cos(a) * 90, -200 + math.sin(a) * 90 + (60 if k in (0, 13) else 0), 36, 36, hc, 4)
+        for k in range(5): ellipse(c, -100 + k * 50, -150 + (k % 2) * 10, 34, 40, hc, 4)
+        for side in (-1, 1):
+            for j in range(3): ellipse(c, side * 95, -110 + j * 40, 30, 28, hc, 4)
+    elif kind == "palace_gate":      # gilded iron gate section
+        for k in range(9):
+            xx = -260 + k * 65; c.set_source_rgb(*INK); c.set_line_width(10); c.new_path(); c.move_to(xx, 0); c.line_to(xx, -380); c.stroke()
+            poly(c, [(xx - 12, -380), (xx + 12, -380), (xx, -420)], GOLD, 3)
+        for yy in (-60, -300): poly(c, [(-280, yy), (280, yy), (280, yy - 18), (-280, yy - 18)], GOLD, 4)
+        ellipse(c, 0, -210, 60, 60, GOLD, 5); ellipse(c, 0, -210, 38, 38, (0.95, 0.85, 0.4), 3)
+        for k in range(12):
+            a = k * math.pi / 6; c.set_source_rgb(*GOLD); c.set_line_width(6); c.new_path(); c.move_to(math.cos(a) * 62, -210 + math.sin(a) * 62); c.line_to(math.cos(a) * 95, -210 + math.sin(a) * 95); c.stroke()
     elif kind == "smoke":
         for k in range(4):
             ph = (t * 0.4 + k * 0.25) % 1
@@ -927,6 +1048,87 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
         _arch_window(c, W * 0.5, H * 0.08, W * 0.18, H * 0.24, (0.8, 0.88, 0.95))
         _floor(c, W, H, H * 0.68, (0.75, 0.78, 0.78), "tiles")
         thing(c, "steam", W * 0.5, H * 0.65, 2.0, t)
+    elif kind in ("versailles", "hall_of_mirrors"):
+        _vgrad(c, W, 0, H * 0.68, (0.96, 0.9, 0.74), (0.88, 0.78, 0.58))
+        n = 4
+        for k in range(n):
+            x = W * (0.125 + k * 0.25)
+            # arched mirror with gold frame and soft reflections
+            w = W * 0.15; h = H * 0.44; y = H * 0.14
+            c.new_path(); c.move_to(x - w / 2 - 14, y + h + 10); c.line_to(x - w / 2 - 14, y + w / 2); c.arc(x, y + w / 2, w / 2 + 14, math.pi, 2 * math.pi); c.line_to(x + w / 2 + 14, y + h + 10); c.close_path(); fill_stroke(c, GOLD, 5)
+            c.new_path(); c.move_to(x - w / 2, y + h); c.line_to(x - w / 2, y + w / 2); c.arc(x, y + w / 2, w / 2, math.pi, 2 * math.pi); c.line_to(x + w / 2, y + h); c.close_path(); fill_stroke(c, (0.72, 0.8, 0.86), 4)
+            c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(14); c.new_path(); c.move_to(x - w * 0.3, y + h * 0.9); c.line_to(x + w * 0.1, y + h * 0.3); c.stroke()
+            c.set_source_rgba(*INK, 0.35); c.set_line_width(3)
+            for j in range(1, 4): c.new_path(); c.move_to(x - w / 2, y + w / 2 + j * (h - w / 2) / 4); c.line_to(x + w / 2, y + w / 2 + j * (h - w / 2) / 4); c.stroke()
+            c.new_path(); c.move_to(x, y); c.line_to(x, y + h); c.stroke()
+        for k in range(n + 1):   # gold pilasters
+            x = W * (k * 0.25)
+            poly(c, [(x - W * 0.02, H * 0.08), (x + W * 0.02, H * 0.08), (x + W * 0.02, H * 0.68), (x - W * 0.02, H * 0.68)], (0.9, 0.72, 0.35), 4)
+        poly(c, [(0, 0), (W, 0), (W, H * 0.08), (0, H * 0.08)], (0.9, 0.72, 0.35), 4)
+        for k in range(12): ellipse(c, W * (0.04 + k * 0.083), H * 0.04, 12, 12, (1, 0.86, 0.45), 3)
+        for x in (W * 0.25, W * 0.75):   # chandeliers
+            c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(x, 0); c.line_to(x, H * 0.06); c.stroke()
+            ellipse(c, x, H * 0.09, W * 0.05, H * 0.025, GOLD, 4)
+            for j in range(-3, 4):
+                cx_ = x + j * W * 0.015; ellipse(c, cx_, H * 0.07, 6, 9, (1, 0.92, 0.55), 2)
+                g = cairo.RadialGradient(cx_, H * 0.07, 2, cx_, H * 0.07, 60); g.add_color_stop_rgba(0, 1, 0.9, 0.5, 0.4); g.add_color_stop_rgba(1, 1, 0.9, 0.5, 0)
+                c.set_source(g); c.new_path(); c.arc(cx_, H * 0.07, 60, 0, 7); c.fill()
+            for j in range(5): ellipse(c, x - W * 0.03 + j * W * 0.015, H * 0.12 + (j % 2) * 8, 5, 9, (0.85, 0.92, 1), 2)
+        _floor(c, W, H, H * 0.68, (0.62, 0.42, 0.24), "tiles")
+        g = cairo.RadialGradient(W * 0.5, H * 0.35, 50, W * 0.5, H * 0.4, H); g.add_color_stop_rgba(0, 1, 0.9, 0.6, 0.15); g.add_color_stop_rgba(1, 0.2, 0.1, 0, 0.3)
+        c.set_source(g); c.paint()
+    elif kind in ("versailles_outside", "versailles_gate"):
+        _vgrad(c, W, 0, H * 0.4, (0.55, 0.75, 0.95), (0.88, 0.92, 0.96))
+        # long palace facade with rows of windows and a central pavilion
+        fy0, fy1 = H * 0.16, H * 0.58
+        poly(c, [(0, fy1), (0, fy0 + H * 0.06), (W, fy0 + H * 0.06), (W, fy1)], (0.95, 0.86, 0.7), 5)
+        poly(c, [(0, fy0 + H * 0.06), (W, fy0 + H * 0.06), (W, fy0), (0, fy0)], (0.35, 0.4, 0.5), 5)   # slate roof
+        poly(c, [(W * 0.38, fy1), (W * 0.38, fy0 - H * 0.04), (W * 0.62, fy0 - H * 0.04), (W * 0.62, fy1)], (0.97, 0.9, 0.75), 5)
+        poly(c, [(W * 0.36, fy0 - H * 0.04), (W * 0.5, fy0 - H * 0.12), (W * 0.64, fy0 - H * 0.04)], (0.35, 0.4, 0.5), 5)
+        ellipse(c, W * 0.5, fy0 + H * 0.0, W * 0.025, W * 0.025, GOLD, 4)
+        for row in range(3):
+            for k in range(16):
+                xx = W * (0.03 + k * 0.062); yy = fy0 + H * (0.09 + row * 0.115)
+                poly(c, [(xx, yy), (xx + W * 0.03, yy), (xx + W * 0.03, yy + H * 0.08), (xx, yy + H * 0.08)], (0.45, 0.55, 0.68), 3)
+                poly(c, [(xx - 4, yy - 6), (xx + W * 0.03 + 4, yy - 6), (xx + W * 0.03 + 4, yy), (xx - 4, yy)], GOLD, 2)
+        _floor(c, W, H, fy1, (0.78, 0.72, 0.62), "sand")
+        if kind == "versailles_gate":
+            for k in range(4):
+                c.save(); c.translate(W * (0.12 + k * 0.25), H * 0.74); thing(c, "palace_gate", 0, 0, H / 1300); c.restore()
+    elif kind in ("royal_bedroom", "kings_bedroom"):
+        _vgrad(c, W, 0, H * 0.68, (0.82, 0.6, 0.3), (0.7, 0.48, 0.22))
+        for k in range(7): poly(c, [(W * (k * 0.16), H * 0.05), (W * (k * 0.16 + 0.012), H * 0.05), (W * (k * 0.16 + 0.012), H * 0.68), (W * (k * 0.16), H * 0.68)], GOLD, 2)
+        # canopy bed in the back
+        bx = W * 0.5
+        poly(c, [(bx - W * 0.2, H * 0.06), (bx + W * 0.2, H * 0.06), (bx + W * 0.2, H * 0.13), (bx - W * 0.2, H * 0.13)], (0.7, 0.12, 0.18), 5)
+        for k in range(8): ellipse(c, bx - W * 0.18 + k * W * 0.052, H * 0.13, W * 0.022, H * 0.018, GOLD, 3)
+        for sx in (-1, 1): poly(c, [(bx + sx * W * 0.2, H * 0.13), (bx + sx * W * 0.13, H * 0.13), (bx + sx * W * 0.16, H * 0.6), (bx + sx * W * 0.22, H * 0.6)], (0.75, 0.14, 0.2), 5)
+        poly(c, [(bx - W * 0.13, H * 0.13), (bx + W * 0.13, H * 0.13), (bx + W * 0.13, H * 0.5), (bx - W * 0.13, H * 0.5)], (0.95, 0.88, 0.7), 4)
+        poly(c, [(bx - W * 0.17, H * 0.5), (bx + W * 0.17, H * 0.5), (bx + W * 0.17, H * 0.6), (bx - W * 0.17, H * 0.6)], (0.97, 0.95, 0.9), 5)
+        # gilded balustrade separating the bed from the crowd
+        for k in range(15):
+            xx = W * (0.05 + k * 0.064)
+            poly(c, [(xx - 9, H * 0.6), (xx + 9, H * 0.6), (xx + 12, H * 0.69), (xx - 12, H * 0.69)], GOLD, 3)
+        poly(c, [(0, H * 0.585), (W, H * 0.585), (W, H * 0.605), (0, H * 0.605)], GOLD, 4)
+        _floor(c, W, H, H * 0.69, (0.6, 0.4, 0.22), "tiles")
+        g = cairo.RadialGradient(W * 0.5, H * 0.4, 50, W * 0.5, H * 0.4, H); g.add_color_stop_rgba(0, 1, 0.85, 0.5, 0.12); g.add_color_stop_rgba(1, 0.1, 0.03, 0, 0.4)
+        c.set_source(g); c.paint()
+    elif kind in ("corridor", "staircase"):
+        _vgrad(c, W, 0, H * 0.68, (0.78, 0.72, 0.6), (0.6, 0.54, 0.44))
+        for k in range(3):
+            x = W * (0.18 + k * 0.32); w = W * 0.2; h = H * 0.5; y = H * 0.12
+            c.new_path(); c.move_to(x - w / 2, y + h); c.line_to(x - w / 2, y + w / 2); c.arc(x, y + w / 2, w / 2, math.pi, 2 * math.pi); c.line_to(x + w / 2, y + h); c.close_path()
+            fill_stroke(c, (0.32, 0.27, 0.22), 5)
+        if kind == "staircase":
+            for k in range(8):
+                yy = H * (0.68 + k * 0.04); poly(c, [(W * (0.55 - k * 0.03), yy), (W, yy), (W, yy + H * 0.04), (W * (0.55 - k * 0.03), yy + H * 0.04)], shade((0.8, 0.76, 0.7), 1 - k * 0.03), 4)
+            poly(c, [(0, H * 0.68), (W * 0.55, H * 0.68), (W * 0.3, H), (0, H)], (0.7, 0.66, 0.6), 4)
+        else:
+            _floor(c, W, H, H * 0.68, (0.7, 0.66, 0.6), "tiles")
+        for x in (W * 0.02, W * 0.98):
+            c.save(); c.translate(x, H * 0.42); thing(c, "candle", 0, 0, 0.7, t); c.restore()
+        g = cairo.RadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.45, H); g.add_color_stop_rgba(0, 1, 0.8, 0.45, 0.08); g.add_color_stop_rgba(1, 0.05, 0.03, 0, 0.5)
+        c.set_source(g); c.paint()
     else:  # plain parchment
         _vgrad(c, W, 0, H, (0.95, 0.9, 0.8), (0.85, 0.78, 0.65))
     # paper grain + vignette (shared look)

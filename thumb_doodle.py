@@ -21,7 +21,7 @@ for i, pe in enumerate(J.get("people", [])):
 for th in J.get("things", []):
     if th.get("front"):
         d.thing(c, th["kind"], th.get("x", 0.5) * W, th.get("y", 0.85) * H, th.get("s", 1) * ps, 0, th.get("label"))
-        if th.get("stink"): d.stink_lines(c, th["x"] * W, th["y"] * H - 175 * th.get("s", 1) * ps, 120 * th.get("s", 1) * ps, 0.3)
+        if th.get("stink"): d.stink_lines(c, th["x"] * W, th["y"] * H - th.get("stink_h", 175) * th.get("s", 1) * ps, 120 * th.get("s", 1) * ps, 0.3)
 # big words, right side (landscape) or top (vertical)
 words = J.get("words", [])
 fs = H * (0.17 if not vertical else 0.085)

@@ -269,6 +269,19 @@ def headwear(c, cx, cy, r, kind, lw, cloth=None):
     elif kind == "turban":
         blob(c, [(cx - r * 1.08, cy - r * 0.25), (cx - r * 1.1, cy - r * 0.9), (cx - r * 0.4, cy - r * 1.35), (cx + r * 0.5, cy - r * 1.35), (cx + r * 1.1, cy - r * 0.9), (cx + r * 1.08, cy - r * 0.25),
                  (cx, cy - r * 0.5)], col(cloth, CLOTH["cream"]), lw, 0.45)
+    elif kind == "ming_hat":      # black Ming official's hat with two side wings
+        poly(c, [(cx - r * 0.85, cy - r * 0.55), (cx - r * 0.8, cy - r * 1.3), (cx + r * 0.8, cy - r * 1.3), (cx + r * 0.85, cy - r * 0.55)], CLOTH["black"], lw)
+        poly(c, [(cx - r * 0.55, cy - r * 1.3), (cx - r * 0.5, cy - r * 1.6), (cx + r * 0.5, cy - r * 1.6), (cx + r * 0.55, cy - r * 1.3)], CLOTH["black"], lw)
+        for side in (-1, 1):
+            poly(c, [(cx + side * r * 0.8, cy - r * 1.0), (cx + side * r * 1.75, cy - r * 1.12), (cx + side * r * 1.78, cy - r * 0.92), (cx + side * r * 0.82, cy - r * 0.82)], CLOTH["black"], lw * 0.8)
+        c.set_source_rgb(*col(cloth, GOLD)) if cloth else c.set_source_rgb(0.35, 0.33, 0.36); c.set_line_width(r * 0.08)
+        c.new_path(); c.move_to(cx - r * 0.82, cy - r * 0.7); c.line_to(cx + r * 0.82, cy - r * 0.7); c.stroke()
+    elif kind == "ming_crown":    # Ming emperor's black-and-gold winged crown
+        poly(c, [(cx - r * 0.85, cy - r * 0.55), (cx - r * 0.8, cy - r * 1.45), (cx + r * 0.8, cy - r * 1.45), (cx + r * 0.85, cy - r * 0.55)], CLOTH["black"], lw)
+        for side in (-1, 1):
+            blob(c, [(cx + side * r * 0.3, cy - r * 1.45), (cx + side * r * 0.9, cy - r * 1.9), (cx + side * r * 1.0, cy - r * 1.55), (cx + side * r * 0.6, cy - r * 1.35)], GOLD, lw * 0.8)
+        c.set_source_rgb(*GOLD); c.set_line_width(r * 0.12); c.new_path(); c.move_to(cx - r * 0.84, cy - r * 0.72); c.line_to(cx + r * 0.84, cy - r * 0.72); c.stroke()
+        ellipse(c, cx, cy - r * 1.05, r * 0.16, r * 0.16, (0.8, 0.15, 0.15), lw * 0.6)
     elif kind == "tophat":
         poly(c, [(cx - r * 0.65, cy - r * 0.7), (cx - r * 0.6, cy - r * 1.9), (cx + r * 0.6, cy - r * 1.9), (cx + r * 0.65, cy - r * 0.7)], CLOTH["black"], lw)
         ellipse(c, cx, cy - r * 0.7, r * 1.05, r * 0.16, CLOTH["black"], lw)
@@ -918,6 +931,64 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         blob(c, [(-55, -30), (-50, -120), (-20, -145), (10, -120), (15, -30)], (0.3, 0.55, 0.5), 4)
         ellipse(c, 45, -80, 36, 36, None, 5)
         for k in range(4): a = k * math.pi / 4; c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(45 + math.cos(a) * 36, -80 + math.sin(a) * 36); c.line_to(45 - math.cos(a) * 36, -80 - math.sin(a) * 36); c.stroke()
+    elif kind == "coffee_pot":       # tall copper coffee pot with spout and black coffee steam
+        poly(c, [(-60, 0), (-48, -200), (48, -200), (60, 0)], col(colr, (0.78, 0.45, 0.22)), lw)
+        ellipse(c, 0, -205, 52, 14, shade(col(colr, (0.78, 0.45, 0.22)), 0.8), lw)
+        poly(c, [(-20, -205), (20, -205), (12, -240), (-12, -240)], shade(col(colr, (0.78, 0.45, 0.22)), 0.8), lw)
+        ellipse(c, 0, -246, 12, 10, GOLD, 4)
+        c.new_path(); c.move_to(50, -60); c.curve_to(110, -80, 110, -170, 140, -200); c.line_to(150, -190); c.curve_to(125, -150, 125, -60, 56, -30); c.close_path(); fill_stroke(c, shade(col(colr, (0.78, 0.45, 0.22)), 0.9), lw)
+        c.set_source_rgb(*INK); c.set_line_width(14); c.new_path(); c.move_to(-50, -170); c.curve_to(-130, -160, -130, -40, -55, -40); c.stroke()
+        c.set_source_rgba(1, 1, 1, 0.3); c.set_line_width(10); c.new_path(); c.move_to(-25, -180); c.line_to(-32, -30); c.stroke()
+        c.set_source_rgba(0.95, 0.95, 0.95, 0.6); c.set_line_width(7)
+        for k in range(2):
+            c.new_path(); x0 = 145 + k * 20; c.move_to(x0, -210)
+            for j in range(4): c.curve_to(x0 - 15, -225 - j * 30 - 10 * math.sin(t * 3 + k), x0 + 15, -240 - j * 30, x0, -255 - j * 30)
+            c.stroke()
+    elif kind == "teapot":           # round blue-and-white china teapot
+        ellipse(c, 0, -90, 110, 90, col(colr, (0.95, 0.95, 0.98)), lw)
+        for k in range(3): ellipse(c, -50 + k * 50, -95, 18, 18, (0.2, 0.35, 0.75), 3)
+        c.set_source_rgb(0.2, 0.35, 0.75); c.set_line_width(8); c.new_path(); c.move_to(-100, -60); c.curve_to(-30, -45, 30, -45, 100, -60); c.stroke()
+        ellipse(c, 0, -178, 50, 14, col(colr, (0.95, 0.95, 0.98)), lw); ellipse(c, 0, -198, 14, 12, (0.2, 0.35, 0.75), 4)
+        c.new_path(); c.move_to(100, -110); c.curve_to(150, -120, 160, -160, 185, -175); c.line_to(192, -162); c.curve_to(170, -140, 160, -90, 104, -70); c.close_path(); fill_stroke(c, col(colr, (0.95, 0.95, 0.98)), lw)
+        c.set_source_rgb(*INK); c.set_line_width(14); c.new_path(); c.move_to(-105, -140); c.curve_to(-180, -130, -180, -50, -100, -55); c.stroke()
+        c.set_source_rgba(0.95, 0.95, 0.95, 0.6); c.set_line_width(7); c.new_path(); c.move_to(190, -180)
+        for j in range(3): c.curve_to(175, -195 - j * 30 - 8 * math.sin(t * 3), 205, -210 - j * 30, 190, -225 - j * 30)
+        c.stroke()
+    elif kind == "cup":              # china cup on a saucer, filled with coffee (default) or tea (colr)
+        ellipse(c, 0, -8, 90, 16, (0.97, 0.97, 0.99), lw)
+        c.new_path(); c.move_to(-60, -100); c.curve_to(-58, -20, 58, -20, 60, -100); c.close_path(); fill_stroke(c, (0.97, 0.97, 0.99), lw)
+        ellipse(c, 0, -100, 60, 14, (0.97, 0.97, 0.99), lw); ellipse(c, 0, -100, 50, 9, col(colr, (0.28, 0.16, 0.08)), 0, stroke=False)
+        c.set_source_rgb(0.2, 0.35, 0.75); c.set_line_width(6); c.new_path(); c.move_to(-57, -75); c.curve_to(-20, -66, 20, -66, 57, -75); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(10); c.new_path(); c.arc(70, -68, 22, -math.pi / 2, math.pi / 2); c.stroke()
+    elif kind == "toilet_paper":     # big sheet of old paper, curling at the corner (colr for tint)
+        cc = col(colr, (0.96, 0.9, 0.72))
+        poly(c, [(-130, 0), (-120, -260), (130, -250), (120, -10)], cc, lw)
+        c.new_path(); c.move_to(130, -250); c.curve_to(90, -230, 100, -200, 80, -190); c.line_to(130, -200); c.close_path(); fill_stroke(c, shade(cc, 0.85), 4)
+        c.set_source_rgba(0.55, 0.45, 0.25, 0.35); c.set_line_width(3)
+        for k in range(7): c.new_path(); c.move_to(-110, -230 + k * 32); c.curve_to(-40, -226 + k * 32, 40, -236 + k * 32, 110, -230 + k * 32); c.stroke()
+    elif kind == "hand_mirror":      # gilded hand mirror
+        c.set_source_rgb(*GOLD); poly(c, [(-14, 0), (14, 0), (12, -110), (-12, -110)], GOLD, 4)
+        ellipse(c, 0, -200, 85, 100, GOLD, lw); ellipse(c, 0, -200, 68, 82, (0.75, 0.85, 0.92), 4)
+        c.set_source_rgba(1, 1, 1, 0.6); c.set_line_width(10); c.new_path(); c.move_to(-35, -240); c.line_to(10, -270); c.stroke()
+    elif kind == "lead_pot":         # little pot of white lead paste (ceruse) with a brush
+        c.new_path(); c.move_to(-80, -110); c.line_to(-70, 0); c.line_to(70, 0); c.line_to(80, -110); c.close_path(); fill_stroke(c, (0.55, 0.7, 0.85), lw)
+        ellipse(c, 0, -110, 82, 18, (0.55, 0.7, 0.85), lw); ellipse(c, 0, -112, 70, 12, (0.98, 0.98, 0.98), 3)
+        poly(c, [(20, -118), (34, -122), (110, -260), (96, -262)], (0.55, 0.35, 0.18), 4)
+        ellipse(c, 24, -120, 16, 12, (0.99, 0.99, 0.99), 3)
+        c.set_source_rgb(*INK); c.set_line_width(3); c.select_font_face("Sans", 0, 1); c.set_font_size(30)
+        e = c.text_extents("LEAD"); c.move_to(-e.width / 2, -50); c.show_text("LEAD")
+    elif kind == "prison_bars":      # iron bar window/door section
+        poly(c, [(-150, 0), (-150, -360), (150, -360), (150, 0)], (0.25, 0.25, 0.28), 6)
+        for k in range(6): poly(c, [(-130 + k * 52, -350), (-118 + k * 52, -350), (-118 + k * 52, -10), (-130 + k * 52, -10)], (0.55, 0.56, 0.6), 3)
+        poly(c, [(-150, -200), (150, -200), (150, -184), (-150, -184)], (0.55, 0.56, 0.6), 3)
+    elif kind == "egg":              # cracked raw egg spilling its white into a dish
+        ellipse(c, 0, -14, 110, 22, (0.85, 0.88, 0.92), lw)
+        blob(c, [(-80, -20), (-60, -40), (0, -46), (60, -38), (85, -20), (0, -10)], (0.97, 0.97, 0.94), 3, 0.5)
+        ellipse(c, 10, -34, 26, 16, (0.98, 0.72, 0.15), 3)
+        for side in (-1, 1):
+            c.save(); c.translate(side * 55, -120); c.rotate(side * 0.35)
+            c.new_path(); c.arc(0, 0, 48, 0, math.pi); c.line_to(-48, 0); [c.line_to(-48 + k * 16, -14 if k % 2 else 0) for k in range(1, 7)]; c.close_path()
+            fill_stroke(c, (0.98, 0.95, 0.88), lw); c.restore()
     elif kind == "smoke":
         for k in range(4):
             ph = (t * 0.4 + k * 0.25) % 1
@@ -1286,6 +1357,46 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
         for x in (W * 0.02, W * 0.98):
             c.save(); c.translate(x, H * 0.42); thing(c, "candle", 0, 0, 0.7, t); c.restore()
         g = cairo.RadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.45, H); g.add_color_stop_rgba(0, 1, 0.8, 0.45, 0.08); g.add_color_stop_rgba(1, 0.05, 0.03, 0, 0.5)
+        c.set_source(g); c.paint()
+    elif kind in ("prison", "cell"):
+        _stone_wall(c, W, 0, H * 0.68, (0.55, 0.53, 0.5), rnd, 150, 70)
+        x0, y0, w, h = W * 0.62, H * 0.12, W * 0.26, H * 0.18          # barred window with daylight
+        poly(c, [(x0, y0), (x0 + w, y0), (x0 + w, y0 + h), (x0, y0 + h)], (0.75, 0.85, 0.95), 6)
+        for k in range(5): poly(c, [(x0 + w * (0.12 + k * 0.19), y0), (x0 + w * (0.12 + k * 0.19) + 12, y0), (x0 + w * (0.12 + k * 0.19) + 12, y0 + h), (x0 + w * (0.12 + k * 0.19), y0 + h)], (0.3, 0.3, 0.33), 3)
+        _light_rays(c, W, H, x0, y0 + h, n=3, a=0.12, t=t)
+        for k in range(4):                                           # chains on the wall
+            c.set_source_rgb(0.3, 0.3, 0.32); c.set_line_width(6); c.new_path(); c.arc(W * 0.12, H * (0.22 + k * 0.035), 14, 0, 7); c.stroke()
+        _floor(c, W, H, H * 0.68, (0.45, 0.42, 0.38), "tiles")
+        for k in range(30): c.set_source_rgb(0.82, 0.7, 0.35); c.set_line_width(3); xx = rnd.uniform(0, W); yy = rnd.uniform(H * 0.7, H); c.new_path(); c.move_to(xx, yy); c.line_to(xx + rnd.uniform(-30, 30), yy - rnd.uniform(5, 15)); c.stroke()
+        g = cairo.RadialGradient(W * 0.6, H * 0.4, 50, W * 0.5, H * 0.5, H); g.add_color_stop_rgba(0, 1, 0.85, 0.55, 0.1); g.add_color_stop_rgba(1, 0.03, 0.02, 0.05, 0.55)
+        c.set_source(g); c.paint()
+    elif kind in ("swedish_palace", "rococo"):
+        _vgrad(c, W, 0, H * 0.68, (0.82, 0.86, 0.9), (0.68, 0.74, 0.8))
+        for k in range(4):
+            x = W * (0.06 + k * 0.3); poly(c, [(x, H * 0.08), (x + W * 0.2, H * 0.08), (x + W * 0.2, H * 0.6), (x, H * 0.6)], (0.9, 0.92, 0.95), 5)
+            c.set_source_rgb(*GOLD); c.set_line_width(6); c.new_path(); c.rectangle(x + 15, H * 0.08 + 15, W * 0.2 - 30, H * 0.52 - 30); c.stroke()
+            ellipse(c, x + W * 0.1, H * 0.16, 28, 20, GOLD, 3)
+        _floor(c, W, H, H * 0.68, (0.62, 0.45, 0.3), "planks")
+        g = cairo.RadialGradient(W * 0.5, H * 0.4, 50, W * 0.5, H * 0.5, H); g.add_color_stop_rgba(0, 1, 0.9, 0.6, 0.12); g.add_color_stop_rgba(1, 0.05, 0.03, 0.02, 0.4)
+        c.set_source(g); c.paint()
+    elif kind in ("chinese_palace", "forbidden_city", "ming_palace"):
+        _vgrad(c, W, 0, H * 0.68, (0.78, 0.2, 0.16), (0.6, 0.13, 0.1))
+        for x in (W * 0.1, W * 0.37, W * 0.63, W * 0.9):                    # red lacquer columns with gold bands
+            poly(c, [(x - W * 0.04, H * 0.06), (x + W * 0.04, H * 0.06), (x + W * 0.04, H * 0.68), (x - W * 0.04, H * 0.68)], (0.72, 0.1, 0.1), 5)
+            for yy in (H * 0.1, H * 0.62): poly(c, [(x - W * 0.045, yy), (x + W * 0.045, yy), (x + W * 0.045, yy + H * 0.02), (x - W * 0.045, yy + H * 0.02)], GOLD, 4)
+        poly(c, [(0, 0), (W, 0), (W, H * 0.06), (0, H * 0.06)], (0.2, 0.45, 0.4), 5)                   # painted beam
+        for k in range(12): ellipse(c, W * (0.04 + k * 0.085), H * 0.03, W * 0.02, H * 0.012, GOLD, 3)
+        for x in (W * 0.235, W * 0.765):                                    # red lanterns
+            c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(x, H * 0.06); c.line_to(x, H * 0.14); c.stroke()
+            ellipse(c, x, H * 0.18, W * 0.05, H * 0.04, (0.9, 0.2, 0.15), 5)
+            poly(c, [(x - W * 0.02, H * 0.215), (x + W * 0.02, H * 0.215), (x + W * 0.02, H * 0.23), (x - W * 0.02, H * 0.23)], GOLD, 3)
+            g = cairo.RadialGradient(x, H * 0.18, 5, x, H * 0.18, W * 0.2); g.add_color_stop_rgba(0, 1, 0.75, 0.3, 0.35); g.add_color_stop_rgba(1, 1, 0.6, 0.2, 0); c.set_source(g); c.paint()
+        poly(c, [(W * 0.3, H * 0.3), (W * 0.7, H * 0.3), (W * 0.7, H * 0.5), (W * 0.3, H * 0.5)], (0.95, 0.85, 0.55), 6)    # gold dragon panel
+        c.set_source_rgb(0.85, 0.6, 0.15); c.set_line_width(14); c.new_path(); c.move_to(W * 0.34, H * 0.45)
+        c.curve_to(W * 0.42, H * 0.3, W * 0.5, H * 0.5, W * 0.58, H * 0.34); c.curve_to(W * 0.62, H * 0.3, W * 0.66, H * 0.38, W * 0.66, H * 0.42); c.stroke()
+        ellipse(c, W * 0.66, H * 0.42, W * 0.025, W * 0.02, (0.85, 0.6, 0.15), 4)
+        _floor(c, W, H, H * 0.68, (0.55, 0.5, 0.45), "tiles")
+        g = cairo.RadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.5, H); g.add_color_stop_rgba(0, 1, 0.85, 0.5, 0.12); g.add_color_stop_rgba(1, 0.05, 0.02, 0.02, 0.45)
         c.set_source(g); c.paint()
     else:  # plain parchment
         _vgrad(c, W, 0, H, (0.95, 0.9, 0.8), (0.85, 0.78, 0.65))

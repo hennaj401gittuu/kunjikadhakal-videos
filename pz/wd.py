@@ -898,7 +898,7 @@ def build(case, out_dir, name, stills=False):
 
     os.makedirs(out_dir, exist_ok=True)
     if stills:
-        pts = [b['t0'] + (b['t1']-b['t0'])*0.8 for b in tl.beats]
+        pts = sorted([b['t0'] + (b['t1']-b['t0'])*f for b in tl.beats for f in ((0.35, 0.9) if b.get('scene') in ('place','solo','summary','lineup','rule') else (0.8,))])
         for i, tt in enumerate(pts):
             surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); ctx = cairo.Context(surf); draw(ctx, tt)
             surf.write_to_png(f'{out_dir}/{name}.still{i:02d}.png')

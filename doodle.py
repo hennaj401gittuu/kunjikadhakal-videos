@@ -230,6 +230,8 @@ def headwear(c, cx, cy, r, kind, lw, cloth=None):
         c.new_path(); c.save(); c.translate(cx, cy - r * 0.42); c.scale(r * 1.02, r * 0.28); c.arc(0, 0, 1, math.pi * 1.02, math.pi * 1.98); c.restore()
         c.set_source_rgb(*GOLD); c.set_line_width(r * 0.16); c.stroke()
         blob(c, [(cx - r * 0.08, cy - r * 0.62), (cx - r * 0.16, cy - r * 0.95), (cx, cy - r * 1.12), (cx + r * 0.16, cy - r * 0.95), (cx + r * 0.08, cy - r * 0.62)], GOLD, lw * 0.8)
+    elif kind == "head_cone":    # Egyptian wax head cone sitting on top of the head
+        c.save(); c.translate(cx, cy - r * 0.78); c.scale(r / 150.0, r / 150.0); thing(c, "head_cone", 0, 0, 1.0); c.restore()
     elif kind == "headband":
         c.new_path(); c.save(); c.translate(cx, cy - r * 0.45); c.scale(r * 1.02, r * 0.26); c.arc(0, 0, 1, math.pi * 1.02, math.pi * 1.98); c.restore()
         c.set_source_rgb(*col(cloth, GOLD)); c.set_line_width(r * 0.12); c.stroke()
@@ -536,6 +538,14 @@ LOOKS = {
     "victorian_man": dict(outfit="victorian", cloth="black", cloth2="grey", skin="light", hair="short", haircol="brown", head="tophat", beard="brown", female=False),
     "victorian_woman": dict(outfit="gown", cloth="teal", cloth2="cream", skin="light", hair="bun", haircol="brown", jewel="pearls", female=True),
     "merchant": dict(outfit="kaftan", cloth="green", skin="tan", hair="short", haircol="black", head="turban", headcloth="cream", beard="black", female=False),
+    "egypt_cone_woman": dict(outfit="egypt_dress", cloth="white", skin="brown", hair="braids", haircol="black", head="head_cone", jewel="collar", makeup="kohl", female=True),
+    "egypt_cone_man": dict(outfit="egypt_kilt", cloth="white", skin="brown", hair="egypt_bob", haircol="black", head="head_cone", jewel="collar", female=False),
+    "egypt_worker": dict(outfit="egypt_kilt", cloth="linen", skin="brown", hair="short", haircol="black", female=False),
+    "egypt_scribe": dict(outfit="robe", cloth="white", skin="tan", hair="egypt_bob", haircol="black", head="headband", headcloth="blue", female=False),
+    "boy_pharaoh": dict(outfit="egypt_kilt", cloth="white", skin="brown", hair="bald", head="crown", jewel="collar", body="child", female=False),
+    "herodotus": dict(outfit="toga", cloth="cream", skin="olive", hair="short_curly", haircol="grey", beard="grey", female=False),
+    "scientist": dict(outfit="tunic", cloth="white", cloth2="white", skin="fair", hair="short", haircol="brown", female=False),
+    "scientist_woman": dict(outfit="tunic", cloth="white", cloth2="white", skin="light", hair="long", haircol="blonde", female=True),
     "child": dict(outfit="tunic", cloth="blue", cloth2="brown", skin="tan", hair="short", haircol="brown", body="child", female=False),
     # Versailles (Louis XIV era)
     "louis_xiv": dict(outfit="victorian", cloth=(0.18, 0.24, 0.62), cloth2="white", skin="fair", hair="periwig", haircol="black", head="crown", female=False),
@@ -989,6 +999,76 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
             c.save(); c.translate(side * 55, -120); c.rotate(side * 0.35)
             c.new_path(); c.arc(0, 0, 48, 0, math.pi); c.line_to(-48, 0); [c.line_to(-48 + k * 16, -14 if k % 2 else 0) for k in range(1, 7)]; c.close_path()
             fill_stroke(c, (0.98, 0.95, 0.88), lw); c.restore()
+    elif kind == "head_cone":        # Egyptian wax head cone (beeswax, cream with honey streaks)
+        c.new_path(); c.move_to(-95, 0); c.curve_to(-80, -120, -30, -210, 0, -230); c.curve_to(30, -210, 80, -120, 95, 0); c.curve_to(40, 14, -40, 14, -95, 0); c.close_path()
+        fill_stroke(c, (0.96, 0.88, 0.62), lw)
+        c.set_source_rgba(0.85, 0.62, 0.2, 0.55); c.set_line_width(7)
+        for k in (-45, 0, 40): c.new_path(); c.move_to(k * 0.4, -200 + abs(k)); c.curve_to(k * 0.8, -140, k * 1.1, -70, k * 1.2 + 5, -6 - 8 * math.sin(t * 2 + k)); c.stroke()
+        c.set_source_rgba(1, 1, 1, 0.45); c.set_line_width(10); c.new_path(); c.move_to(-25, -190); c.curve_to(-50, -130, -60, -70, -65, -20); c.stroke()
+    elif kind == "grain_bag":        # cloth sack of grain, label text on it (colr = "BARLEY"/"WHEAT")
+        cc = (0.86, 0.76, 0.55)
+        blob(c, [(-110, 0), (-125, -110), (-95, -220), (-40, -245), (40, -245), (95, -220), (125, -110), (110, 0)], cc, lw, 0.4)
+        c.set_source_rgb(*INK); c.set_line_width(7); c.new_path(); c.move_to(-50, -230); c.curve_to(-20, -215, 20, -215, 50, -230); c.stroke()
+        for k in range(9):
+            ellipse(c, -70 + k * 18, -258 - (k % 3) * 6, 9, 14, (0.9, 0.72, 0.3) if colr != "WHEAT" else (0.85, 0.6, 0.25), 2)
+        if isinstance(colr, str):
+            c.set_source_rgb(*INK); c.select_font_face("Sans", 0, 1); c.set_font_size(38)
+            e = c.text_extents(colr); c.move_to(-e.width / 2, -150); c.show_text(colr)
+    elif kind == "sprout":           # little green sprouts growing (wiggling)
+        for k in range(5):
+            xx = -80 + k * 40; hh = 90 + (k % 2) * 50; sw = math.sin(t * 2 + k) * 8
+            c.set_source_rgb(0.25, 0.6, 0.2); c.set_line_width(9); c.new_path(); c.move_to(xx, 0); c.curve_to(xx + sw, -hh * 0.4, xx - sw, -hh * 0.7, xx + sw, -hh); c.stroke()
+            for side in (-1, 1):
+                c.save(); c.translate(xx + sw, -hh * (0.55 + 0.2 * (side > 0))); c.rotate(side * 0.7)
+                ellipse(c, side * 22, 0, 24, 10, (0.4, 0.78, 0.3), 3); c.restore()
+    elif kind == "beer_jug":         # tall clay beer jar with a mud stopper and foam
+        cc = col(colr if not isinstance(colr, str) else None, (0.72, 0.42, 0.25))
+        blob(c, [(-40, 0), (-75, -80), (-85, -190), (-50, -280), (50, -280), (85, -190), (75, -80), (40, 0)], cc, lw, 0.4)
+        ellipse(c, 0, -285, 52, 16, (0.98, 0.95, 0.85), lw)
+        for k in range(5): ellipse(c, -40 + k * 20, -298 - (k % 2) * 10, 18, 14, (1, 0.98, 0.9), 3)
+        c.set_source_rgba(*INK, 0.5); c.set_line_width(5); c.new_path(); c.move_to(-75, -150); c.curve_to(-20, -135, 20, -135, 75, -150); c.stroke()
+        if isinstance(colr, str):
+            c.set_source_rgb(1, 0.95, 0.8); c.select_font_face("Sans", 0, 1); c.set_font_size(32)
+            e = c.text_extents(colr); c.move_to(-e.width / 2, -90); c.show_text(colr)
+    elif kind == "fly":              # cartoon fly buzzing in a little loop
+        fx_ = math.sin(t * 6) * 40; fy_ = math.cos(t * 5) * 25 - 60
+        c.save(); c.translate(fx_, fy_)
+        for side in (-1, 1): ellipse(c, side * 22, -26, 24, 14, (0.85, 0.92, 1.0), 3)
+        ellipse(c, 0, 0, 30, 22, (0.15, 0.15, 0.18), 4); ellipse(c, 26, -4, 14, 14, (0.15, 0.15, 0.18), 3)
+        ellipse(c, 30, -8, 6, 6, (0.85, 0.15, 0.1), 0, stroke=False)
+        c.restore()
+        c.set_source_rgba(*INK, 0.5); c.set_line_width(3)
+        for k in range(3): c.new_path(); c.arc(fx_ - 50 - k * 12, fy_, 10 + k * 6, 2.2, 4.1); c.stroke()
+    elif kind == "honey_pot":        # clay pot overflowing with golden honey
+        c.new_path(); c.move_to(-95, -150); c.curve_to(-130, -60, -90, 0, 0, 0); c.curve_to(90, 0, 130, -60, 95, -150); c.close_path(); fill_stroke(c, (0.7, 0.4, 0.22), lw)
+        ellipse(c, 0, -152, 100, 24, (0.98, 0.72, 0.12), lw)
+        for k, xx in enumerate((-60, 10, 70)):
+            dl = 50 + 30 * k + 12 * math.sin(t * 2 + k)
+            c.new_path(); c.move_to(xx - 14, -150); c.line_to(xx - 12, -150 + dl); c.arc(xx, -150 + dl, 12, math.pi, 0); c.line_to(xx + 14, -150); c.close_path(); fill_stroke(c, (0.98, 0.72, 0.12), 3)
+        c.set_source_rgb(*INK); c.select_font_face("Sans", 0, 1); c.set_font_size(30)
+        e = c.text_extents("HONEY"); c.move_to(-e.width / 2, -18); c.show_text("HONEY")
+    elif kind == "kohl_pot":         # small stone kohl jar with a stick applicator
+        poly(c, [(-45, 0), (-55, -100), (55, -100), (45, 0)], (0.45, 0.55, 0.6), lw)
+        ellipse(c, 0, -100, 58, 14, (0.12, 0.12, 0.14), lw)
+        poly(c, [(8, -100), (18, -100), (60, -260), (50, -262)], (0.55, 0.35, 0.18), 4)
+        ellipse(c, 55, -262, 9, 9, (0.12, 0.12, 0.14), 3)
+        c.set_source_rgb(*GOLD); c.set_line_width(6); c.new_path(); c.move_to(-52, -55); c.line_to(52, -55); c.stroke()
+    elif kind == "pyramid":          # big stone pyramid with block lines
+        poly(c, [(-300, 0), (0, -330), (300, 0)], (0.92, 0.76, 0.48), lw)
+        poly(c, [(0, -330), (300, 0), (40, 0)], (0.8, 0.62, 0.38), 0)
+        c.set_source_rgba(*INK, 0.35); c.set_line_width(3)
+        for k in range(1, 8):
+            yy = -k * 41; hw = 300 * (1 - k / 8.0); c.new_path(); c.move_to(-hw, yy); c.line_to(hw, yy); c.stroke()
+        poly(c, [(-300, 0), (0, -330), (300, 0)], None, lw) if False else None
+        c.set_source_rgb(*INK); c.set_line_width(lw); c.new_path(); c.move_to(-300, 0); c.line_to(0, -330); c.line_to(300, 0); c.close_path(); c.stroke()
+    elif kind == "stone_block":      # big limestone block
+        poly(c, [(-120, 0), (-120, -130), (120, -130), (120, 0)], (0.9, 0.8, 0.6), lw)
+        poly(c, [(-120, -130), (-80, -165), (160, -165), (120, -130)], (0.96, 0.88, 0.7), lw)
+        poly(c, [(120, 0), (160, -35), (160, -165), (120, -130)], (0.78, 0.66, 0.46), lw)
+    elif kind == "mortar":           # stone mortar with pestle (grinding powder)
+        c.new_path(); c.move_to(-100, -110); c.curve_to(-95, 0, 95, 0, 100, -110); c.close_path(); fill_stroke(c, (0.65, 0.62, 0.58), lw)
+        ellipse(c, 0, -110, 100, 22, (0.92, 0.92, 0.9), lw)
+        c.save(); c.rotate(0.45 + 0.15 * math.sin(t * 5)); poly(c, [(-14, -90), (14, -90), (22, -280), (-22, -280)], (0.55, 0.52, 0.48), 4); c.restore()
     elif kind == "smoke":
         for k in range(4):
             ph = (t * 0.4 + k * 0.25) % 1
@@ -1135,6 +1215,15 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
         for k in range(14):   # reeds
             xx = rnd.uniform(0, W); c.set_source_rgb(0.3, 0.5, 0.25); c.set_line_width(6); c.new_path(); c.move_to(xx, H * 0.64); c.curve_to(xx + 5, H * 0.58, xx - 8, H * 0.55, xx + 3, H * 0.5); c.stroke()
         _palm(c, W * 0.08, H * 0.64, H * 0.3, rnd); _palm(c, W * 0.92, H * 0.63, H * 0.26, rnd)
+    elif kind in ("giza", "pyramid_site"):
+        _vgrad(c, W, 0, H * 0.6, (0.98, 0.7, 0.45), (0.99, 0.9, 0.65))
+        ellipse(c, W * 0.82, H * 0.2, W * 0.06, W * 0.06, (1, 0.95, 0.65), 0, stroke=False)
+        sc = min(W, H) / 1080.0
+        thing(c, "pyramid", W * 0.28, H * 0.6, 1.5 * sc, t); thing(c, "pyramid", W * 0.66, H * 0.6, 1.0 * sc, t)
+        poly(c, [(W * 0.66 - 300 * sc * 0.55, H * 0.6), (W * 0.66 - 300 * sc * 0.15, H * 0.6 - 160 * sc), (W * 0.66 - 300 * sc * 0.05, H * 0.6 - 160 * sc), (W * 0.66 - 300 * sc * 0.3, H * 0.6)], (0.8, 0.66, 0.44), 4)
+        _floor(c, W, H, H * 0.6, (0.88, 0.74, 0.5), "sand")
+        for k in range(4): thing(c, "stone_block", W * (0.08 + k * 0.28) + rnd.uniform(-40, 40), H * (0.7 + 0.03 * (k % 2)), 0.45 * sc, t)
+        _palm(c, W * 0.95, H * 0.62, H * 0.28, rnd)
     elif kind == "temple":
         _vgrad(c, W, 0, H, (0.28, 0.2, 0.12), (0.12, 0.08, 0.05))
         for k in range(5):

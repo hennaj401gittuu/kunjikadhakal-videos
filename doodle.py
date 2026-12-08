@@ -544,6 +544,10 @@ LOOKS = {
     "egypt_scribe": dict(outfit="robe", cloth="white", skin="tan", hair="egypt_bob", haircol="black", head="headband", headcloth="blue", female=False),
     "boy_pharaoh": dict(outfit="egypt_kilt", cloth="white", skin="brown", hair="bald", head="crown", jewel="collar", body="child", female=False),
     "herodotus": dict(outfit="toga", cloth="cream", skin="olive", hair="short_curly", haircol="grey", beard="grey", female=False),
+    "pettigrew": dict(outfit="victorian", cloth="black", cloth2="white", skin="light", hair="receding", haircol="grey", beard="grey", female=False),
+    "duke_hamilton": dict(outfit="victorian", cloth="navy", cloth2="white", skin="light", hair="short", haircol="white", jewel="cross", female=False),
+    "georgian_footman": dict(outfit="victorian", cloth="red", cloth2="cream", skin="light", hair="short", haircol="white", head="wig_white", female=False),
+    "georgian_gardener": dict(outfit="peasant", cloth="brown", cloth2="cream", skin="fair", hair="short", haircol="brown", head="cap", female=False),
     "scientist": dict(outfit="tunic", cloth="white", cloth2="white", skin="fair", hair="short", haircol="brown", female=False),
     "scientist_woman": dict(outfit="tunic", cloth="white", cloth2="white", skin="light", hair="long", haircol="blonde", female=True),
     "child": dict(outfit="tunic", cloth="blue", cloth2="brown", skin="tan", hair="short", haircol="brown", body="child", female=False),
@@ -1307,6 +1311,99 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         ellipse(c, 0, -90, 24, 22, (1, 1, 1), 3); poly(c, [(-12, -72), (12, -72), (10, -60), (-10, -60)], (1, 1, 1), 3)
         for sx in (-1, 1): ellipse(c, sx * 9, -92, 6, 7, INK, 0, stroke=False)
         c.set_source_rgba(1, 1, 1, 0.3); c.set_line_width(8); c.new_path(); c.move_to(-42, -145); c.line_to(-42, -20); c.stroke()
+    elif kind in ("horse", "horse_royal", "horse_sleep", "horse_consul"):   # cartoon horse facing right (Caligula's Incitatus)
+        coat = col(colr if not isinstance(colr, str) else None, (0.55, 0.33, 0.18)); mane = (0.22, 0.13, 0.08)
+        blob(c, [(-170, -260), (-215, -200), (-230, -120), (-200, -110), (-185, -190)], mane, 5, 0.5)          # tail
+        for lx, ph in ((-130, 0), (-85, 1), (95, 1), (140, 0)):
+            sw = 6 * math.sin(t * 3 + ph * 2) if kind != "horse_sleep" else 0
+            poly(c, [(lx - 16, -190), (lx + 16, -190), (lx + 14 + sw, -22), (lx - 14 + sw, -22)], shade(coat, 0.92 if ph else 1), 5)
+            poly(c, [(lx - 18 + sw, -28), (lx + 18 + sw, -28), (lx + 20 + sw, 0), (lx - 20 + sw, 0)], (0.2, 0.17, 0.15), 4)
+        ellipse(c, 0, -225, 185, 82, coat, 6)                                                                   # body
+        poly(c, [(95, -270), (150, -400), (215, -385), (185, -215)], coat, 6)                                   # neck
+        blob(c, [(140, -400), (175, -445), (235, -430), (300, -345), (290, -315), (245, -315), (190, -360)], coat, 6, 0.4)   # head
+        ellipse(c, 285, -330, 22, 16, shade(coat, 0.8), 3)                                                      # muzzle
+        ellipse(c, 290, -334, 5, 4, INK, 0, stroke=False)
+        poly(c, [(165, -430), (170, -480), (195, -440)], coat, 5)                                               # ear
+        blob(c, [(130, -420), (165, -450), (150, -380), (105, -280), (90, -250), (100, -300)], mane, 5, 0.5)    # mane
+        if kind == "horse_sleep":
+            c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.arc(215, -395, 13, 0.2, math.pi - 0.2); c.stroke()
+            c.set_source_rgba(1, 1, 1, 0.9); c.select_font_face("Sans", 0, 1)
+            for k in range(3):
+                c.set_font_size(40 + k * 14); c.move_to(250 + k * 45, -470 - k * 55 - 10 * math.sin(t * 2 + k)); c.show_text("Z")
+        else:
+            ellipse(c, 215, -395, 15, 15, (1, 1, 1), 4); ellipse(c, 219, -393, 8, 9, INK, 0, stroke=False)
+            ellipse(c, 221, -397, 3, 3, (1, 1, 1), 0, stroke=False)
+        if kind in ("horse_royal", "horse_consul", "horse_sleep"):
+            blob(c, [(-150, -295), (110, -295), (130, -175), (-160, -175)], (0.5, 0.12, 0.45), 6, 0.15)        # purple blanket
+            c.set_source_rgb(0.95, 0.78, 0.2); c.set_line_width(9); c.new_path(); c.move_to(-152, -190); c.line_to(126, -190); c.stroke()
+            for k in range(6): star(c, -110 + k * 45, -240, 12, (0.98, 0.85, 0.3))
+        if kind in ("horse_royal", "horse_consul"):
+            c.set_source_rgb(0.95, 0.75, 0.15); c.set_line_width(14); c.new_path(); c.move_to(130, -370); c.curve_to(150, -320, 200, -300, 215, -330); c.stroke()
+            for k, (gx, gy) in enumerate(((140, -350), (160, -325), (185, -314), (208, -322))):
+                ellipse(c, gx, gy, 10, 10, [(0.85, 0.15, 0.2), (0.2, 0.55, 0.9), (0.2, 0.75, 0.35), (0.85, 0.15, 0.2)][k], 3)
+        if kind == "horse_consul":
+            for k in range(7):
+                a = math.pi * (0.95 + k * 0.17); lx, ly = 195 + 55 * math.cos(a), -440 + 30 * math.sin(a)
+                ellipse(c, lx, ly, 16, 9, (0.35, 0.62, 0.25), 3)
+    elif kind == "ivory_manger":      # ivory feeding trough full of hay, gold trim
+        poly(c, [(-150, -40), (-130, 0), (-110, 0), (-120, -40)], (0.93, 0.89, 0.78), 5); poly(c, [(150, -40), (130, 0), (110, 0), (120, -40)], (0.93, 0.89, 0.78), 5)
+        for k in range(9): blob(c, [(-140 + k * 32, -170), (-125 + k * 32, -215), (-105 + k * 32, -168)], (0.92, 0.78, 0.35), 3, 0.5)
+        poly(c, [(-185, -175), (185, -175), (150, -40), (-150, -40)], (0.97, 0.94, 0.84), 6)
+        c.set_source_rgb(0.92, 0.72, 0.2); c.set_line_width(10); c.new_path(); c.move_to(-180, -165); c.line_to(180, -165); c.stroke()
+        for k in range(3): ellipse(c, -95 + k * 95, -105, 26, 26, (0.95, 0.9, 0.78), 4); star(c, -95 + k * 95, -105, 10, (0.95, 0.75, 0.2))
+    elif kind == "gold_oats":         # bowl of oats sprinkled with gold flakes
+        c.new_path(); c.move_to(-120, -70); c.curve_to(-110, 10, 110, 10, 120, -70); c.close_path(); fill_stroke(c, (0.6, 0.38, 0.2), 6)
+        ellipse(c, 0, -72, 120, 26, (0.86, 0.74, 0.5), 5)
+        rr = random.Random(7)
+        for k in range(26): ellipse(c, rr.uniform(-100, 100), -72 + rr.uniform(-16, 14), 9, 5, (0.78, 0.65, 0.42), 0, stroke=False)
+        for k in range(12):
+            gx, gy = rr.uniform(-95, 95), -75 + rr.uniform(-14, 10); poly(c, [(gx - 9, gy), (gx, gy - 8), (gx + 10, gy + 1), (gx + 1, gy + 7)], (1, 0.84, 0.2), 2)
+    elif kind == "pineapple":        # golden pineapple with a spiky green crown
+        for k, (a, h) in enumerate(((-0.55, 150), (-0.3, 190), (0, 215), (0.3, 190), (0.55, 150))):
+            bx = math.sin(a) * 20; tx = math.sin(a) * h * 0.75; ty = -235 - math.cos(a) * h
+            poly(c, [(bx - 18, -225), (tx, ty), (bx + 18, -225)], [(0.25, 0.55, 0.22), (0.32, 0.65, 0.25)][k % 2], 4)
+        blob(c, [(-80, -30), (-95, -130), (-70, -215), (0, -240), (70, -215), (95, -130), (80, -30), (0, 0)], (0.95, 0.72, 0.18), 6, 0.45)
+        c.save(); c.new_path(); c.move_to(-80, -30); c.curve_to(-110, -150, -60, -240, 0, -240); c.curve_to(60, -240, 110, -150, 80, -30); c.curve_to(40, 5, -40, 5, -80, -30); c.clip()
+        c.set_source_rgba(0.6, 0.38, 0.08, 0.75); c.set_line_width(4)
+        for k in range(-5, 6):
+            c.new_path(); c.move_to(k * 34 - 120, 0); c.line_to(k * 34 + 120, -260); c.stroke()
+            c.new_path(); c.move_to(k * 34 + 120, 0); c.line_to(k * 34 - 120, -260); c.stroke()
+        c.restore()
+        blob(c, [(-80, -30), (-95, -130), (-70, -215), (0, -240), (70, -215), (95, -130), (80, -30), (0, 0)], None, 6, 0.45) if False else None
+    elif kind == "rotten_pineapple": # brown, droopy, rotten pineapple
+        for k, a in enumerate((-0.9, -0.4, 0.4, 0.9)):
+            poly(c, [(-14 + k * 9, -170), (math.sin(a) * 170, -150 + abs(math.sin(a)) * 60), (14 + k * 9, -170)], (0.45, 0.4, 0.2), 4)
+        blob(c, [(-95, -20), (-100, -100), (-60, -175), (0, -185), (60, -175), (100, -100), (95, -20), (0, 0)], (0.55, 0.38, 0.18), 6, 0.45)
+        for k in range(6): ellipse(c, -60 + (k * 37) % 120, -40 - (k * 53) % 120, 16, 12, (0.3, 0.38, 0.15), 3)
+    elif kind == "mummy_table":      # mummy lying on a table, half unwrapped, bandage trailing
+        poly(c, [(-300, -140), (300, -140), (300, -110), (-300, -110)], (0.55, 0.35, 0.2), 5)
+        for lx in (-270, 270): poly(c, [(lx - 14, -110), (lx + 14, -110), (lx + 12, 0), (lx - 12, 0)], (0.45, 0.28, 0.16), 4)
+        blob(c, [(-280, -150), (-250, -200), (150, -205), (230, -195), (280, -170), (270, -140), (-270, -140)], (0.9, 0.84, 0.68), 6, 0.3)
+        c.set_source_rgba(0.55, 0.45, 0.3, 0.8); c.set_line_width(4)
+        for k in range(14): xx = -240 + k * 30; c.new_path(); c.move_to(xx, -145); c.line_to(xx + 14, -202); c.stroke()
+        ellipse(c, 225, -178, 50, 34, (0.72, 0.6, 0.42), 5)
+        for sx in (-1, 1): ellipse(c, 222 + sx * 16, -184, 7, 6, (0.25, 0.18, 0.12), 0, stroke=False)
+        c.set_source_rgb(0.97, 0.95, 0.88); c.set_line_width(16); c.new_path(); c.move_to(-60, -195); c.curve_to(-40, -300, 60, -120, 90, -60); c.curve_to(110, -20, 150, -10, 200, 0); c.stroke()
+        c.set_source_rgba(*INK, 0.6); c.set_line_width(3); c.new_path(); c.move_to(-60, -195); c.curve_to(-40, -300, 60, -120, 90, -60); c.stroke()
+    elif kind == "ticket":           # paper admission ticket
+        c.rotate(-0.12); poly(c, [(-170, -170), (170, -170), (170, 0), (-170, 0)], (0.98, 0.93, 0.78), 6)
+        poly(c, [(-150, -150), (150, -150), (150, -20), (-150, -20)], (0.98, 0.93, 0.78), 3)
+        c.set_source_rgb(0.55, 0.12, 0.1); c.select_font_face("Serif", 0, 1); c.set_font_size(44)
+        for txt, yy in (("ADMIT ONE", -100), ("~ MUMMY ~", -45)):
+            ex = c.text_extents(txt); c.move_to(-ex.width / 2, yy); c.show_text(txt)
+    elif kind == "sarcophagus":      # painted Egyptian coffin standing upright
+        blob(c, [(-80, 0), (-95, -200), (-85, -380), (-55, -470), (55, -470), (85, -380), (95, -200), (80, 0)], (0.85, 0.62, 0.22), 6, 0.35)
+        ellipse(c, 0, -400, 48, 55, (0.95, 0.78, 0.5), 5)
+        for sx in (-1, 1): ellipse(c, sx * 17, -410, 9, 6, (1, 1, 1), 2); ellipse(c, sx * 17, -410, 4, 4, INK, 0, stroke=False)
+        poly(c, [(-50, -355), (50, -355), (60, -320), (-60, -320)], (0.2, 0.4, 0.75), 4)
+        for k in range(5): c.set_source_rgb(*[(0.2, 0.4, 0.75), (0.75, 0.2, 0.15)][k % 2]); c.rectangle(-70, -290 + k * 50, 140, 18); c.fill()
+    elif kind == "amulet":           # blue scarab amulet on a string
+        c.set_source_rgb(0.7, 0.55, 0.3); c.set_line_width(4); c.new_path(); c.arc(0, -150, 80, math.pi * 1.1, math.pi * 1.9); c.stroke()
+        ellipse(c, 0, -70, 70, 85, (0.15, 0.55, 0.75), 6)
+        c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(0, -150); c.line_to(0, 10); c.stroke()
+        ellipse(c, 0, -145, 34, 20, (0.1, 0.42, 0.6), 4)
+        for sx in (-1, 1):
+            for dy in (-90, -40): c.new_path(); c.move_to(sx * 65, dy); c.line_to(sx * 95, dy - 20); c.stroke()
     elif kind == "garlic":           # bulb of garlic
         for dx in (-35, 0, 35): blob(c, [(dx - 30, -10), (dx - 38, -70), (dx, -120), (dx + 38, -70), (dx + 30, -10)], (0.97, 0.95, 0.9), 4, 0.5)
         c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(0, -120); c.line_to(-4, -150); c.stroke()
@@ -1681,6 +1778,44 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
         _floor(c, W, H, H * 0.69, (0.6, 0.4, 0.22), "tiles")
         g = cairo.RadialGradient(W * 0.5, H * 0.4, 50, W * 0.5, H * 0.4, H); g.add_color_stop_rgba(0, 1, 0.85, 0.5, 0.12); g.add_color_stop_rgba(1, 0.1, 0.03, 0, 0.4)
         c.set_source(g); c.paint()
+    elif kind in ("marble_stable", "stable"):
+        _vgrad(c, W, 0, fl, (0.93, 0.91, 0.88), (0.8, 0.78, 0.75))
+        for k in range(14):
+            x0 = rnd.uniform(0, W); c.set_source_rgba(0.55, 0.55, 0.6, 0.35); c.set_line_width(3); c.new_path(); c.move_to(x0, rnd.uniform(0, fl * 0.3))
+            c.curve_to(x0 + rnd.uniform(-80, 80), fl * 0.4, x0 + rnd.uniform(-80, 80), fl * 0.6, x0 + rnd.uniform(-60, 60), fl); c.stroke()
+        for x in (W * 0.07, W * 0.93): _column(c, x, H * 0.08, fl, W * 0.11, (0.95, 0.93, 0.9), cap="ionic")
+        _banner(c, W * 0.5, H * 0.08, W * 0.22, H * 0.16, (0.5, 0.12, 0.45))
+        _floor(c, W, H, fl, (0.86, 0.72, 0.4), "planks")
+        for k in range(40):
+            x0 = rnd.uniform(0, W); y0 = rnd.uniform(fl + 10, H); c.set_source_rgba(0.95, 0.82, 0.4, 0.8); c.set_line_width(4); c.new_path(); c.move_to(x0, y0); c.line_to(x0 + rnd.uniform(-40, 40), y0 + rnd.uniform(-12, 12)); c.stroke()
+        g = cairo.RadialGradient(W * 0.5, H * 0.35, 50, W * 0.5, H * 0.4, H); g.add_color_stop_rgba(0, 1, 0.88, 0.6, 0.08); g.add_color_stop_rgba(1, 0.06, 0.03, 0, 0.4)
+        c.set_source(g); c.paint()
+    elif kind in ("victorian_parlour", "lecture_hall"):
+        _vgrad(c, W, 0, fl, (0.45, 0.2, 0.18), (0.32, 0.14, 0.12))
+        for k in range(9):
+            x = W * (0.05 + k * 0.115); c.set_source_rgba(0.95, 0.78, 0.4, 0.12); c.rectangle(x, 0, W * 0.04, fl); c.fill()
+        poly(c, [(0, fl - H * 0.12), (W, fl - H * 0.12), (W, fl), (0, fl)], (0.36, 0.22, 0.14), 4)
+        for k, x in enumerate((W * 0.2, W * 0.8)):
+            poly(c, [(x - W * 0.09, H * 0.1), (x + W * 0.09, H * 0.1), (x + W * 0.09, H * 0.3), (x - W * 0.09, H * 0.3)], (0.75, 0.6, 0.3), 6)
+            poly(c, [(x - W * 0.07, H * 0.12), (x + W * 0.07, H * 0.12), (x + W * 0.07, H * 0.28), (x - W * 0.07, H * 0.28)], [(0.45, 0.55, 0.45), (0.5, 0.45, 0.35)][k], 3)
+        c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(W * 0.5, 0); c.line_to(W * 0.5, H * 0.08); c.stroke()
+        for k in range(5): ellipse(c, W * (0.42 + k * 0.04), H * 0.09, W * 0.012, H * 0.012, (1, 0.9, 0.5), 3)
+        poly(c, [(W * 0.38, H * 0.085), (W * 0.62, H * 0.085), (W * 0.6, H * 0.095), (W * 0.4, H * 0.095)], (0.85, 0.7, 0.3), 3)
+        _floor(c, W, H, fl, (0.42, 0.26, 0.16), "planks")
+        g = cairo.RadialGradient(W * 0.5, H * 0.3, 50, W * 0.5, H * 0.4, H); g.add_color_stop_rgba(0, 1, 0.85, 0.5, 0.12); g.add_color_stop_rgba(1, 0.05, 0.02, 0, 0.45)
+        c.set_source(g); c.paint()
+    elif kind in ("greenhouse", "pinery"):
+        _vgrad(c, W, 0, fl, (0.75, 0.88, 0.95), (0.9, 0.95, 0.92))
+        c.set_source_rgba(1, 1, 1, 0.9); c.set_line_width(10)
+        for k in range(9): c.new_path(); c.move_to(W * k / 8, 0); c.line_to(W * k / 8, fl); c.stroke()
+        for k in range(1, 5): c.new_path(); c.move_to(0, fl * k / 5); c.line_to(W, fl * k / 5); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(5)
+        for k in range(9): c.new_path(); c.move_to(W * k / 8, 0); c.line_to(W * k / 8, fl); c.stroke()
+        _floor(c, W, H, fl, (0.5, 0.36, 0.22), "planks")
+        poly(c, [(0, fl - H * 0.02), (W, fl - H * 0.02), (W, fl + H * 0.06), (0, fl + H * 0.06)], (0.45, 0.3, 0.18), 5)
+        for k in range(7):
+            c.save(); c.translate(W * (0.07 + k * 0.145), fl + H * 0.005); thing(c, "pineapple", 0, 0, H / 3400); c.restore()
+        _light_rays(c, W, H, W * 0.8, 0, 4, 0.12, t)
     elif kind in ("latrine", "roman_toilet"):
         _vgrad(c, W, 0, H * 0.66, (0.86, 0.78, 0.64), (0.72, 0.62, 0.48))
         for k in range(6):   # painted wall panels

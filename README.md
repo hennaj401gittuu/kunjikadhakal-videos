@@ -241,3 +241,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Cashew-factory whodunit (9:16, added 8 Dec 2026, Kandupidi run B)
 - `pz/case_cashew.py`: imports `case_kathakali` (all Malayalam wd patches) and adds flat() location 'cashew' (Kollam cashew factory at dawn: purple-orange sky, smoking chimney, tiled shed with lit windows, red-glowing ഗോഡൗൺ door, name board, `cashew_tree()` with cashew apples, jute `sack()`s, കൊല്ലം / പുലർച്ചെ 5 മണി sign). 1 LIE case (n_true=2, pills '2 സത്യം ✓' / '1 കള്ളം ✕'). ANSWER: Saleena. 45.3 s, -15 LUFS, voice ~24 dB over bed.
+
+## Three-boxes logic riddle (9:16, added 8 Dec 2026, Kandupidi run C)
+- `pz/riddle_keybox.py` (+ `keybox_verify.py` brute force): jail key in one of 3 locked chests on a table; labels 1 'not here', 2 'not here', 3 'key is in box 2'; only ONE label true (ANSWER never shown: box 1). Imports `case_kathakali` first (all Malayalam patches), reuses riddle_bridge sky/led/prisoner/thought + riddle_guards `bricks()`. New art: `table()`, domed wooden `box()` with padlock + number plate ('?' above or on the box), paper `label()` with mltext (red highlight words), golden `key_icon()` with puff vanish. LED 10:00 clock from the 'clock' beat. Clear female narrator; 59.6 s, -15 LUFS. `python3 riddle_keybox.py stills|render`.

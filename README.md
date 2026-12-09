@@ -257,3 +257,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Two-prisoners liar logic riddle (9:16, added 9 Dec 2026, Kandupidi run B)
 - `pz/riddle_liars.py` (+ `liars_verify.py` brute force over the 4 truth/liar worlds): Raju and Biju each ALWAYS tell the truth or ALWAYS lie; Raju says "We are both liars", Biju says nothing; prisoner Anoop must name each (ANSWER never shown: Raju liar, Biju truth-teller). Imports `case_kathakali` first (all Malayalam patches), reuses riddle_bridge sky/led/prisoner/thought + riddle_guards `bricks()`. Own `Timeline` with per-beat speaker (`spk=MALE` for Raju's line, narrator NARR otherwise). New: `two()` prisoner pair with Malayalam nameboxes, `flick_tags()` സത്യം?/നുണ? flicker pills, spotlight + `dim_fig()` for the speaking prisoner. 57.4 s, -15 LUFS. `python3 riddle_liars.py stills|render`.
+
+## Red-bicycle money Short (9:16, added 9 Dec 2026, Kandupidi run C)
+- `money/cycle_short.py` (+ `ledger_cycle.py`): phones_short.py variant, all text Malayalam. കുഞ്ഞപ്പന്റെ ചായക്കട / ലീല സ്റ്റോഴ്സ് row with tea-glass poster; new paper-cut side-view `cycle()` (red frame, spinning spoked `wheel()`s, carrier, bell, crank, price tag) that rolls between 'shop' and characters (items=dict(cyc=('move', from, to, delay))). ANSWER (never shown): Kunjappan lost ₹1000. 55.9 s, voice ~24 dB over bed, -15 LUFS.

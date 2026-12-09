@@ -232,6 +232,15 @@ def headwear(c, cx, cy, r, kind, lw, cloth=None):
         blob(c, [(cx - r * 0.08, cy - r * 0.62), (cx - r * 0.16, cy - r * 0.95), (cx, cy - r * 1.12), (cx + r * 0.16, cy - r * 0.95), (cx + r * 0.08, cy - r * 0.62)], GOLD, lw * 0.8)
     elif kind == "head_cone":    # Egyptian wax head cone sitting on top of the head
         c.save(); c.translate(cx, cy - r * 0.78); c.scale(r / 150.0, r / 150.0); thing(c, "head_cone", 0, 0, 1.0); c.restore()
+    elif kind == "feather_crown":  # Aztec emperor's gold band with a tall fan of green quetzal feathers
+        for k in range(9):
+            a = -0.9 + k * 0.225
+            c.save(); c.translate(cx, cy - r * 0.6); c.rotate(a)
+            blob(c, [(-r * 0.1, 0), (-r * 0.16, -r * 0.9), (0, -r * 1.25), (r * 0.16, -r * 0.9), (r * 0.1, 0)], [(0.1, 0.55, 0.4), (0.15, 0.68, 0.45), (0.2, 0.45, 0.75)][k % 3], lw * 0.7)
+            c.restore()
+        c.new_path(); c.save(); c.translate(cx, cy - r * 0.5); c.scale(r * 1.02, r * 0.3); c.arc(0, 0, 1, math.pi * 1.02, math.pi * 1.98); c.restore()
+        c.set_source_rgb(*GOLD); c.set_line_width(r * 0.2); c.stroke()
+        ellipse(c, cx, cy - r * 0.78, r * 0.14, r * 0.14, (0.2, 0.7, 0.75), lw * 0.6)
     elif kind == "headband":
         c.new_path(); c.save(); c.translate(cx, cy - r * 0.45); c.scale(r * 1.02, r * 0.26); c.arc(0, 0, 1, math.pi * 1.02, math.pi * 1.98); c.restore()
         c.set_source_rgb(*col(cloth, GOLD)); c.set_line_width(r * 0.12); c.stroke()
@@ -1564,6 +1573,142 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
             ellipse(c, -600 + k * 170 + off, -250 - 40 * math.sin(k + t * 2), 38, 26, (0.92, 0.92, 0.85), 3)
         c.set_source_rgba(0.3, 0.32, 0.18, 0.7); c.set_line_width(6)
         for k in range(5): c.new_path(); c.move_to(-600 + k * 260, -120); c.curve_to(-540 + k * 260, -150, -480 + k * 260, -90, -420 + k * 260, -120); c.stroke()
+    elif kind == "mercury_bowl":     # bronze bowl brimming with shiny silver liquid mercury
+        c.new_path(); c.move_to(-120, -70); c.curve_to(-115, 20, 115, 20, 120, -70); c.close_path(); fill_stroke(c, (0.62, 0.45, 0.22), lw)
+        for k in (-80, 0, 80): c.set_source_rgba(*INK, 0.35); c.set_line_width(3); c.new_path(); c.arc(k, -30, 14, 0, 7); c.stroke()
+        wob = 4 * math.sin(t * 5)
+        ellipse(c, 0, -72, 120, 24, (0.45, 0.47, 0.52), lw)
+        ellipse(c, 0, -74 + wob * 0.3, 104, 16, (0.82, 0.85, 0.9), 0, stroke=False)
+        ellipse(c, -30 + wob, -78, 40, 6, (1, 1, 1), 0, stroke=False)
+        for k, (dx, dy, r) in enumerate(((150, -10, 16), (175, -4, 10), (-150, -6, 12))):
+            ellipse(c, dx, dy, r * 1.3, r, (0.78, 0.8, 0.86), 3); ellipse(c, dx - r * 0.35, dy - r * 0.35, r * 0.4, r * 0.25, (1, 1, 1), 0, stroke=False)
+    elif kind == "cinnabar":         # chunk of bright red cinnabar ore (mercury sulfide) on grey rock
+        blob(c, [(-130, 0), (-140, -60), (-80, -110), (0, -95), (90, -120), (140, -55), (130, 0)], (0.55, 0.52, 0.5), lw, 0.35)
+        for (cx, cy, w, h) in ((-70, -70, 40, 70), (-20, -100, 38, 95), (30, -80, 42, 80), (80, -60, 34, 60), (-110, -40, 28, 45)):
+            poly(c, [(cx - w / 2, cy + h / 2), (cx - w / 2, cy - h / 3), (cx, cy - h / 2 - 15), (cx + w / 2, cy - h / 3), (cx + w / 2, cy + h / 2)], (0.86, 0.13, 0.12), 4)
+            poly(c, [(cx, cy - h / 2 - 15), (cx + w / 2, cy - h / 3), (cx + w / 2, cy + h / 2), (cx + 4, cy + h / 2)], (0.66, 0.08, 0.08), 0)
+            c.set_source_rgba(1, 0.75, 0.7, 0.8); c.set_line_width(4); c.new_path(); c.move_to(cx - w / 4, cy + h / 3); c.line_to(cx - w / 4, cy - h / 4); c.stroke()
+    elif kind == "junk_ship":        # Chinese junk with red battened sails, rocking
+        c.rotate(0.03 * math.sin(t * 2))
+        c.new_path(); c.move_to(-330, -150); c.line_to(330, -170); c.curve_to(300, -60, 230, 0, 160, 0); c.line_to(-180, 0); c.curve_to(-260, -20, -320, -80, -330, -150); c.close_path(); fill_stroke(c, (0.55, 0.33, 0.18), lw)
+        poly(c, [(-330, -150), (-300, -210), (-200, -205), (-200, -150)], (0.6, 0.38, 0.2), lw)
+        poly(c, [(330, -170), (300, -230), (220, -225), (220, -165)], (0.6, 0.38, 0.2), lw)
+        for k in range(5): ellipse(c, -200 + k * 90, -95, 14, 14, (0.9, 0.75, 0.3), 3)
+        for mx, hh, sw in ((-90, 520, 190), (110, 460, 170)):
+            c.set_source_rgb(*INK); c.set_line_width(12); c.new_path(); c.move_to(mx, -160); c.line_to(mx, -160 - hh); c.stroke()
+            poly(c, [(mx - sw * 0.55, -200), (mx + sw * 0.6, -200), (mx + sw * 0.5, -150 - hh), (mx - sw * 0.35, -170 - hh)], (0.8, 0.25, 0.15), lw)
+            for j in range(1, 6):
+                yy = -200 - (hh - 30) * j / 6; c.set_source_rgba(*INK, 0.8); c.set_line_width(5); c.new_path(); c.move_to(mx - sw * 0.52, yy); c.line_to(mx + sw * 0.57, yy - 8); c.stroke()
+    elif kind == "sea_monster":      # huge green sea serpent rising from the waves
+        ph = math.sin(t * 2.5) * 15
+        for k, hx in enumerate((-280, -130)):
+            c.new_path(); c.move_to(hx - 70, 0); c.curve_to(hx - 60, -140 - ph, hx + 60, -140 - ph, hx + 70, 0); c.close_path(); fill_stroke(c, (0.25, 0.6, 0.4), lw)
+            for j in (-30, 0, 30): poly(c, [(hx + j - 14, -120 - ph), (hx + j, -165 - ph), (hx + j + 14, -120 - ph)], (0.9, 0.55, 0.2), 3)
+        c.new_path(); c.move_to(0, 0); c.curve_to(10, -250 + ph, 140, -380 + ph, 200, -360 + ph); c.line_to(150, -300 + ph); c.curve_to(110, -280, 90, -120, 110, 0); c.close_path(); fill_stroke(c, (0.25, 0.6, 0.4), lw)
+        blob(c, [(130, -330 + ph), (180, -420 + ph), (280, -420 + ph), (330, -370 + ph), (300, -320 + ph), (200, -310 + ph)], (0.3, 0.66, 0.45), lw, 0.4)
+        ellipse(c, 230, -395 + ph, 20, 20, (1, 0.95, 0.4), 4); ellipse(c, 235, -395 + ph, 8, 12, INK, 0, stroke=False)
+        poly(c, [(285, -340 + ph), (330, -360 + ph), (300, -330 + ph)], (0.95, 0.95, 0.9), 3)
+        for j in range(4): poly(c, [(150 + j * 30, -420 + ph + j * 2), (160 + j * 30, -470 + ph), (175 + j * 30, -418 + ph)], (0.9, 0.55, 0.2), 3)
+        for k in range(6): ellipse(c, -330 + k * 120, 0, 60, 16, (0.85, 0.93, 0.98), 3)
+    elif kind == "carriage":         # covered imperial carriage on two big wheels (colr="fish" piles fish around it)
+        poly(c, [(-260, -150), (260, -150), (260, -420), (-260, -420)], (0.15, 0.13, 0.15), lw)
+        poly(c, [(-300, -420), (0, -520), (300, -420)], (0.75, 0.15, 0.12), lw)
+        poly(c, [(-200, -190), (200, -190), (200, -380), (-200, -380)], (0.85, 0.7, 0.35), lw)
+        c.set_source_rgba(*INK, 0.5); c.set_line_width(4)
+        for k in range(-3, 4): c.new_path(); c.move_to(k * 50, -380); c.line_to(k * 50, -190); c.stroke()
+        for k in range(8): ellipse(c, -230 + k * 66, -420, 10, 10, GOLD, 3)
+        for wx in (-170, 170):
+            ellipse(c, wx, -95, 95, 95, (0.45, 0.28, 0.15), 6); ellipse(c, wx, -95, 18, 18, GOLD, 4)
+            c.save(); c.translate(wx, -95); c.rotate(t * 2)
+            c.set_source_rgb(*INK); c.set_line_width(5)
+            for a in range(8): c.new_path(); c.move_to(0, 0); c.line_to(85 * math.cos(a * 0.785), 85 * math.sin(a * 0.785)); c.stroke()
+            c.restore()
+        if colr == "fish":
+            for k in range(9):
+                fx0 = -330 + (k % 3) * 40 if k < 5 else 220 + (k % 3) * 45; fy0 = -10 - (k // 3) * 40
+                c.save(); c.translate(fx0 if k < 5 else fx0, fy0 - (k % 2) * 30); c.rotate(0.3 * ((k % 3) - 1))
+                blob(c, [(-55, 0), (-20, -24), (35, -18), (55, 0), (35, 18), (-20, 22)], (0.62, 0.7, 0.72), 4, 0.4)
+                poly(c, [(-55, 0), (-80, -22), (-80, 22)], (0.55, 0.62, 0.65), 3); ellipse(c, 36, -4, 6, 6, INK, 0, stroke=False)
+                c.restore()
+    elif kind == "terracotta":       # terracotta warrior statue (clay soldier) on a base
+        poly(c, [(-90, 0), (90, 0), (90, -30), (-90, -30)], (0.55, 0.42, 0.32), 4)
+        clay = (0.72, 0.5, 0.36)
+        poly(c, [(-55, -30), (-20, -30), (-20, -170), (-55, -170)], shade(clay, 0.9), lw); poly(c, [(20, -30), (55, -30), (55, -170), (20, -170)], shade(clay, 0.9), lw)
+        poly(c, [(-80, -150), (80, -150), (70, -330), (-70, -330)], clay, lw)
+        for k in range(5): c.set_source_rgba(*INK, 0.5); c.set_line_width(3); c.new_path(); c.move_to(-70, -170 - k * 32); c.line_to(70, -170 - k * 32); c.stroke()
+        for k in range(-3, 4): ellipse(c, k * 20, -250, 4, 4, INK, 0, stroke=False)
+        poly(c, [(-100, -320), (-70, -330), (-60, -200), (-95, -200)], clay, lw); poly(c, [(100, -320), (70, -330), (60, -200), (95, -200)], clay, lw)
+        ellipse(c, 0, -385, 52, 60, clay, lw)
+        ellipse(c, 0, -450, 30, 22, shade(clay, 0.8), 4)
+        c.set_source_rgb(*INK); c.set_line_width(5)
+        for ex in (-18, 18): c.new_path(); c.move_to(ex - 9, -392); c.line_to(ex + 9, -392); c.stroke()
+        c.new_path(); c.move_to(-14, -360); c.line_to(14, -360); c.stroke()
+        c.new_path(); c.move_to(-22, -372); c.curve_to(-10, -366, 10, -366, 22, -372); c.stroke()
+    elif kind == "cacao_beans":      # pile of brown cacao beans (money)
+        rr = random.Random(3)
+        for k in range(16):
+            bx = rr.uniform(-120, 120); by = -20 - (16 - k) * 4 - rr.uniform(0, 30) * (1 - abs(bx) / 130)
+            c.save(); c.translate(bx, by); c.rotate(rr.uniform(-0.8, 0.8))
+            ellipse(c, 0, 0, 30, 18, (0.45, 0.25, 0.14), 4); c.set_source_rgba(*INK, 0.6); c.set_line_width(3); c.new_path(); c.move_to(-20, 0); c.curve_to(-5, -5, 5, 5, 20, 0); c.stroke()
+            c.restore()
+    elif kind == "cacao_pod":        # big ribbed cacao pod (yellow-orange) split showing white pulp beans
+        blob(c, [(-70, -40), (-60, -180), (0, -260), (60, -180), (70, -40), (0, 0)], (0.95, 0.6, 0.15), lw, 0.45)
+        c.set_source_rgba(0.7, 0.35, 0.05, 0.8); c.set_line_width(4)
+        for k in (-40, -15, 15, 40): c.new_path(); c.move_to(k * 0.8, -10); c.curve_to(k * 1.4, -100, k * 1.4, -170, k * 0.3, -250); c.stroke()
+        c.set_source_rgb(0.4, 0.25, 0.1); c.set_line_width(12); c.new_path(); c.move_to(0, -255); c.line_to(0, -300); c.stroke()
+        ellipse(c, 0, -310, 40, 12, (0.3, 0.55, 0.25), 4)
+    elif kind == "fake_bean":        # giant cacao bean split open: full of sand/mud instead of cacao
+        c.save(); c.translate(-80, -120); c.rotate(-0.35)
+        ellipse(c, 0, 0, 110, 70, (0.45, 0.25, 0.14), lw); ellipse(c, 10, 0, 85, 50, (0.82, 0.68, 0.42), 4)
+        rr = random.Random(5)
+        for k in range(30): ellipse(c, 10 + rr.uniform(-70, 70), rr.uniform(-35, 35), 4, 4, (0.6, 0.46, 0.25), 0, stroke=False)
+        c.restore()
+        c.save(); c.translate(90, -150); c.rotate(0.4)
+        ellipse(c, 0, 0, 110, 70, (0.45, 0.25, 0.14), lw); ellipse(c, -10, 0, 85, 50, (0.38, 0.27, 0.18), 4)
+        c.restore()
+        rr = random.Random(9)
+        for k in range(40): ellipse(c, rr.uniform(-160, 60), -rr.uniform(0, 30), 5, 5, (0.82, 0.68, 0.42), 0, stroke=False)
+    elif kind == "tomato":
+        ellipse(c, 0, -60, 70, 60, (0.9, 0.18, 0.12), lw)
+        ellipse(c, -22, -82, 16, 10, (1, 0.6, 0.55), 0, stroke=False)
+        for a in range(5): poly(c, [(0, -118), (34 * math.cos(a * 1.256), -118 + 14 * math.sin(a * 1.256)), (6, -114)], (0.25, 0.55, 0.2), 3)
+    elif kind == "chili":
+        c.new_path(); c.move_to(-90, -40); c.curve_to(-40, -90, 60, -60, 100, 10); c.curve_to(40, -20, -40, -30, -90, -20); c.close_path(); fill_stroke(c, (0.88, 0.12, 0.08), lw)
+        poly(c, [(-95, -45), (-120, -55), (-118, -35), (-92, -22)], (0.25, 0.55, 0.2), 4)
+    elif kind == "rabbit":           # brown rabbit sitting
+        ellipse(c, 0, -60, 80, 60, (0.7, 0.55, 0.4), lw); ellipse(c, 55, -125, 42, 38, (0.7, 0.55, 0.4), lw)
+        for ex in (40, 70): blob(c, [(ex - 12, -150), (ex - 18, -240), (ex, -260), (ex + 14, -240), (ex + 10, -150)], (0.7, 0.55, 0.4), 4)
+        ellipse(c, 70, -130, 6, 7, INK, 0, stroke=False); ellipse(c, 93, -118, 6, 5, (0.95, 0.55, 0.6), 0, stroke=False)
+        ellipse(c, -78, -55, 20, 20, (0.97, 0.95, 0.9), 4)
+    elif kind == "turkey":           # plump turkey with fanned tail
+        for k in range(7):
+            a = math.pi * (0.15 + k * 0.7 / 6)
+            c.save(); c.translate(-30, -120); c.rotate(-a + math.pi / 2)
+            blob(c, [(-22, 0), (-30, -110), (0, -150), (30, -110), (22, 0)], [(0.55, 0.3, 0.15), (0.75, 0.5, 0.2)][k % 2], 4); c.restore()
+        ellipse(c, 0, -80, 85, 70, (0.4, 0.26, 0.16), lw)
+        c.set_source_rgb(*INK); c.set_line_width(6)
+        for lx in (-20, 20): c.new_path(); c.move_to(lx, -15); c.line_to(lx, 0); c.stroke()
+        blob(c, [(55, -110), (60, -190), (95, -200), (110, -175), (85, -150), (80, -110)], (0.55, 0.65, 0.75), 4)
+        ellipse(c, 92, -182, 5, 5, INK, 0, stroke=False); poly(c, [(108, -180), (128, -172), (108, -168)], (0.95, 0.75, 0.2), 3)
+        blob(c, [(104, -168), (112, -140), (100, -130), (96, -160)], (0.85, 0.15, 0.15), 3)
+    elif kind == "pitcher":          # big painted clay pitcher of frothy chocolate (colr="gold" for a gold cup)
+        if colr == "gold":
+            c.new_path(); c.move_to(-60, -150); c.curve_to(-60, -20, 60, -20, 60, -150); c.close_path(); fill_stroke(c, GOLD, lw)
+            ellipse(c, 0, -150, 60, 14, (0.35, 0.2, 0.1), 4); poly(c, [(-20, -40), (20, -40), (30, 0), (-30, 0)], GOLD, 4)
+            for k in range(5): ellipse(c, -36 + k * 18, -158 - 6 * math.sin(k + t * 3), 14, 10, (0.86, 0.72, 0.55), 2)
+        else:
+            blob(c, [(-80, 0), (-100, -100), (-70, -200), (70, -200), (100, -100), (80, 0)], (0.72, 0.38, 0.22), lw, 0.4)
+            c.set_source_rgb(0.95, 0.85, 0.6); c.set_line_width(10); c.new_path(); c.move_to(-90, -110); c.line_to(90, -110); c.stroke()
+            for k in range(6): poly(c, [(-80 + k * 30, -90), (-65 + k * 30, -70), (-50 + k * 30, -90)], (0.25, 0.2, 0.15), 0)
+            ellipse(c, 0, -200, 70, 16, (0.35, 0.2, 0.1), 4)
+            for k in range(6): ellipse(c, -50 + k * 20, -212 - 8 * math.sin(k + t * 3), 18, 13, (0.86, 0.72, 0.55), 2)
+    elif kind == "pithos":           # huge clay storage jar lying on its side (Diogenes' home), opening facing right
+        blob(c, [(-260, -20), (-300, -150), (-240, -290), (60, -310), (220, -260), (260, -160), (220, -50), (60, 0)], (0.78, 0.48, 0.3), lw, 0.4)
+        ellipse(c, 235, -160, 55, 105, (0.6, 0.36, 0.22), lw); ellipse(c, 240, -160, 38, 82, (0.18, 0.1, 0.06), 0, stroke=False)
+        c.set_source_rgba(*INK, 0.5); c.set_line_width(4)
+        for k in (-150, -60, 30): c.new_path(); c.move_to(k, -295); c.curve_to(k - 30, -200, k - 30, -100, k, -15); c.stroke()
+        c.set_source_rgba(1, 1, 1, 0.25); c.set_line_width(10); c.new_path(); c.move_to(-200, -260); c.curve_to(-100, -290, 0, -295, 80, -285); c.stroke()
+        c.set_source_rgba(*INK, 0.8); c.set_line_width(5); c.new_path(); c.move_to(-120, -300); c.line_to(-100, -250); c.line_to(-130, -210); c.stroke()
     elif kind == "smoke":
         for k in range(4):
             ph = (t * 0.4 + k * 0.25) % 1
@@ -2020,6 +2165,47 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
         _floor(c, W, H, H * 0.68, (0.55, 0.5, 0.45), "tiles")
         g = cairo.RadialGradient(W * 0.5, H * 0.45, 50, W * 0.5, H * 0.5, H); g.add_color_stop_rgba(0, 1, 0.85, 0.5, 0.12); g.add_color_stop_rgba(1, 0.05, 0.02, 0.02, 0.45)
         c.set_source(g); c.paint()
+    elif kind in ("sea", "east_sea", "ocean"):                          # open sea under a dramatic sky
+        _vgrad(c, W, 0, H * 0.55, (0.45, 0.6, 0.78), (0.85, 0.85, 0.8))
+        for k in range(5): ellipse(c, rnd.uniform(0, W), rnd.uniform(H * 0.05, H * 0.35), W * 0.12, H * 0.025, (0.97, 0.96, 0.93), 0, stroke=False)
+        poly(c, [(W * 0.6, H * 0.55), (W * 0.72, H * 0.47), (W * 0.8, H * 0.5), (W * 0.9, H * 0.45), (W * 1.0, H * 0.55)], (0.45, 0.55, 0.6), 4)
+        _vgrad(c, W, H * 0.55, H, (0.2, 0.45, 0.62), (0.1, 0.28, 0.42))
+        c.set_source_rgba(1, 1, 1, 0.45); c.set_line_width(5)
+        for k in range(26):
+            x0 = rnd.uniform(0, W); yy = rnd.uniform(H * 0.57, H * 0.98); ww = rnd.uniform(40, 120) * (0.6 + yy / H)
+            c.new_path(); c.move_to(x0, yy); c.curve_to(x0 + ww * 0.3, yy - 12, x0 + ww * 0.6, yy - 12, x0 + ww, yy); c.stroke()
+    elif kind in ("aztec", "tenochtitlan", "aztec_market"):           # Tenochtitlan: stepped temple, lake, market awnings
+        _vgrad(c, W, 0, H * 0.62, (0.55, 0.75, 0.92), (0.95, 0.88, 0.7))
+        for k in range(3): ellipse(c, rnd.uniform(0, W), rnd.uniform(H * 0.05, H * 0.2), W * 0.1, H * 0.02, (1, 1, 1), 0, stroke=False)
+        poly(c, [(0, H * 0.5), (W * 0.15, H * 0.36), (W * 0.3, H * 0.47), (W * 0.45, H * 0.4), (W * 0.6, H * 0.5)], (0.45, 0.55, 0.5), 4)
+        bx = W * 0.62; bw = W * 0.5
+        for k in range(5):
+            ww = bw * (1 - k * 0.16); yy = H * 0.6 - k * H * 0.045
+            poly(c, [(bx - ww / 2, yy), (bx + ww / 2, yy), (bx + ww / 2, yy - H * 0.045), (bx - ww / 2, yy - H * 0.045)], (0.85, 0.75, 0.6), 4)
+        poly(c, [(bx - W * 0.03, H * 0.6), (bx + W * 0.03, H * 0.6), (bx + W * 0.03, H * 0.42), (bx - W * 0.03, H * 0.42)], (0.75, 0.62, 0.48), 3)
+        for sx, colr in ((bx - W * 0.08, (0.75, 0.2, 0.15)), (bx + W * 0.08, (0.2, 0.45, 0.7))):
+            poly(c, [(sx - W * 0.06, H * 0.375), (sx + W * 0.06, H * 0.375), (sx + W * 0.06, H * 0.32), (sx - W * 0.06, H * 0.32)], colr, 4)
+            poly(c, [(sx - W * 0.07, H * 0.32), (sx, H * 0.29), (sx + W * 0.07, H * 0.32)], (0.9, 0.85, 0.75), 4)
+        _vgrad(c, W, H * 0.6, H * 0.64, (0.35, 0.6, 0.65), (0.3, 0.55, 0.6))
+        _floor(c, W, H, H * 0.64, (0.82, 0.7, 0.5), "sand")
+        for k, (ax, colr) in enumerate(((W * 0.12, (0.9, 0.5, 0.2)), (W * 0.88, (0.85, 0.25, 0.3)))):
+            poly(c, [(ax - W * 0.16, H * 0.56), (ax + W * 0.16, H * 0.56), (ax + W * 0.13, H * 0.6), (ax - W * 0.13, H * 0.6)], colr, 4)
+            for px in (ax - W * 0.12, ax + W * 0.12): c.set_source_rgb(*INK); c.set_line_width(6); c.new_path(); c.move_to(px, H * 0.6); c.line_to(px, H * 0.68); c.stroke()
+        g = cairo.RadialGradient(W * 0.5, H * 0.4, 50, W * 0.5, H * 0.5, H); g.add_color_stop_rgba(0, 1, 0.9, 0.6, 0.1); g.add_color_stop_rgba(1, 0.1, 0.05, 0.02, 0.35); c.set_source(g); c.paint()
+    elif kind in ("agora", "athens", "greek_street"):                 # Athens agora: columns, temple on a hill, blue sky
+        _vgrad(c, W, 0, H * 0.64, (0.45, 0.7, 0.95), (0.9, 0.92, 0.9))
+        poly(c, [(0, H * 0.52), (W * 0.25, H * 0.42), (W * 0.55, H * 0.4), (W * 0.8, H * 0.45), (W, H * 0.5), (W, H * 0.64), (0, H * 0.64)], (0.65, 0.6, 0.45), 4)
+        tx = W * 0.55; tw = W * 0.34
+        poly(c, [(tx - tw / 2, H * 0.41), (tx + tw / 2, H * 0.41), (tx + tw / 2, H * 0.4), (tx - tw / 2, H * 0.4)], (0.95, 0.93, 0.85), 3)
+        for k in range(7): poly(c, [(tx - tw / 2 + k * tw / 6.4, H * 0.4), (tx - tw / 2 + k * tw / 6.4 + 8, H * 0.4), (tx - tw / 2 + k * tw / 6.4 + 8, H * 0.35), (tx - tw / 2 + k * tw / 6.4, H * 0.35)], (0.95, 0.93, 0.85), 2)
+        poly(c, [(tx - tw / 2 - 6, H * 0.35), (tx, H * 0.32), (tx + tw / 2 + 6, H * 0.35)], (0.95, 0.93, 0.85), 3)
+        for x in (W * 0.06, W * 0.94):
+            poly(c, [(x - W * 0.045, H * 0.1), (x + W * 0.045, H * 0.1), (x + W * 0.045, H * 0.66), (x - W * 0.045, H * 0.66)], (0.95, 0.92, 0.84), 5)
+            c.set_source_rgba(*INK, 0.3); c.set_line_width(3)
+            for j in (-1, 0, 1): c.new_path(); c.move_to(x + j * W * 0.02, H * 0.12); c.line_to(x + j * W * 0.02, H * 0.65); c.stroke()
+            poly(c, [(x - W * 0.065, H * 0.08), (x + W * 0.065, H * 0.08), (x + W * 0.065, H * 0.1), (x - W * 0.065, H * 0.1)], (0.9, 0.86, 0.76), 4)
+        _floor(c, W, H, H * 0.64, (0.85, 0.8, 0.68), "tiles")
+        g = cairo.RadialGradient(W * 0.5, H * 0.4, 50, W * 0.5, H * 0.5, H); g.add_color_stop_rgba(0, 1, 0.9, 0.6, 0.1); g.add_color_stop_rgba(1, 0.1, 0.05, 0.02, 0.35); c.set_source(g); c.paint()
     elif kind in ("thames", "victorian_river"):
         _vgrad(c, W, 0, H * 0.5, (0.62, 0.6, 0.45), (0.85, 0.78, 0.55))             # hazy, sickly summer sky
         rnd3 = random.Random(7)

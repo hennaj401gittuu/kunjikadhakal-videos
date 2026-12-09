@@ -260,6 +260,10 @@ def headwear(c, cx, cy, r, kind, lw, cloth=None):
     elif kind == "cap":           # servant / maid cap
         blob(c, [(cx - r * 1.05, cy - r * 0.1), (cx - r * 0.95, cy - r * 0.85), (cx, cy - r * 1.18), (cx + r * 0.95, cy - r * 0.85), (cx + r * 1.05, cy - r * 0.1),
                  (cx + r * 0.8, cy - r * 0.45), (cx, cy - r * 0.62), (cx - r * 0.8, cy - r * 0.45)], (0.97, 0.96, 0.93), lw, 0.45)
+    elif kind == "flat_cap":      # Victorian working man's flat cap with a peak
+        cc_ = (0.32, 0.3, 0.28) if cloth is None else col(cloth, (0.32, 0.3, 0.28))
+        blob(c, [(cx - r * 1.02, cy - r * 0.35), (cx - r * 0.9, cy - r * 0.95), (cx, cy - r * 1.15), (cx + r * 0.95, cy - r * 0.9), (cx + r * 1.05, cy - r * 0.4), (cx, cy - r * 0.5)], cc_, lw, 0.45)
+        blob(c, [(cx + r * 0.2, cy - r * 0.48), (cx + r * 1.35, cy - r * 0.5), (cx + r * 1.3, cy - r * 0.32), (cx + r * 0.2, cy - r * 0.3)], shade(cc_, 0.8), lw * 0.8, 0.4)
     elif kind == "laurel":
         for side in (-1, 1):
             for k in range(5):
@@ -590,6 +594,16 @@ LOOKS = {
     "queen_anne": dict(outfit="gown", cloth=(0.55, 0.12, 0.2), cloth2="gold", skin="light", hair="bun", haircol="brown", head="crown", jewel="pearls", female=True, body="round"),
     "tudor_doctor": dict(outfit="robe", cloth="black", skin="fair", hair="short", haircol="grey", beard="grey", head="cap", female=False),
     "venice_apothecary": dict(outfit="robe", cloth="red", skin="olive", hair="short", haircol="black", beard="black", head="cap", female=False),
+    # Victorian London's worst jobs
+    "mayhew": dict(outfit="victorian", cloth="brown", cloth2="cream", skin="light", hair="receding", haircol="brown", head="tophat", female=False, body="round"),
+    "knocker_upper": dict(outfit="gown", cloth=(0.25, 0.25, 0.3), cloth2=(0.85, 0.8, 0.7), skin="fair", hair="bun", haircol="grey", head="cap", female=True),
+    "mill_worker": dict(outfit="peasant", cloth="grey", cloth2="brown", skin="fair", hair="short", haircol="brown", head="flat_cap", female=False),
+    "mudlark": dict(outfit="peasant", cloth=(0.45, 0.38, 0.3), cloth2=(0.35, 0.3, 0.25), skin="tan", hair="short", haircol="brown", head="flat_cap", female=False),
+    "jack_black": dict(outfit="victorian", cloth=(0.2, 0.45, 0.25), cloth2="white", skin="fair", hair="short", haircol="black", head="tophat", female=False),
+    "nightman": dict(outfit="peasant", cloth=(0.35, 0.32, 0.28), cloth2=(0.5, 0.42, 0.3), skin="tan", hair="short", haircol="black", head="flat_cap", beard="black", female=False),
+    "tosher": dict(outfit="peasant", cloth=(0.3, 0.26, 0.2), cloth2=(0.75, 0.7, 0.55), skin="fair", hair="short", haircol="grey", beard="grey", head="flat_cap", female=False),
+    "pure_finder": dict(outfit="gown", cloth=(0.4, 0.33, 0.28), cloth2=(0.55, 0.45, 0.35), skin="fair", hair="bun", haircol="grey", head="headscarf", headcloth="brown", female=True),
+    "tanner": dict(outfit="peasant", cloth="brown", cloth2=(0.6, 0.5, 0.35), skin="fair", hair="short", haircol="brown", beard="brown", female=False, body="broad"),
     "insect_lady": dict(outfit="gown", cloth=(0.85, 0.8, 0.55), cloth2=(0.4, 0.6, 0.35), skin="light", hair="long", haircol="black", female=True),
 }
 
@@ -1432,6 +1446,124 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         c.set_source_rgb(0.3, 0.3, 0.36); c.set_line_width(26); c.new_path(); c.move_to(40, -30); c.curve_to(80, -120, 70, -220, 10, -260); c.stroke()
         poly(c, [(-60, -120), (40, -120), (40, -105), (-60, -105)], (0.25, 0.25, 0.3), 4)
         c.save(); c.translate(-20, -230); c.rotate(-0.4); poly(c, [(-22, 0), (22, 0), (18, -120), (-18, -120)], (0.85, 0.86, 0.9), 5); c.restore()
+    elif kind == "bucket":           # wooden stable bucket with iron hoops; colr="dung" fills it with brown lumps
+        if colr == "dung":
+            for (dx, r) in ((-40, 34), (5, 38), (45, 30), (-15, 30)): ellipse(c, dx, -175 - (r % 7), r, r * 0.7, (0.40, 0.27, 0.12), 4)
+        poly(c, [(-95, -180), (95, -180), (75, 0), (-75, 0)], (0.62, 0.42, 0.22), lw)
+        for yy in (-150, -40): poly(c, [(-92 + (yy + 180) * 0.1, yy), (92 - (yy + 180) * 0.1, yy), (90 - (yy + 190) * 0.1, yy + 16), (-90 + (yy + 190) * 0.1, yy + 16)], (0.45, 0.45, 0.48), 3)
+        for k in (-45, 0, 45): c.set_source_rgba(*INK, 0.35); c.set_line_width(3); c.new_path(); c.move_to(k, -175); c.line_to(k * 0.8, -5); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(7); c.new_path(); c.arc(0, -180, 92, math.pi * 1.05, math.pi * 1.95); c.stroke()
+    elif kind == "pea_shooter":      # long rubber tube / pea shooter with a dried pea flying out
+        c.save(); c.rotate(-0.5)
+        poly(c, [(-20, 0), (20, 0), (14, -330), (-14, -330)], (0.35, 0.3, 0.28), lw)
+        ph = (t * 1.5) % 1; ellipse(c, 0, -350 - ph * 160, 13, 13, (0.6, 0.75, 0.3), 3)
+        c.restore()
+    elif kind == "knock_pole":       # knocker-upper's long bamboo pole with wire tip
+        c.set_source_rgb(*INK); c.set_line_width(18); c.new_path(); c.move_to(0, 0); c.line_to(60, -620); c.stroke()
+        c.set_source_rgb(0.85, 0.72, 0.4); c.set_line_width(11); c.new_path(); c.move_to(0, 0); c.line_to(60, -620); c.stroke()
+        for k in range(1, 6): c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(k * 10 - 7, -k * 104); c.line_to(k * 10 + 9, -k * 104); c.stroke()
+        c.set_source_rgb(0.5, 0.5, 0.52); c.set_line_width(6)
+        for a in (-0.5, 0, 0.5): c.new_path(); c.move_to(60, -620); c.line_to(60 + math.sin(a) * 40, -620 - math.cos(a) * 40); c.stroke()
+    elif kind == "window":           # sash window in a brick wall; colr="lit" for a glowing pane, "shut" dark
+        poly(c, [(-130, 0), (130, 0), (130, -330), (-130, -330)], (0.7, 0.32, 0.2), lw)
+        glass = (0.98, 0.85, 0.45) if colr == "lit" else (0.18, 0.2, 0.32)
+        poly(c, [(-100, -30), (100, -30), (100, -300), (-100, -300)], (0.95, 0.94, 0.9), lw)
+        for (x0, y0) in ((-90, -290), (5, -290), (-90, -160), (5, -160)): poly(c, [(x0, y0), (x0 + 85, y0), (x0 + 85, y0 + 120), (x0, y0 + 120)], glass, 3)
+        poly(c, [(-115, -30), (115, -30), (115, -10), (-115, -10)], (0.85, 0.82, 0.75), 4)
+    elif kind == "alarm_clock":      # twin-bell wind-up alarm clock, ringing
+        sh_ = math.sin(t * 40) * 6
+        c.save(); c.translate(sh_, 0)
+        for sx in (-1, 1): ellipse(c, sx * 70, -235, 42, 34, GOLD, lw)
+        ellipse(c, 0, -130, 115, 115, (0.8, 0.2, 0.18), lw); ellipse(c, 0, -130, 90, 90, (0.98, 0.96, 0.9), 4)
+        c.set_source_rgb(*INK); c.set_line_width(7); c.new_path(); c.move_to(0, -130); c.line_to(0, -195); c.stroke(); c.new_path(); c.move_to(0, -130); c.line_to(45, -110); c.stroke()
+        for sx in (-1, 1): c.set_line_width(8); c.new_path(); c.move_to(sx * 70, -30); c.line_to(sx * 95, 0); c.stroke()
+        c.restore()
+        for sx in (-1, 1):
+            c.set_source_rgba(*INK, 0.8); c.set_line_width(5)
+            for r in (150, 180): c.new_path(); c.arc(0, -150, r, (-0.35 if sx > 0 else math.pi - 0.35), (0.35 if sx > 0 else math.pi + 0.35)); c.stroke()
+    elif kind == "tosher_pole":      # 7-8 ft pole with an iron hoe on the end
+        c.set_source_rgb(*INK); c.set_line_width(18); c.new_path(); c.move_to(0, 0); c.line_to(0, -560); c.stroke()
+        c.set_source_rgb(0.55, 0.38, 0.2); c.set_line_width(11); c.new_path(); c.move_to(0, 0); c.line_to(0, -560); c.stroke()
+        poly(c, [(-10, -560), (90, -560), (100, -500), (-10, -530)], (0.4, 0.4, 0.44), lw)
+    elif kind == "dark_lantern":     # tin dark lantern with a beam
+        g = cairo.LinearGradient(0, -100, 380, -100); g.add_color_stop_rgba(0, 1, 0.9, 0.5, 0.55); g.add_color_stop_rgba(1, 1, 0.9, 0.5, 0)
+        c.set_source(g); c.new_path(); c.move_to(40, -110); c.line_to(400, -200); c.line_to(400, 0); c.close_path(); c.fill()
+        poly(c, [(-50, 0), (50, 0), (50, -170), (-50, -170)], (0.3, 0.3, 0.32), lw)
+        ellipse(c, 25, -95, 28, 34, (1, 0.88, 0.45), 4)
+        poly(c, [(-60, -170), (60, -170), (35, -205), (-35, -205)], (0.3, 0.3, 0.32), lw)
+        c.set_source_rgb(*INK); c.set_line_width(6); c.new_path(); c.arc(0, -215, 25, math.pi, 0); c.stroke()
+    elif kind == "rat_cage":         # dome-shaped carrying cage full of rats
+        for k in range(3): thing(c, "rat", -60 + k * 60, -10 - (k % 2) * 30, 0.45, t + k)
+        c.set_source_rgb(*INK); c.set_line_width(5)
+        for k in range(-4, 5): c.new_path(); c.move_to(k * 34, 0); c.curve_to(k * 34, -150, k * 12, -230, 0, -240); c.stroke()
+        poly(c, [(-160, 0), (160, 0), (160, 18), (-160, 18)], (0.45, 0.3, 0.18), 4)
+        c.set_line_width(8); c.new_path(); c.arc(0, -255, 22, math.pi, 0); c.stroke()
+    elif kind == "rat_sash":         # Jack Black's sash with a crown, V.R. and iron rats
+        poly(c, [(-60, -320), (0, -320), (120, 0), (60, 0)], (0.98, 0.96, 0.88), lw)
+        ellipse(c, 30, -170, 34, 30, GOLD, 4)
+        c.select_font_face("Bebas Neue"); c.set_font_size(30); c.set_source_rgb(*INK); c.move_to(14, -160); c.show_text("VR")
+        for yy in (-260, -80): thing(c, "rat", 30 + (yy + 260) * 0.3, yy + 20, 0.28, t)
+    elif kind == "cesspit":          # dark pit in the floor with a brick rim and ladder
+        ellipse(c, 0, -40, 230, 70, (0.62, 0.32, 0.2), lw); ellipse(c, 0, -40, 195, 52, (0.22, 0.16, 0.08), 4)
+        ellipse(c, 0, -32, 160, 36, (0.36, 0.26, 0.1), 0, stroke=False)
+        if colr != "open":
+            c.set_source_rgb(0.5, 0.34, 0.18); c.set_line_width(12)
+            for sx in (-60, 20): c.new_path(); c.move_to(sx, -20); c.line_to(sx + 10, -260); c.stroke()
+            for k in range(1, 5): c.set_line_width(8); c.new_path(); c.move_to(-60 + k * 2, -20 - k * 55); c.line_to(20 + k * 2, -20 - k * 55); c.stroke()
+    elif kind == "tub":              # wooden tub on a rope (nightman's tub)
+        c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(0, -150); c.line_to(0, -420); c.stroke()
+        poly(c, [(-80, -140), (80, -140), (65, 0), (-65, 0)], (0.55, 0.38, 0.2), lw)
+        for yy in (-115, -35): poly(c, [(-78, yy), (78, yy), (76, yy + 12), (-76, yy + 12)], (0.4, 0.4, 0.42), 3)
+        ellipse(c, 0, -142, 78, 14, (0.36, 0.26, 0.1), 4)
+    elif kind == "night_cart":       # horse-less night-soil cart with a big barrel
+        for sx in (-150, 150): ellipse(c, sx, -70, 70, 70, (0.5, 0.33, 0.18), lw); ellipse(c, sx, -70, 14, 14, INK, 0, stroke=False)
+        poly(c, [(-230, -110), (230, -110), (230, -150), (-230, -150)], (0.55, 0.38, 0.2), lw)
+        blob(c, [(-170, -150), (-185, -260), (-150, -360), (150, -360), (185, -260), (170, -150)], (0.62, 0.42, 0.22), lw, 0.3)
+        for xx in (-110, 0, 110): poly(c, [(xx - 10, -150), (xx + 10, -150), (xx + 10, -360), (xx - 10, -360)], (0.42, 0.42, 0.45), 3)
+        c.set_source_rgb(0.5, 0.34, 0.18); c.set_line_width(14); c.new_path(); c.move_to(230, -130); c.line_to(380, -110); c.stroke()
+    elif kind == "coal":             # lumps of coal
+        for (dx, dy, r) in ((-50, -25, 32), (0, -30, 38), (48, -22, 30), (-20, -65, 28), (25, -70, 25)):
+            poly(c, [(dx - r, dy + r * 0.6), (dx - r * 0.6, dy - r * 0.7), (dx + r * 0.5, dy - r * 0.8), (dx + r, dy + r * 0.3), (dx + r * 0.3, dy + r * 0.8)], (0.16, 0.16, 0.18), 4)
+            c.set_source_rgba(1, 1, 1, 0.35); c.new_path(); c.arc(dx - r * 0.2, dy - r * 0.3, r * 0.15, 0, 7); c.fill()
+    elif kind == "copper_nail":      # big shiny copper nail
+        poly(c, [(-14, -300), (14, -300), (14, -40), (0, 0), (-14, -40)], (0.86, 0.5, 0.25), lw)
+        ellipse(c, 0, -305, 50, 16, (0.9, 0.56, 0.3), lw)
+    elif kind == "rope":             # coil of old rope
+        for r in (90, 66, 42): c.set_source_rgb(*INK); c.set_line_width(20); c.new_path(); c.save(); c.translate(0, -45); c.scale(1, 0.45); c.arc(0, 0, r, 0, 7); c.restore(); c.stroke(); c.set_source_rgb(0.75, 0.62, 0.4); c.set_line_width(13); c.new_path(); c.save(); c.translate(0, -45); c.scale(1, 0.45); c.arc(0, 0, r, 0, 7); c.restore(); c.stroke()
+    elif kind == "hide":             # animal skin stretched on a wooden frame
+        c.set_source_rgb(0.45, 0.3, 0.16); c.set_line_width(14)
+        for (a, b) in (((-170, 0), (-150, -420)), ((170, 0), (150, -420)), ((-160, -400), (160, -400))): c.new_path(); c.move_to(*a); c.line_to(*b); c.stroke()
+        blob(c, [(-120, -380), (-60, -395), (0, -370), (60, -395), (120, -380), (130, -250), (110, -90), (40, -60), (0, -80), (-40, -60), (-110, -90), (-130, -250)], (0.85, 0.7, 0.5), lw, 0.4)
+    elif kind == "glove":            # elegant leather lady's glove
+        cc = (0.55, 0.32, 0.18) if colr is None else col(colr, (0.55, 0.32, 0.18))
+        blob(c, [(-50, 0), (-55, -140), (-95, -180), (-80, -200), (-45, -175), (-50, -300), (-30, -305), (-20, -200), (-12, -320), (8, -322), (12, -205), (30, -310), (50, -305), (42, -195), (65, -280), (82, -272), (60, -140), (50, 0)], cc, lw, 0.35)
+        poly(c, [(-55, 0), (55, 0), (55, -30), (-55, -30)], shade(cc, 0.75), 4)
+    elif kind == "leather_book":     # leather-bound book with gold tooling
+        poly(c, [(-130, 0), (130, 0), (130, -330), (-130, -330)], (0.5, 0.26, 0.14), lw)
+        poly(c, [(-130, 0), (-100, 0), (-100, -330), (-130, -330)], (0.4, 0.2, 0.1), 4)
+        c.set_source_rgb(*GOLD); c.set_line_width(5); c.rectangle(-75, -300, 180, 270); c.stroke(); c.new_path(); c.arc(15, -165, 40, 0, 7); c.stroke()
+    elif kind == "dog":              # friendly cartoon street dog, sitting
+        blob(c, [(-90, 0), (-100, -110), (-40, -170), (50, -160), (90, -90), (80, 0)], (0.78, 0.6, 0.38), lw, 0.45)
+        c.set_source_rgb(*INK); c.set_line_width(9); c.new_path(); c.move_to(-95, -30); c.curve_to(-160, -40 + math.sin(t * 8) * 25, -170, -110, -150, -130 + math.sin(t * 8) * 20); c.stroke()
+        ellipse(c, 50, -220, 75, 65, (0.82, 0.64, 0.42), lw)
+        blob(c, [(0, -260), (-20, -200), (10, -175), (25, -250)], (0.55, 0.38, 0.22), 4, 0.5)
+        ellipse(c, 70, -232, 9, 11, INK, 0, stroke=False); ellipse(c, 122, -205, 17, 13, INK, 0, stroke=False)
+        c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.arc(95, -190, 18, 0.3, math.pi - 0.6); c.stroke()
+    elif kind == "notebook":         # Mayhew's reporter notebook and pencil
+        poly(c, [(-110, 0), (110, 0), (110, -260), (-110, -260)], (0.98, 0.96, 0.88), lw)
+        for k in range(6): c.set_source_rgba(0.4, 0.5, 0.8, 0.6); c.set_line_width(3); c.new_path(); c.move_to(-85, -215 + k * 35); c.line_to(85, -215 + k * 35); c.stroke()
+        for k in range(5): ellipse(c, -80 + k * 40, -262, 10, 10, (0.6, 0.6, 0.62), 3)
+        c.set_source_rgb(*INK); c.set_line_width(14); c.new_path(); c.move_to(60, -20); c.line_to(150, -230); c.stroke()
+        c.set_source_rgb(0.95, 0.8, 0.25); c.set_line_width(9); c.new_path(); c.move_to(60, -20); c.line_to(150, -230); c.stroke()
+    elif kind == "wave":             # wall of dirty brown-green water rushing in, with foam
+        off = math.sin(t * 3) * 25
+        c.new_path(); c.move_to(-700, 0); c.line_to(-700, -260 + off)
+        c.curve_to(-450, -330 + off, -250, -200, -60, -300 + off); c.curve_to(120, -420 + off, 330, -300, 420, -180)
+        c.curve_to(470, -110, 420, -40, 700, 0); c.close_path(); fill_stroke(c, (0.42, 0.45, 0.28), lw)
+        for k in range(7):
+            ellipse(c, -600 + k * 170 + off, -250 - 40 * math.sin(k + t * 2), 38, 26, (0.92, 0.92, 0.85), 3)
+        c.set_source_rgba(0.3, 0.32, 0.18, 0.7); c.set_line_width(6)
+        for k in range(5): c.new_path(); c.move_to(-600 + k * 260, -120); c.curve_to(-540 + k * 260, -150, -480 + k * 260, -90, -420 + k * 260, -120); c.stroke()
     elif kind == "smoke":
         for k in range(4):
             ph = (t * 0.4 + k * 0.25) % 1
@@ -1970,6 +2102,52 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
             for j in range(6): thing(c, "potion", W * (0.08 + j * 0.08), yy, 0.32, colr=rnd.choice([(0.45, 0.65, 0.85), (0.5, 0.8, 0.55), (0.9, 0.7, 0.3)]))
         poly(c, [(0, H * 0.58), (W, H * 0.58), (W, H * 0.66), (0, H * 0.66)], (0.3, 0.32, 0.36), 5)       # bench
         _floor(c, W, H, H * 0.66, (0.78, 0.8, 0.82), "tiles")
+    elif kind in ("victorian_street", "victorian_night", "terrace"):
+        night = kind == "victorian_night"
+        _vgrad(c, W, 0, H * 0.6, (0.1, 0.12, 0.25) if night else (0.68, 0.66, 0.6), (0.25, 0.25, 0.38) if night else (0.85, 0.8, 0.7))
+        if night:
+            ellipse(c, W * 0.85, H * 0.12, H * 0.06, H * 0.06, (0.98, 0.95, 0.8), 4)
+            for _ in range(30): c.set_source_rgba(1, 1, 0.9, rnd.uniform(0.3, 0.9)); c.new_path(); c.arc(rnd.uniform(0, W), rnd.uniform(0, H * 0.25), 2, 0, 7); c.fill()
+        x = -30
+        while x < W:                                                     # brick terraced houses
+            bw = W * 0.24; top = H * rnd.uniform(0.08, 0.14)
+            base = rnd.choice([(0.62, 0.32, 0.22), (0.55, 0.3, 0.22), (0.66, 0.4, 0.28)])
+            if night: base = shade(base, 0.55)
+            poly(c, [(x, H * 0.64), (x, top), (x + bw, top), (x + bw, H * 0.64)], base, 5)
+            for wy in (0.2, 0.4):
+                for wx in (0.15, 0.6):
+                    lit = night and rnd.random() < 0.3
+                    poly(c, [(x + bw * wx, H * wy), (x + bw * (wx + 0.25), H * wy), (x + bw * (wx + 0.25), H * (wy + 0.13)), (x + bw * wx, H * (wy + 0.13))], (0.98, 0.85, 0.45) if lit else ((0.15, 0.17, 0.28) if night else (0.55, 0.62, 0.7)), 3)
+            poly(c, [(x + bw * 0.38, H * 0.64), (x + bw * 0.38, H * 0.5), (x + bw * 0.58, H * 0.5), (x + bw * 0.58, H * 0.64)], (0.2, 0.25, 0.35), 4)
+            c.set_source_rgb(0.3, 0.27, 0.25); c.rectangle(x + bw * 0.75, top - H * 0.05, bw * 0.1, H * 0.05); c.fill()
+            x += bw
+        # gas lamp
+        lx = W * 0.08
+        c.set_source_rgb(*INK); c.set_line_width(12); c.new_path(); c.move_to(lx, H * 0.66); c.line_to(lx, H * 0.36); c.stroke()
+        poly(c, [(lx - 28, H * 0.36), (lx + 28, H * 0.36), (lx + 20, H * 0.29), (lx - 20, H * 0.29)], (1, 0.88, 0.5) if night else (0.9, 0.9, 0.8), 4)
+        if night:
+            g = cairo.RadialGradient(lx, H * 0.33, 5, lx, H * 0.33, H * 0.3); g.add_color_stop_rgba(0, 1, 0.85, 0.45, 0.45); g.add_color_stop_rgba(1, 1, 0.85, 0.45, 0); c.set_source(g); c.paint()
+        _floor(c, W, H, H * 0.64, (0.32, 0.3, 0.3) if night else (0.5, 0.47, 0.44), "tiles")
+    elif kind in ("foreshore", "thames_mud"):                           # Thames at low tide: mud, stones, barges
+        _vgrad(c, W, 0, H * 0.42, (0.7, 0.68, 0.6), (0.85, 0.8, 0.68))
+        for k in range(6): poly(c, [(W * k / 6, H * 0.42), (W * k / 6, H * (0.26 + 0.04 * (k % 3))), (W * (k + 1) / 6, H * (0.26 + 0.04 * (k % 3))), (W * (k + 1) / 6, H * 0.42)], (0.5, 0.44, 0.4), 3)
+        _vgrad(c, W, H * 0.42, H * 0.52, (0.45, 0.48, 0.4), (0.4, 0.42, 0.33))      # strip of river
+        poly(c, [(W * 0.6, H * 0.47), (W * 0.9, H * 0.47), (W * 0.86, H * 0.52), (W * 0.64, H * 0.52)], (0.4, 0.28, 0.16), 4)   # barge
+        _vgrad(c, W, H * 0.52, H, (0.45, 0.36, 0.25), (0.33, 0.26, 0.18))          # mud
+        for _ in range(70):
+            c.set_source_rgba(*rnd.choice([(0.6, 0.55, 0.5), (0.25, 0.2, 0.15), (0.55, 0.45, 0.3)]), 0.8); c.new_path(); c.arc(rnd.uniform(0, W), rnd.uniform(H * 0.55, H), rnd.uniform(5, 16), 0, 7); c.fill()
+        for _ in range(12): c.set_source_rgba(0.6, 0.6, 0.55, 0.5); c.set_line_width(4); xx = rnd.uniform(0, W); yy = rnd.uniform(H * 0.6, H); c.new_path(); c.move_to(xx, yy); c.curve_to(xx + 30, yy - 10, xx + 60, yy + 10, xx + 90, yy); c.stroke()
+    elif kind in ("tannery", "tanyard"):                               # Bermondsey tan-yard: vats, hanging hides
+        _stone_wall(c, W, 0, H * 0.62, (0.6, 0.5, 0.42), rnd, 160, 66)
+        c.set_source_rgb(0.4, 0.26, 0.14); c.set_line_width(10); c.new_path(); c.move_to(0, H * 0.12); c.line_to(W, H * 0.12); c.stroke()
+        for k in range(7):
+            hx_ = W * (0.06 + k * 0.145)
+            blob(c, [(hx_ - 60, H * 0.12), (hx_ + 60, H * 0.12), (hx_ + 70, H * 0.3), (hx_ + 40, H * 0.42), (hx_ - 40, H * 0.42), (hx_ - 70, H * 0.3)], rnd.choice([(0.85, 0.7, 0.5), (0.7, 0.5, 0.3), (0.8, 0.62, 0.42)]), 4, 0.4)
+        _floor(c, W, H, H * 0.62, (0.42, 0.33, 0.24), "planks")
+        for k in range(3):
+            vx = W * (0.15 + k * 0.35)
+            ellipse(c, vx, H * 0.66, W * 0.12, H * 0.035, (0.45, 0.32, 0.16), 5); ellipse(c, vx, H * 0.66, W * 0.1, H * 0.025, (0.5, 0.36, 0.12), 3)
+        for k in range(3): stink_lines(c, W * (0.15 + k * 0.35), H * 0.62, H * 0.14, t + k)
     else:  # plain parchment
         _vgrad(c, W, 0, H, (0.95, 0.9, 0.8), (0.85, 0.78, 0.65))
     # paper grain + vignette (shared look)

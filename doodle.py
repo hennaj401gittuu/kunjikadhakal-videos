@@ -1709,6 +1709,92 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         for k in (-150, -60, 30): c.new_path(); c.move_to(k, -295); c.curve_to(k - 30, -200, k - 30, -100, k, -15); c.stroke()
         c.set_source_rgba(1, 1, 1, 0.25); c.set_line_width(10); c.new_path(); c.move_to(-200, -260); c.curve_to(-100, -290, 0, -295, 80, -285); c.stroke()
         c.set_source_rgba(*INK, 0.8); c.set_line_width(5); c.new_path(); c.move_to(-120, -300); c.line_to(-100, -250); c.line_to(-130, -210); c.stroke()
+    elif kind == "bed_sack":         # long linen bed-sack (bedding roll) tied with cord, a lump inside
+        blob(c, [(-230, -10), (-260, -90), (-220, -170), (200, -175), (250, -100), (215, -15)], (0.93, 0.88, 0.76), lw, 0.45)
+        c.set_source_rgba(*INK, 0.35); c.set_line_width(4)
+        for k in (-120, 0, 110): c.new_path(); c.move_to(k, -165); c.curve_to(k + 20, -110, k - 20, -60, k, -15); c.stroke()
+        for k in (-170, 150):
+            poly(c, [(k - 10, -180), (k + 10, -180), (k + 10, -5), (k - 10, -5)], (0.6, 0.42, 0.22), 3)
+        c.set_source_rgb(0.6, 0.42, 0.22); c.set_line_width(5); c.new_path(); c.move_to(160, -100); c.curve_to(230, -60, 260, -40, 290, -10); c.stroke()
+        c.set_source_rgba(0.75, 0.7, 0.6, 0.6); c.new_path(); c.arc(-60, -120, 40, math.pi, 2 * math.pi); c.fill()
+    elif kind == "barge":            # Cleopatra's golden barge: gilded hull, purple sail, silver oars
+        c.new_path(); c.move_to(-420, -120); c.curve_to(-380, -10, 380, -10, 440, -150); c.line_to(470, -230); c.curve_to(420, -170, 300, -130, 0, -130); c.curve_to(-250, -130, -380, -140, -420, -120); c.close_path(); fill_stroke(c, (0.92, 0.72, 0.22), lw)
+        c.set_source_rgba(1, 1, 1, 0.3); c.set_line_width(8); c.new_path(); c.move_to(-360, -90); c.curve_to(-100, -60, 200, -60, 380, -110); c.stroke()
+        for k in range(7):
+            ox = -300 + k * 95; c.set_source_rgb(0.82, 0.84, 0.88); c.set_line_width(9); c.new_path(); c.move_to(ox, -70); c.line_to(ox - 60 + 20 * math.sin(t * 3 + k), 40); c.stroke()
+        poly(c, [(-12, -130), (12, -130), (12, -560), (-12, -560)], (0.55, 0.35, 0.2), 4)
+        sw = 12 * math.sin(t * 1.5)
+        c.new_path(); c.move_to(20, -540); c.curve_to(230 + sw, -470, 240 + sw, -260, 20, -180); c.close_path(); fill_stroke(c, (0.55, 0.16, 0.5), lw)
+        c.new_path(); c.move_to(-20, -540); c.curve_to(-200 + sw, -470, -210 + sw, -260, -20, -180); c.close_path(); fill_stroke(c, (0.48, 0.12, 0.44), lw)
+        poly(c, [(-330, -130), (-180, -130), (-180, -230), (-330, -230)], (0.98, 0.9, 0.6), 4)
+        poly(c, [(-345, -230), (-165, -230), (-255, -275)], (0.9, 0.7, 0.2), 4)
+    elif kind == "pearl":            # huge glossy pearl earring
+        c.set_source_rgb(0.85, 0.68, 0.2); c.set_line_width(6); c.new_path(); c.arc(0, -230, 22, 0, 7); c.stroke()
+        c.new_path(); c.move_to(0, -208); c.line_to(0, -175); c.stroke()
+        g = cairo.RadialGradient(-25, -120, 10, 0, -95, 85); g.add_color_stop_rgb(0, 1, 1, 1); g.add_color_stop_rgb(0.6, 0.93, 0.9, 0.88); g.add_color_stop_rgb(1, 0.78, 0.74, 0.8)
+        c.new_path(); c.arc(0, -95, 80, 0, 7); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw); c.stroke()
+        ellipse(c, -28, -125, 18, 11, (1, 1, 1), 0, stroke=False)
+    elif kind == "vinegar_cup":      # gold cup of vinegar with a pearl fizzing in it
+        c.new_path(); c.move_to(-90, -170); c.curve_to(-85, -60, 85, -60, 90, -170); c.close_path(); fill_stroke(c, (0.92, 0.72, 0.22), lw)
+        poly(c, [(-12, -80), (12, -80), (12, -20), (-12, -20)], (0.85, 0.65, 0.2), 4); ellipse(c, 0, -12, 60, 14, (0.85, 0.65, 0.2), lw)
+        ellipse(c, 0, -170, 90, 20, (0.82, 0.78, 0.45), lw)
+        ellipse(c, 10, -172, 22, 9, (0.97, 0.95, 0.92), 3)
+        for k in range(6):
+            ph = (t * 1.3 + k / 6) % 1; c.set_source_rgba(1, 1, 0.9, 0.8 * (1 - ph)); c.new_path(); c.arc(-40 + k * 16, -180 - ph * 90, 5 + 4 * ph, 0, 7); c.fill()
+    elif kind == "fishing_rod":      # long rod with line and a fish dangling (colr="salt" for a dried salted fish)
+        c.set_source_rgb(0.55, 0.36, 0.18); c.set_line_width(12); c.new_path(); c.move_to(-200, 0); c.line_to(200, -420); c.stroke()
+        c.set_source_rgba(*INK, 0.8); c.set_line_width(2.5); sw = 15 * math.sin(t * 2.5)
+        c.new_path(); c.move_to(200, -420); c.line_to(260 + sw, -300); c.stroke()
+        c.save(); c.translate(250 + sw, -200); c.rotate(math.pi / 2); c.scale(0.7, 0.7)
+        fc = (0.72, 0.62, 0.45) if colr == "salt" else (0.55, 0.7, 0.8)
+        blob(c, [(-120, -60), (-60, -110), (40, -110), (110, -70), (40, -20), (-60, -15)], fc, lw, 0.5)
+        poly(c, [(-115, -62), (-190, -110), (-175, -60), (-190, -10)], shade(fc, 0.85), lw)
+        if colr == "salt":
+            for k in range(14): c.set_source_rgba(1, 1, 1, 0.9); c.new_path(); c.arc(-90 + (k * 37) % 190, -95 + (k * 23) % 70, 4, 0, 7); c.fill()
+            c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(55, -85); c.line_to(75, -65); c.move_to(75, -85); c.line_to(55, -65); c.stroke()
+        else:
+            ellipse(c, 65, -75, 13, 13, (1, 1, 1), 3); ellipse(c, 68, -75, 6, 6, INK, 0, stroke=False)
+        c.restore()
+    elif kind == "donkey":           # friendly grey donkey standing, facing right
+        for lx in (-110, -60, 70, 120): poly(c, [(lx - 14, -150), (lx + 14, -150), (lx + 12, 0), (lx - 12, 0)], (0.62, 0.6, 0.58), 4)
+        blob(c, [(-160, -150), (-150, -260), (130, -265), (170, -160), (120, -130), (-120, -125)], (0.66, 0.64, 0.62), lw, 0.5)
+        ellipse(c, 0, -160, 110, 30, (0.85, 0.83, 0.8), 0, stroke=False)
+        blob(c, [(110, -230), (170, -330), (230, -330), (280, -260), (250, -230), (170, -210)], (0.66, 0.64, 0.62), lw, 0.5)
+        ellipse(c, 265, -250, 32, 26, (0.85, 0.82, 0.78), 4)
+        for ex in (165, 200): blob(c, [(ex - 12, -320), (ex - 20, -420), (ex, -440), (ex + 14, -330)], (0.62, 0.6, 0.58), 4, 0.5)
+        ellipse(c, 220, -300, 9, 9, INK, 0, stroke=False)
+        c.set_source_rgb(0.3, 0.28, 0.27); c.set_line_width(6); c.new_path(); c.move_to(-160, -230); c.curve_to(-200, -200, -190, -150, -210, -110 + 8 * math.sin(t * 4)); c.stroke()
+    elif kind == "mouse":            # small grey mouse with pink ears and a long tail
+        c.set_source_rgb(0.85, 0.55, 0.6); c.set_line_width(4); c.new_path(); c.move_to(-60, -20); c.curve_to(-120, -10, -130, -60, -160, -40 + 6 * math.sin(t * 5)); c.stroke()
+        blob(c, [(-70, -5), (-70, -60), (0, -85), (60, -50), (80, -15), (0, 0)], (0.7, 0.68, 0.68), lw, 0.5)
+        ellipse(c, 25, -80, 20, 20, (0.95, 0.7, 0.75), 4); ellipse(c, 80, -15, 7, 7, (0.9, 0.45, 0.5), 2); ellipse(c, 50, -40, 6, 6, INK, 0, stroke=False)
+    elif kind == "obelisk":          # tall granite obelisk with hieroglyph marks (colr = label below)
+        poly(c, [(-70, 0), (70, 0), (50, -820), (-50, -820)], (0.78, 0.5, 0.42), lw)
+        poly(c, [(-50, -820), (50, -820), (0, -900)], (0.85, 0.62, 0.4), lw)
+        c.set_source_rgba(*INK, 0.55); c.set_line_width(4)
+        for k in range(12):
+            yy = -90 - k * 60; c.new_path(); c.arc(-8, yy, 10, 0, 7); c.stroke(); c.new_path(); c.move_to(12, yy - 15); c.line_to(12, yy + 15); c.stroke()
+        poly(c, [(-120, 0), (120, 0), (100, 40), (-100, 40)], (0.6, 0.58, 0.55), 4)
+    elif kind == "moon_flag":        # grey Moon surface with a little flag and footprints
+        c.new_path(); c.move_to(-320, 0); c.curve_to(-250, -120, 250, -120, 320, 0); c.close_path(); fill_stroke(c, (0.75, 0.75, 0.78), lw)
+        for (cx, cy, r) in ((-150, -40, 30), (80, -60, 20), (190, -25, 26)): ellipse(c, cx, cy, r, r * 0.45, (0.6, 0.6, 0.64), 3)
+        c.set_source_rgb(0.85, 0.85, 0.88); c.set_line_width(6); c.new_path(); c.move_to(0, -90); c.line_to(0, -330); c.stroke()
+        poly(c, [(0, -330), (150, -330), (150, -240), (0, -240)], (0.97, 0.97, 0.95), 4)
+        for k in range(3): c.set_source_rgb(0.72, 0.16, 0.14); c.rectangle(0, -320 + k * 30, 150, 12); c.fill()
+        poly(c, [(0, -330), (60, -330), (60, -285), (0, -285)], (0.2, 0.28, 0.6), 3)
+    elif kind == "boar":             # whole roast boar on a spit with an apple
+        c.set_source_rgb(0.4, 0.4, 0.42); c.set_line_width(10); c.new_path(); c.move_to(-260, -120); c.line_to(260, -120); c.stroke()
+        blob(c, [(-180, -110), (-170, -210), (100, -220), (190, -150), (160, -70), (-150, -60)], (0.72, 0.42, 0.2), lw, 0.5)
+        poly(c, [(150, -175), (230, -150), (160, -110)], (0.62, 0.35, 0.18), 4)
+        ellipse(c, 225, -145, 22, 22, (0.85, 0.18, 0.15), 4)
+        c.set_source_rgba(1, 1, 1, 0.3); c.set_line_width(10); c.new_path(); c.move_to(-120, -190); c.curve_to(-40, -210, 40, -210, 100, -195); c.stroke()
+        for lx in (-260, 260): poly(c, [(lx - 8, -120), (lx + 8, -120), (lx + 20, 0), (lx - 20, 0)], (0.45, 0.3, 0.18), 4)
+    elif kind == "wreath":           # big golden-green laurel wreath
+        for k in range(18):
+            a = math.pi * (0.15 + 0.7 * k / 17) if k < 9 else math.pi * (0.85 + 0.7 * (k - 9) / 8)
+            a = math.pi + (k / 17) * math.pi * 1.6 - math.pi * 0.3
+            lx, ly = math.cos(a) * 110, -120 + math.sin(a) * 70
+            c.save(); c.translate(lx, ly); c.rotate(a + math.pi / 2); ellipse(c, 0, 0, 14, 30, (0.45, 0.62, 0.25), 3); c.restore()
     elif kind == "smoke":
         for k in range(4):
             ph = (t * 0.4 + k * 0.25) % 1

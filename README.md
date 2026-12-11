@@ -286,3 +286,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Tea-shop story-riddle Short (9:16, added 11 Dec 2026, Kandupidi run B)
 - `money/hiccup_short.py` (+ `hiccup_verify.py`): auto_short.py structure, all text Malayalam. New `shop_bg()` (Thalassery tea shop: tiled roof, sea strip, മൊയ്തീൻ ചായക്കട board, shelf, bench), `counter_front()` with `samovar()` + snack `jar()`s, `glass()` of water, `towel()` + white cap for Moideen, star `burst()` with screen shake on the slam. ANSWER (never shown): hiccups. Clear female narrator; 54.3 s, -15.2 LUFS, voice ~25 dB over bed.
+
+## Troxler TRY IT Short (9:16, added 11 Dec 2026, Kandupidi run C)
+- `tryit/troxler_short.py`: THE COLOURS WILL DISAPPEAR (Troxler's fading): stare 20 s at a small black dot in the centre of a perfectly still picture of 8 blurry pastel blobs on grey (`trox_surf(fade)` numpy, cached); blobs fade, blink = they return. Picture never changes during the stare. Imports mae_short (cap2, otext, tag, comment box). Science scenes: adapt (tired cells + mini picture fading), fill (grey fill-in arrows), blink (blinking `AI.eye` + colours return), name card. Clear female narrator; 71.8 s, voice 24 dB over bed, -14.9 LUFS.

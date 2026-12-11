@@ -355,6 +355,15 @@ def headwear(c, cx, cy, r, kind, lw, cloth=None):
             blob(c, [(cx + side * r * 0.3, cy - r * 1.45), (cx + side * r * 0.9, cy - r * 1.9), (cx + side * r * 1.0, cy - r * 1.55), (cx + side * r * 0.6, cy - r * 1.35)], GOLD, lw * 0.8)
         c.set_source_rgb(*GOLD); c.set_line_width(r * 0.12); c.new_path(); c.move_to(cx - r * 0.84, cy - r * 0.72); c.line_to(cx + r * 0.84, cy - r * 0.72); c.stroke()
         ellipse(c, cx, cy - r * 1.05, r * 0.16, r * 0.16, (0.8, 0.15, 0.15), lw * 0.6)
+    elif kind == "bicorne":       # Napoleon's black two-cornered hat worn sideways, with a blue-white-red cockade
+        c.new_path(); c.move_to(cx - r * 1.55, cy - r * 0.62); c.curve_to(cx - r * 0.9, cy - r * 0.5, cx + r * 0.9, cy - r * 0.5, cx + r * 1.55, cy - r * 0.62)
+        c.curve_to(cx + r * 1.0, cy - r * 1.05, cx + r * 0.5, cy - r * 1.62, cx, cy - r * 1.66); c.curve_to(cx - r * 0.5, cy - r * 1.62, cx - r * 1.0, cy - r * 1.05, cx - r * 1.55, cy - r * 0.62)
+        c.close_path(); fill_stroke(c, (0.1, 0.09, 0.11), lw)
+        for k, cc_ in enumerate(((0.2, 0.3, 0.7), (0.97, 0.97, 0.97), (0.8, 0.15, 0.15))):
+            ellipse(c, cx + r * 0.45, cy - r * 1.05, r * (0.26 - k * 0.08), r * (0.26 - k * 0.08), cc_, lw * 0.5)
+    elif kind == "eboshi":        # tall black Japanese court hat (shogun / noble)
+        blob(c, [(cx - r * 0.6, cy - r * 0.6), (cx - r * 0.55, cy - r * 1.5), (cx - r * 0.1, cy - r * 2.0), (cx + r * 0.45, cy - r * 1.75), (cx + r * 0.6, cy - r * 0.6)], CLOTH["black"], lw, 0.35)
+        c.set_source_rgba(1, 1, 1, 0.18); c.set_line_width(r * 0.06); c.new_path(); c.move_to(cx - r * 0.3, cy - r * 0.8); c.line_to(cx - r * 0.25, cy - r * 1.6); c.stroke()
     elif kind == "tophat":
         poly(c, [(cx - r * 0.65, cy - r * 0.7), (cx - r * 0.6, cy - r * 1.9), (cx + r * 0.6, cy - r * 1.9), (cx + r * 0.65, cy - r * 0.7)], CLOTH["black"], lw)
         ellipse(c, cx, cy - r * 0.7, r * 1.05, r * 0.16, CLOTH["black"], lw)
@@ -1872,6 +1881,30 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
     elif kind == "chili":
         c.new_path(); c.move_to(-90, -40); c.curve_to(-40, -90, 60, -60, 100, 10); c.curve_to(40, -20, -40, -30, -90, -20); c.close_path(); fill_stroke(c, (0.88, 0.12, 0.08), lw)
         poly(c, [(-95, -45), (-120, -55), (-118, -35), (-92, -22)], (0.25, 0.55, 0.2), 4)
+    elif kind in ("tulip", "tulip_red"):   # striped 'broken' tulip (Semper Augustus look: white with red flames) in a pot, or plain red
+        c.set_source_rgb(0.25, 0.55, 0.25); c.set_line_width(12); c.new_path(); c.move_to(0, -60); c.curve_to(10, -150, -5, -230, 0, -300); c.stroke()
+        for sd in (-1, 1): blob(c, [(0, -90), (sd * 70, -150), (sd * 90, -230), (sd * 30, -160)], (0.3, 0.6, 0.3), 4, 0.5)
+        pet = (0.97, 0.96, 0.95) if kind == "tulip" else (0.88, 0.15, 0.2)
+        blob(c, [(-62, -330), (-70, -420), (-40, -470), (-20, -405), (0, -480), (20, -405), (40, -470), (70, -420), (62, -330), (0, -290)], pet, 5, 0.35)
+        if kind == "tulip":
+            c.set_source_rgb(0.82, 0.08, 0.18); c.set_line_width(9)
+            for fx_ in (-40, -14, 14, 40): c.new_path(); c.move_to(fx_ * 0.6, -305); c.curve_to(fx_, -360, fx_ * 1.2, -400, fx_ * 0.9, -450); c.stroke()
+        poly(c, [(-80, 0), (80, 0), (100, -90), (-100, -90)], (0.75, 0.42, 0.25), lw); poly(c, [(-108, -90), (108, -90), (108, -115), (-108, -115)], (0.65, 0.35, 0.2), lw)
+    elif kind == "tulip_bulb":     # brown papery tulip bulb (looks just like an onion)
+        blob(c, [(-80, -30), (-75, -120), (-20, -180), (0, -230), (20, -180), (75, -120), (80, -30), (0, 0)], (0.72, 0.5, 0.3), lw, 0.5)
+        for k in (-35, 0, 35): c.set_source_rgba(*INK, 0.35); c.set_line_width(3); c.new_path(); c.move_to(k * 0.2, -215); c.curve_to(k * 1.5, -150, k * 1.4, -60, k * 0.5, -6); c.stroke()
+        c.set_source_rgb(0.9, 0.85, 0.7); c.set_line_width(5)
+        for k in (-20, 0, 20): c.new_path(); c.move_to(k, 0); c.line_to(k * 1.6, 25); c.stroke()
+    elif kind == "kennel":         # wooden dog kennel house with a dog peeking out
+        poly(c, [(-170, 0), (170, 0), (170, -200), (-170, -200)], (0.7, 0.48, 0.28), lw)
+        poly(c, [(-200, -190), (0, -330), (200, -190)], (0.55, 0.2, 0.16), lw)
+        c.new_path(); c.move_to(-70, 0); c.line_to(-70, -110); c.arc(0, -110, 70, math.pi, 0); c.line_to(70, 0); c.close_path(); fill_stroke(c, (0.2, 0.14, 0.1), 4)
+        ellipse(c, 0, -70, 45, 40, (0.82, 0.64, 0.42), 4); ellipse(c, -15, -80, 6, 7, INK, 0, stroke=False); ellipse(c, 15, -80, 6, 7, INK, 0, stroke=False); ellipse(c, 0, -60, 10, 8, INK, 0, stroke=False)
+        for k in range(4): c.set_source_rgba(*INK, 0.3); c.set_line_width(3); c.new_path(); c.move_to(-170, -45 - k * 45); c.line_to(-75, -45 - k * 45); c.stroke(); c.new_path(); c.move_to(75, -45 - k * 45); c.line_to(170, -45 - k * 45); c.stroke()
+    elif kind == "rabbit_horde":   # a crowd of hopping rabbits charging
+        for k in range(14):
+            rx = -420 + (k % 7) * 140 + (k // 7) * 70; ry = -(k // 7) * 90 - abs(math.sin(t * 9 + k)) * 40
+            c.save(); c.translate(rx, ry); c.scale(0.75, 0.75); thing(c, "rabbit", 0, 0, 1.0, t); c.restore()
     elif kind == "rabbit":           # brown rabbit sitting
         ellipse(c, 0, -60, 80, 60, (0.7, 0.55, 0.4), lw); ellipse(c, 55, -125, 42, 38, (0.7, 0.55, 0.4), lw)
         for ex in (40, 70): blob(c, [(ex - 12, -150), (ex - 18, -240), (ex, -260), (ex + 14, -240), (ex + 10, -150)], (0.7, 0.55, 0.4), 4)
@@ -2879,3 +2912,18 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
     rnd2 = random.Random(seed + 99)
     for _ in range(int(W * H / 2500)):
         c.set_source_rgba(0.3, 0.2, 0.1, rnd2.uniform(0.01, 0.04)); c.new_path(); c.arc(rnd2.uniform(0, W), rnd2.uniform(0, H), rnd2.uniform(1, 3), 0, 7); c.fill()
+
+
+LOOKS.update({
+    "napoleon": dict(outfit="victorian", cloth="navy", cloth2="white", skin="fair", hair="short", haircol="brown", head="bicorne", female=False),
+    "berthier": dict(outfit="victorian", cloth="blue", cloth2="white", skin="fair", hair="short_curly", haircol="brown", female=False),
+    "french_officer": dict(outfit="victorian", cloth=(0.3, 0.35, 0.6), cloth2="white", skin="light", hair="short", haircol="black", beard="black", female=False),
+    "thiebault": dict(outfit="victorian", cloth="navy", cloth2="gold", skin="light", hair="receding", haircol="grey", female=False),
+    "dutch_merchant": dict(outfit="victorian", cloth="black", cloth2="white", skin="fair", hair="long", haircol="brown", beard="brown", head="tophat", female=False),
+    "dutch_lady": dict(outfit="gown", cloth="black", cloth2="white", skin="fair", hair="bun", haircol="blonde", head="cap", headcloth="white", female=True),
+    "dutch_sailor": dict(outfit="peasant", cloth="blue", cloth2="brown", skin="tan", hair="short_curly", haircol="brown", beard="brown", head="cap", headcloth="red", female=False),
+    "shogun": dict(outfit="robe", cloth=(0.45, 0.15, 0.35), cloth2="gold", skin="light", hair="bun", haircol="black", head="eboshi", female=False),
+    "buddhist_monk": dict(outfit="robe", cloth=(0.55, 0.5, 0.45), cloth2="orange", skin="light", hair="bald", haircol="black", female=False),
+    "edo_townsman": dict(outfit="robe", cloth=(0.3, 0.38, 0.5), cloth2="brown", skin="light", hair="bun", haircol="black", female=False),
+    "edo_official": dict(outfit="robe", cloth="black", cloth2="grey", skin="light", hair="bun", haircol="black", female=False),
+})

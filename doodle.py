@@ -377,7 +377,7 @@ POSES = {  # (left shoulder->elbow angle, elbow->hand angle, right ...) in degre
 
 def person(c, x, y, s=1.0, outfit="egypt_dress", cloth="white", cloth2=None, skin="tan", hair="egypt_bob", haircol="black",
            head=None, headcloth=None, emo="neutral", pose="stand", female=True, facing=1, t=0.0, seed=0, beard=None,
-           jewel=None, makeup=None, held=None, look=None, body="slim", sweat=False, action=None, stink=False, sparkle_teeth=False, **_):
+           jewel=None, makeup=None, held=None, look=None, body="slim", sweat=False, action=None, stink=False, sparkle_teeth=False, red_stripe=False, shiny_head=False, **_):
     """Draw a cartoon person with feet at (x, y). s=1 -> ~560 px tall. Returns anchor points (hands, head)."""
     if look:
         L = dict(LOOKS.get(look, {}) if isinstance(look, str) else look)
@@ -470,6 +470,8 @@ def person(c, x, y, s=1.0, outfit="egypt_dress", cloth="white", cloth2=None, ski
         elif outfit == "victorian":
             poly(c, [(-hipw - 4, waist + 30), (hipw + 4, waist + 30), (hipw + 10, -190), (-hipw - 10, -190)], top, lw)
             poly(c, [(-14, sh + 4), (14, sh + 4), (6, sh + 60), (-6, sh + 60)], (0.97, 0.97, 0.97), 3)
+    if red_stripe:   # red paint smear across the clothes (Athenian Assembly rope)
+        c.set_source_rgba(0.88, 0.1, 0.1, 0.9); c.set_line_width(26); c.new_path(); c.move_to(-shw - 10, sh + 120); c.curve_to(-20, sh + 150, 30, sh + 175, hipw + 30, sh + 230); c.stroke()
     # necklace / collar
     if jewel in ("collar", "egypt_collar"):
         c.new_path(); c.save(); c.translate(0, nk + 18); c.scale(shw * 0.72, 32); c.arc(0, 0, 1, 0.05 * math.pi, 0.95 * math.pi); c.restore()
@@ -533,6 +535,9 @@ def person(c, x, y, s=1.0, outfit="egypt_dress", cloth="white", cloth2=None, ski
     if head and head not in ("veil", "headscarf", "wimple"): headwear(c, hx, hy, hr, head, lw, headcloth)
     if jewel in ("collar", "egypt_collar") and female:
         for side in (-1, 1): ellipse(c, hx + side * hr * 0.98, hy + hr * 0.4, hr * 0.09, hr * 0.12, GOLD, 2.5)
+    if shiny_head:
+        c.set_source_rgba(1, 1, 1, 0.75); c.set_line_width(12); c.new_path(); c.arc(hx - hr * 0.1, hy - hr * 0.2, hr * 0.7, math.pi * 1.15, math.pi * 1.55); c.stroke()
+        ph = (t * 1.3) % 1; star(c, hx - hr * 0.35, hy - hr * 0.85, 16 + 16 * math.sin(ph * math.pi), (1, 1, 0.9), math.sin(ph * math.pi))
     if sweat:
         for k, (dx, dy) in enumerate(((0.95, -0.55), (1.12, -0.2))):
             c.set_source_rgb(0.6, 0.85, 1); c.new_path(); c.move_to(hx + hr * dx, hy + hr * dy); c.curve_to(hx + hr * (dx - 0.1), hy + hr * (dy + 0.18), hx + hr * (dx + 0.1), hy + hr * (dy + 0.18), hx + hr * dx, hy + hr * dy)
@@ -687,6 +692,43 @@ LOOKS = {
     "tanner": dict(outfit="peasant", cloth="brown", cloth2=(0.6, 0.5, 0.35), skin="fair", hair="short", haircol="brown", beard="brown", female=False, body="broad"),
     "insect_lady": dict(outfit="gown", cloth=(0.85, 0.8, 0.55), cloth2=(0.4, 0.6, 0.35), skin="light", hair="long", haircol="black", female=True),
 }
+
+
+# Ancient Greece (Weird Things Ancient Greeks Did)
+LOOKS.update({
+    "pythagoras": dict(outfit="robe", cloth="white", cloth2="cream", skin="olive", hair="long", haircol="grey", beard="grey", head="turban", headcloth="cream", female=False),
+    "pythagorean": dict(outfit="robe", cloth="white", skin="olive", hair="short_curly", haircol="black", beard="black", female=False),
+    "pythagorean_2": dict(outfit="robe", cloth="linen", skin="tan", hair="short", haircol="brown", female=False),
+    "aeschylus": dict(outfit="toga", cloth="cream", cloth2="blue", skin="olive", hair="bald", haircol="grey", beard="grey", female=False),
+    "aeschylus_soldier": dict(outfit="soldier", cloth=(0.78, 0.62, 0.32), cloth2="blue", skin="olive", hair="bald", haircol="grey", beard="grey", head="helmet", female=False),
+    "chrysippus": dict(outfit="toga", cloth="white", cloth2="green", skin="olive", hair="receding", haircol="white", beard="white", female=False, body="round"),
+    "draco": dict(outfit="robe", cloth=(0.35, 0.3, 0.45), skin="olive", hair="short", haircol="grey", beard="grey", female=False),
+    "solon": dict(outfit="toga", cloth="white", skin="olive", hair="short_curly", haircol="white", beard="white", female=False),
+    "plutarch": dict(outfit="toga", cloth="cream", skin="olive", hair="receding", haircol="brown", beard="brown", female=False),
+    "aristophanes": dict(outfit="toga", cloth=(0.95, 0.85, 0.6), skin="olive", hair="receding", haircol="black", beard="black", female=False),
+    "odysseus": dict(outfit="tunic", cloth="brown", cloth2="brown", skin="tan", hair="short_curly", haircol="brown", beard="brown", head="cap", female=False),
+    "symposiast": dict(outfit="toga", cloth="white", cloth2="red", skin="olive", hair="short_curly", haircol="black", beard="black", head="laurel", female=False),
+    "symposiast_2": dict(outfit="toga", cloth=(0.75, 0.85, 0.95), skin="tan", hair="short", haircol="brown", head="laurel", female=False),
+    "greek_woman": dict(outfit="gown", cloth="white", cloth2="blue", skin="olive", hair="bun", haircol="black", head="headband", headcloth="gold", female=True),
+    "spartan": dict(outfit="soldier", cloth="red", cloth2="red", skin="tan", hair="long", haircol="brown", beard="brown", female=False, body="broad"),
+    "spartan_old": dict(outfit="robe", cloth="red", skin="tan", hair="long", haircol="grey", beard="grey", female=False),
+    "spartan_cook": dict(outfit="peasant", cloth="linen", cloth2="brown", skin="tan", hair="short", haircol="black", beard="black", female=False),
+    "demaratus": dict(outfit="robe", cloth="red", skin="tan", hair="long", haircol="white", beard="white", female=False),
+    "xerxes": dict(outfit="kaftan", cloth="purple", skin="tan", hair="long", haircol="black", beard="black", head="crown", female=False),
+    "persian_scout": dict(outfit="kaftan", cloth="blue", skin="tan", hair="short", haircol="black", beard="black", head="turban", headcloth="cream", female=False),
+    "pontus_king": dict(outfit="royal_robe", cloth="purple", skin="fair", hair="short_curly", haircol="brown", beard="brown", head="crown", female=False, body="round"),
+    "dionysius": dict(outfit="royal_robe", cloth="red", skin="olive", hair="short_curly", haircol="black", beard="black", head="laurel", female=False),
+    "sybarite": dict(outfit="toga", cloth="purple", skin="fair", hair="short_curly", haircol="blonde", head="laurel", jewel="pearls", female=False, body="round"),
+    "scythian_archer": dict(outfit="tunic", cloth=(0.75, 0.5, 0.2), cloth2=(0.55, 0.25, 0.2), skin="fair", hair="short", haircol="auburn", beard="auburn", head="cap", female=False),
+    "scythian_archer_2": dict(outfit="tunic", cloth=(0.3, 0.45, 0.35), cloth2=(0.55, 0.25, 0.2), skin="fair", hair="short", haircol="blonde", beard="blonde", head="cap", female=False),
+    "olympic_judge": dict(outfit="robe", cloth="purple", skin="olive", hair="short", haircol="grey", beard="grey", head="laurel", female=False),
+    "greek_boxer": dict(outfit="tunic", cloth="white", cloth2="brown", skin="tan", hair="short_curly", haircol="black", female=False, body="broad"),
+    "greek_boxer_2": dict(outfit="tunic", cloth=(0.85, 0.75, 0.55), cloth2="brown", skin="olive", hair="short", haircol="brown", beard="brown", female=False, body="broad"),
+    "eupolus": dict(outfit="tunic", cloth=(0.6, 0.2, 0.2), cloth2="brown", skin="fair", hair="short_curly", haircol="brown", beard="brown", female=False, body="broad"),
+    "callippus": dict(outfit="tunic", cloth=(0.25, 0.4, 0.7), cloth2="brown", skin="olive", hair="short", haircol="black", female=False),
+    "pythia": dict(outfit="gown", cloth="white", cloth2="gold", skin="olive", hair="long", haircol="black", head="laurel", female=True),
+    "modern_man": dict(outfit="victorian", cloth="grey", cloth2="white", skin="light", hair="receding", haircol="grey", female=False),
+})
 
 
 # ------------------------------------------------------------------ props
@@ -1950,6 +1992,162 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
             a = math.pi + (k / 17) * math.pi * 1.6 - math.pi * 0.3
             lx, ly = math.cos(a) * 110, -120 + math.sin(a) * 70
             c.save(); c.translate(lx, ly); c.rotate(a + math.pi / 2); ellipse(c, 0, 0, 14, 30, (0.45, 0.62, 0.25), 3); c.restore()
+    elif kind == "red_rope":         # long rope dripping with red paint, stretched between two posts
+        for px in (-300, 300): poly(c, [(px - 12, 0), (px + 12, 0), (px + 10, -230), (px - 10, -230)], (0.55, 0.38, 0.22), 4)
+        c.set_source_rgb(*INK); c.set_line_width(26); c.new_path(); c.move_to(-300, -200); c.curve_to(-120, -150 + 10 * math.sin(t * 3), 120, -150 - 10 * math.sin(t * 3), 300, -200); c.stroke()
+        c.set_source_rgb(0.85, 0.1, 0.1); c.set_line_width(18); c.new_path(); c.move_to(-300, -200); c.curve_to(-120, -150 + 10 * math.sin(t * 3), 120, -150 - 10 * math.sin(t * 3), 300, -200); c.stroke()
+        for k in range(7):
+            dx = -240 + k * 80; ph = (t * 0.8 + k * 0.3) % 1
+            c.set_source_rgb(0.85, 0.1, 0.1); c.new_path(); c.arc(dx, -160 + ph * 140, 8, 0, 7); c.fill()
+    elif kind == "kylix":            # wide shallow Greek wine cup on a short stem, two handles
+        poly(c, [(-30, 0), (30, 0), (12, -30), (-12, -30)], (0.15, 0.12, 0.1), 4)
+        c.new_path(); c.move_to(-130, -70); c.curve_to(-110, -20, 110, -20, 130, -70); c.close_path(); fill_stroke(c, (0.82, 0.42, 0.18), lw)
+        ellipse(c, 0, -70, 130, 16, (0.15, 0.12, 0.1), lw); ellipse(c, 0, -70, 110, 10, (0.45, 0.05, 0.12), 0, stroke=False)
+        for sx in (-1, 1):
+            c.set_source_rgb(*INK); c.set_line_width(10); c.new_path(); c.arc(sx * 140, -62, 18, 0, 7); c.stroke()
+        c.set_source_rgb(0.15, 0.12, 0.1); c.set_line_width(4); c.new_path(); c.move_to(-80, -45); c.line_to(80, -45); c.stroke()
+    elif kind == "kottabos":         # tall bronze pole with a little disc on top and a plate halfway down
+        poly(c, [(-70, 0), (70, 0), (40, -30), (-40, -30)], (0.55, 0.42, 0.2), lw)
+        c.set_source_rgb(*INK); c.set_line_width(16); c.new_path(); c.move_to(0, -30); c.line_to(0, -560); c.stroke()
+        c.set_source_rgb(0.78, 0.58, 0.25); c.set_line_width(9); c.new_path(); c.move_to(0, -30); c.line_to(0, -560); c.stroke()
+        ellipse(c, 0, -210, 110, 22, (0.85, 0.65, 0.3), lw)
+        c.save(); c.translate(0, -575); c.rotate(0.12 * math.sin(t * 3)); ellipse(c, 0, 0, 55, 12, (0.95, 0.75, 0.35), lw); c.restore()
+    elif kind == "zeus_statue":      # bronze statue of Zeus raising a thunderbolt, on a stone base
+        br = (0.66, 0.5, 0.26)
+        poly(c, [(-120, 0), (120, 0), (105, -110), (-105, -110)], (0.8, 0.78, 0.72), lw)
+        c.set_source_rgb(*INK); c.select_font_face("serif"); c.set_font_size(34); tw = c.text_extents("ZEUS").x_advance; c.move_to(-tw / 2, -45); c.show_text("ZEUS")
+        an = person(c, 0, -110, 0.82, outfit="robe", cloth=br, skin=shade(br, 1.12), hair="short_curly", haircol=shade(br, 0.7), beard=shade(br, 0.7),
+                    emo="proud", pose="wave", female=False, facing=1, t=0.0, seed=1)
+        hx2, hy2 = an["hands"][1]
+        poly(c, [(hx2 - 5, hy2), (hx2 + 30, hy2 - 70), (hx2 + 10, hy2 - 60), (hx2 + 45, hy2 - 140), (hx2 - 5, hy2 - 50), (hx2 + 15, hy2 - 58), (hx2 - 20, hy2 + 5)], GOLD, 4)
+    elif kind == "cabbage":
+        ellipse(c, 0, -90, 105, 90, (0.45, 0.7, 0.3), lw)
+        for k, a in enumerate((-0.9, -0.3, 0.3, 0.9)):
+            c.set_source_rgb(*shade((0.45, 0.7, 0.3), 0.7)); c.set_line_width(4); c.new_path(); c.move_to(0, -20); c.curve_to(a * 60, -80, a * 90, -120, a * 70, -170); c.stroke()
+        ellipse(c, 0, -110, 55, 45, (0.65, 0.85, 0.45), 4)
+    elif kind == "tortoise":
+        for lx in (-70, 60): ellipse(c, lx, -18, 26, 22, (0.55, 0.6, 0.3), 4)
+        ellipse(c, 125, -55, 34, 28, (0.6, 0.65, 0.35), 4); ellipse(c, 138, -62, 6, 6, INK, 0, stroke=False)
+        c.new_path(); c.move_to(-120, -25); c.curve_to(-120, -170, 120, -170, 120, -25); c.close_path(); fill_stroke(c, (0.5, 0.35, 0.18), lw)
+        c.set_source_rgb(0.35, 0.22, 0.1); c.set_line_width(4)
+        for (cx, cy) in ((-50, -70), (0, -100), (50, -70), (0, -50)): c.new_path(); c.arc(cx, cy, 24, 0, 7); c.stroke()
+    elif kind == "eagle":            # eagle flying, wings flapping, holding a tortoise in its talons
+        fl = math.sin(t * 6) * 0.5
+        for sx in (-1, 1):
+            blob(c, [(sx * 20, -150), (sx * 140, -230 - fl * 120 * sx * sx), (sx * 260, -210 - fl * 160), (sx * 200, -150), (sx * 60, -120)], (0.42, 0.28, 0.15), lw, 0.4)
+        ellipse(c, 0, -140, 55, 38, (0.45, 0.3, 0.16), lw)
+        ellipse(c, 60, -165, 30, 28, (0.98, 0.97, 0.92), 4); poly(c, [(84, -168), (112, -158), (86, -150)], GOLD, 3)
+        ellipse(c, 66, -172, 5, 5, INK, 0, stroke=False)
+        thing(c, "tortoise", 0, -40, 0.45, t)
+    elif kind == "beans":            # pile of fava beans + an open green pod
+        for k in range(9):
+            bx = -90 + (k % 5) * 45; by = -25 - (k // 5) * 40
+            c.save(); c.translate(bx, by); c.rotate(0.3 * ((k % 3) - 1)); ellipse(c, 0, 0, 26, 18, (0.72, 0.62, 0.35), 4)
+            c.set_source_rgb(0.4, 0.3, 0.15); c.set_line_width(3); c.new_path(); c.move_to(-10, -3); c.line_to(10, -3); c.stroke(); c.restore()
+        blob(c, [(60, -10), (100, -60), (180, -90), (200, -70), (150, -20), (90, 0)], (0.45, 0.72, 0.3), lw, 0.4)
+        for k in range(3): ellipse(c, 105 + k * 30, -45 - k * 12, 12, 9, (0.7, 0.85, 0.5), 2)
+    elif kind == "bean_plant":
+        c.set_source_rgb(0.3, 0.55, 0.22); c.set_line_width(8); c.new_path(); c.move_to(0, 0); c.line_to(0, -170); c.stroke()
+        for k in range(5): ellipse(c, (-1) ** k * 30, -40 - k * 30, 26, 14, (0.38, 0.65, 0.28), 3)
+        for k in range(2): ellipse(c, (-1) ** k * 18, -90 - k * 40, 8, 20, (0.4, 0.7, 0.3), 3)
+    elif kind == "triangle":         # right triangle diagram on a wax tablet: a, b, c
+        poly(c, [(-170, 0), (170, 0), (170, -240), (-170, -240)], (0.72, 0.52, 0.3), lw)
+        poly(c, [(-150, -20), (150, -20), (150, -220), (-150, -220)], (0.25, 0.22, 0.18), 4)
+        c.set_source_rgb(0.98, 0.95, 0.85); c.set_line_width(7); c.new_path(); c.move_to(-110, -45); c.line_to(110, -45); c.line_to(110, -195); c.close_path(); c.stroke()
+        c.rectangle(85, -70, 25, 25); c.set_line_width(4); c.stroke()
+        c.select_font_face("serif"); c.set_font_size(36)
+        for (tx, ty, s_) in ((0, -55, "a"), (122, -110, "b"), (-20, -130, "c")): c.move_to(tx, ty); c.show_text(s_)
+    elif kind == "axon":             # rotating wooden law board on a post
+        poly(c, [(-15, 0), (15, 0), (12, -120), (-12, -120)], (0.5, 0.33, 0.18), 4)
+        poly(c, [(-110, -120), (110, -120), (110, -420), (-110, -420)], (0.75, 0.55, 0.32), lw)
+        c.set_source_rgba(0.25, 0.14, 0.06, 0.8); c.set_line_width(5)
+        for k in range(8): c.new_path(); c.move_to(-85, -390 + k * 34); c.line_to(85 - (k % 3) * 25, -390 + k * 34); c.stroke()
+        poly(c, [(-120, -415), (120, -415), (120, -435), (-120, -435)], (0.5, 0.33, 0.18), 4)
+    elif kind == "cloak_pile":       # heap of cloaks, shirts and hats
+        cols = [(0.72, 0.16, 0.14), (0.25, 0.4, 0.7), (0.9, 0.85, 0.7), (0.45, 0.6, 0.3), (0.55, 0.18, 0.45), (0.85, 0.6, 0.2)]
+        for k in range(10):
+            bx = -200 + (k * 97) % 400; by = -20 - (k // 3) * 70
+            blob(c, [(bx - 110, by + 20), (bx - 80, by - 60), (bx + 40, by - 80), (bx + 120, by - 10), (bx + 60, by + 25)], cols[k % 6], lw, 0.4)
+        for (hx2, hy2) in ((-90, -270), (110, -240)):
+            ellipse(c, hx2, hy2, 70, 16, (0.75, 0.6, 0.35), 4); ellipse(c, hx2, hy2 - 20, 38, 28, (0.75, 0.6, 0.35), 4)
+    elif kind == "flying_cloak":
+        c.rotate(0.3 * math.sin(t * 2))
+        blob(c, [(-110, 0), (-90, -90), (0, -120), (100, -80), (120, 0), (0, -30)], (0.72, 0.16, 0.14) if colr is None else colr, lw, 0.4)
+    elif kind == "figs":
+        for k, (fx2, fy2) in enumerate(((-50, -45), (40, -45), (0, -95))):
+            blob(c, [(fx2 - 40, fy2 + 40), (fx2 - 45, fy2 - 10), (fx2, fy2 - 55), (fx2 + 45, fy2 - 10), (fx2 + 40, fy2 + 40)], (0.45, 0.22, 0.38), lw, 0.5)
+            c.set_source_rgb(0.3, 0.45, 0.2); c.set_line_width(6); c.new_path(); c.move_to(fx2, fy2 - 50); c.line_to(fx2 + 6, fy2 - 68); c.stroke()
+        c.save(); c.translate(90, -30); blob(c, [(-35, 30), (-38, -15), (0, -40), (38, -15), (35, 30)], (0.45, 0.22, 0.38), lw, 0.5)
+        ellipse(c, 0, 0, 24, 22, (0.85, 0.35, 0.35), 3); c.restore()
+    elif kind == "pig":
+        for lx in (-70, -30, 40, 80): poly(c, [(lx - 10, -60), (lx + 10, -60), (lx + 9, 0), (lx - 9, 0)], (0.92, 0.65, 0.65), 4)
+        ellipse(c, 0, -100, 120, 70, (0.95, 0.7, 0.7), lw)
+        ellipse(c, 120, -120, 50, 45, (0.95, 0.7, 0.7), lw); ellipse(c, 162, -112, 18, 14, (0.9, 0.55, 0.6), 3)
+        ellipse(c, 132, -135, 6, 6, INK, 0, stroke=False)
+        poly(c, [(100, -160), (115, -200), (130, -158)], (0.92, 0.6, 0.62), 3)
+        c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.arc(-125, -110, 15, 0, 5); c.stroke()
+    elif kind == "black_broth":
+        thing(c, "soup", 0, 0, 1.0, t, (0.16, 0.06, 0.05))
+    elif kind == "bow":              # Scythian bow (curved) held vertically
+        c.set_source_rgb(*INK); c.set_line_width(14); c.new_path(); c.move_to(0, -120); c.curve_to(60, -80, -40, -40, 30, 0); c.curve_to(-40, 40, 60, 80, 0, 120); c.stroke()
+        c.set_source_rgb(0.55, 0.35, 0.15); c.set_line_width(8); c.new_path(); c.move_to(0, -120); c.curve_to(60, -80, -40, -40, 30, 0); c.curve_to(-40, 40, 60, 80, 0, 120); c.stroke()
+        c.set_source_rgb(0.9, 0.9, 0.85); c.set_line_width(2); c.new_path(); c.move_to(0, -120); c.line_to(0, 120); c.stroke()
+    elif kind == "spear":
+        c.set_source_rgb(*INK); c.set_line_width(14); c.new_path(); c.move_to(0, 160); c.line_to(0, -300); c.stroke()
+        c.set_source_rgb(0.55, 0.38, 0.2); c.set_line_width(8); c.new_path(); c.move_to(0, 160); c.line_to(0, -300); c.stroke()
+        poly(c, [(0, -380), (22, -310), (0, -290), (-22, -310)], (0.8, 0.8, 0.78), 4)
+    elif kind == "persian_army":     # rows of tiny soldiers with spears on the horizon
+        for row in range(3):
+            for k in range(22):
+                sx2 = -700 + k * 66 + row * 30; sy2 = -row * 40
+                ellipse(c, sx2, sy2 - 60, 14, 14, (0.85, 0.65, 0.5), 2.5)
+                poly(c, [(sx2 - 14, sy2 - 46), (sx2 + 14, sy2 - 46), (sx2 + 16, sy2), (sx2 - 16, sy2)], [(0.55, 0.2, 0.45), (0.3, 0.35, 0.65), (0.75, 0.55, 0.2)][(k + row) % 3], 2.5)
+                c.set_source_rgb(*INK); c.set_line_width(3); c.new_path(); c.move_to(sx2 + 20, sy2); c.line_to(sx2 + 20, sy2 - 100); c.stroke()
+    elif kind == "rock":
+        blob(c, [(-130, 0), (-120, -70), (-40, -120), (60, -110), (130, -50), (120, 0)], (0.62, 0.6, 0.56), lw, 0.4)
+        c.set_source_rgba(1, 1, 1, 0.25); c.set_line_width(8); c.new_path(); c.move_to(-60, -90); c.curve_to(-20, -105, 20, -105, 50, -95); c.stroke()
+    elif kind == "arrows":           # a dark cloud of arrows blotting out the sky
+        rnd2 = random.Random(5)
+        for k in range(40):
+            ax = rnd2.uniform(-500, 500); ay = rnd2.uniform(-250, 50) + (t * 120) % 60
+            c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(ax, ay); c.line_to(ax + 50, ay + 30); c.stroke()
+            poly(c, [(ax + 50, ay + 30), (ax + 38, ay + 30), (ax + 46, ay + 20)], INK, 2)
+    elif kind == "couch":            # Greek dining couch (kline)
+        poly(c, [(-200, -60), (200, -60), (200, -110), (-200, -110)], (0.65, 0.4, 0.2), lw)
+        poly(c, [(-200, -110), (-160, -110), (-170, -200), (-210, -190)], (0.65, 0.4, 0.2), lw)
+        blob(c, [(-190, -110), (-150, -150), (180, -140), (195, -110)], (0.75, 0.2, 0.2), lw, 0.4)
+        for lx in (-180, 180): poly(c, [(lx - 12, 0), (lx + 12, 0), (lx + 12, -60), (lx - 12, -60)], (0.5, 0.3, 0.15), 4)
+    elif kind == "splash":           # flying red wine droplets
+        for k in range(9):
+            ph = (t * 1.2 + k / 9) % 1; ang = k * 0.7
+            c.set_source_rgb(0.6, 0.05, 0.15); c.new_path(); c.arc(math.cos(ang) * (40 + ph * 90), math.sin(ang) * (30 + ph * 60) - 60, 14 - ph * 6, 0, 7); c.fill()
+        blob(c, [(-50, -60), (-20, -110), (40, -100), (60, -50), (10, -20)], (0.6, 0.05, 0.15), 4, 0.5)
+    elif kind == "basin":            # bronze basin of water with little floating saucers
+        c.new_path(); c.move_to(-220, -110); c.curve_to(-200, 10, 200, 10, 220, -110); c.close_path(); fill_stroke(c, (0.78, 0.58, 0.25), lw)
+        ellipse(c, 0, -110, 220, 36, (0.45, 0.65, 0.85), lw)
+        for k, bx in enumerate((-120, -30, 70, 150)):
+            ellipse(c, bx, -112 + 4 * math.sin(t * 3 + k), 32, 10, (0.85, 0.45, 0.2), 3)
+    elif kind == "heart":
+        c.new_path(); c.move_to(0, 0); c.curve_to(-120, -80, -80, -190, 0, -130); c.curve_to(80, -190, 120, -80, 0, 0); c.close_path(); fill_stroke(c, (0.9, 0.2, 0.3), lw)
+    elif kind == "cake":             # honey cake on a plate
+        ellipse(c, 0, -10, 120, 22, (0.96, 0.95, 0.92), lw)
+        poly(c, [(-80, -20), (80, -20), (70, -90), (-70, -90)], (0.85, 0.6, 0.3), lw)
+        ellipse(c, 0, -90, 70, 16, (0.95, 0.75, 0.25), 4)
+        for k in range(3): c.set_source_rgb(0.95, 0.75, 0.25); c.new_path(); c.arc(-40 + k * 40, -75, 8, 0, 7); c.fill()
+    elif kind == "no_sign":          # red circle with a slash
+        c.set_source_rgb(*INK); c.set_line_width(30); c.new_path(); c.arc(0, -150, 140, 0, 7); c.stroke()
+        c.set_source_rgb(0.9, 0.15, 0.12); c.set_line_width(22); c.new_path(); c.arc(0, -150, 140, 0, 7); c.stroke()
+        c.new_path(); c.move_to(-99, -249); c.line_to(99, -51); c.stroke()
+    elif kind == "theatre_mask":     # comedy mask
+        blob(c, [(-90, -60), (-95, -170), (0, -210), (95, -170), (90, -60), (0, -10)], (0.97, 0.95, 0.88), lw, 0.45)
+        for sx in (-1, 1): ellipse(c, sx * 38, -135, 20, 16, INK, 0, stroke=False)
+        c.new_path(); c.move_to(-50, -80); c.curve_to(-30, -35, 30, -35, 50, -80); c.close_path(); fill_stroke(c, INK, 3)
+    elif kind == "gravestone":       # Greek grave stele with an inscription
+        poly(c, [(-110, 0), (110, 0), (100, -380), (-100, -380)], (0.85, 0.83, 0.78), lw)
+        poly(c, [(-120, -380), (120, -380), (0, -450)], (0.8, 0.78, 0.72), lw)
+        c.set_source_rgba(*INK, 0.6); c.set_line_width(5)
+        for k in range(6): c.new_path(); c.move_to(-70, -320 + k * 40); c.line_to(70 - (k % 2) * 30, -320 + k * 40); c.stroke()
+        c.select_font_face("serif"); c.set_font_size(36); c.set_source_rgb(*INK); tw = c.text_extents("MARATHON").x_advance; c.move_to(-tw / 2, -60); c.show_text("MARATHON")
     elif kind == "smoke":
         for k in range(4):
             ph = (t * 0.4 + k * 0.25) % 1
@@ -2459,6 +2657,80 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
             poly(c, [(ax - W * 0.16, H * 0.56), (ax + W * 0.16, H * 0.56), (ax + W * 0.13, H * 0.6), (ax - W * 0.13, H * 0.6)], colr, 4)
             for px in (ax - W * 0.12, ax + W * 0.12): c.set_source_rgb(*INK); c.set_line_width(6); c.new_path(); c.move_to(px, H * 0.6); c.line_to(px, H * 0.68); c.stroke()
         g = cairo.RadialGradient(W * 0.5, H * 0.4, 50, W * 0.5, H * 0.5, H); g.add_color_stop_rgba(0, 1, 0.9, 0.6, 0.1); g.add_color_stop_rgba(1, 0.1, 0.05, 0.02, 0.35); c.set_source(g); c.paint()
+    elif kind in ("bean_field",):                                       # field of bean plants under a blue sky
+        _vgrad(c, W, 0, H * 0.55, (0.5, 0.75, 0.95), (0.92, 0.92, 0.82))
+        poly(c, [(0, H * 0.5), (W * 0.3, H * 0.42), (W * 0.6, H * 0.46), (W, H * 0.4), (W, H * 0.56), (0, H * 0.56)], (0.55, 0.62, 0.45), 4)
+        _floor(c, W, H, H * 0.56, (0.62, 0.5, 0.32), "sand")
+        for row in range(5):
+            yy = H * (0.6 + row * 0.085); sc2 = W / 1920 * (0.55 + row * 0.22)
+            for k in range(12 - row):
+                thing(c, "bean_plant", (k + 0.5 + (row % 2) * 0.5) * W / (12 - row), yy, sc2, t)
+    elif kind in ("pnyx",):                                             # Pnyx hill: stone speaker's platform, Acropolis behind
+        _vgrad(c, W, 0, H * 0.6, (0.45, 0.7, 0.95), (0.92, 0.9, 0.85))
+        poly(c, [(0, H * 0.45), (W * 0.2, H * 0.38), (W * 0.35, H * 0.37), (W * 0.42, H * 0.45)], (0.7, 0.65, 0.5), 4)
+        tx = W * 0.28
+        for k in range(6): poly(c, [(tx - W * 0.08 + k * W * 0.032, H * 0.37), (tx - W * 0.08 + k * W * 0.032 + 6, H * 0.37), (tx - W * 0.08 + k * W * 0.032 + 6, H * 0.33), (tx - W * 0.08 + k * W * 0.032, H * 0.33)], (0.95, 0.93, 0.85), 2)
+        poly(c, [(tx - W * 0.09, H * 0.33), (tx, H * 0.305), (tx + W * 0.09, H * 0.33)], (0.95, 0.93, 0.85), 3)
+        c.new_path(); c.move_to(0, H * 0.62); c.curve_to(W * 0.3, H * 0.5, W * 0.7, H * 0.5, W, H * 0.6); c.line_to(W, H); c.line_to(0, H); c.close_path(); fill_stroke(c, (0.68, 0.62, 0.45), 4)
+        poly(c, [(W * 0.42, H * 0.6), (W * 0.58, H * 0.6), (W * 0.56, H * 0.5), (W * 0.44, H * 0.5)], (0.82, 0.78, 0.7), 5)   # bema
+        for k in range(3): poly(c, [(W * (0.46 + k * 0.0), H * (0.6 - k * 0.033)), (W * 0.54, H * (0.6 - k * 0.033)), (W * 0.54, H * (0.6 - k * 0.033) - 4), (W * 0.46, H * (0.6 - k * 0.033) - 4)], (0.7, 0.66, 0.58), 2)
+        rnd2 = random.Random(9)
+        for _ in range(60):
+            xx = rnd2.uniform(0, W); yy = rnd2.uniform(H * 0.66, H * 0.95)
+            if abs(xx - W * 0.5) < W * 0.12 and yy < H * 0.75: continue
+            ellipse(c, xx, yy, 10, 10, rnd2.choice([(0.85, 0.65, 0.5), (0.75, 0.55, 0.4)]), 2); poly(c, [(xx - 12, yy + 10), (xx + 12, yy + 10), (xx + 14, yy + 36), (xx - 14, yy + 36)], rnd2.choice([(0.95, 0.93, 0.88), (0.85, 0.75, 0.6), (0.6, 0.45, 0.35)]), 2)
+    elif kind in ("mess_hall", "sparta"):                               # Spartan mess hall: plain stone, long table, shields on the wall
+        _stone_wall(c, W, 0, H * 0.66, (0.72, 0.62, 0.5), rnd)
+        for k in range(4): thing(c, "greek_shield", W * (0.15 + k * 0.23), H * 0.45, W / 1920 * 1.1, t)
+        _floor(c, W, H, H * 0.66, (0.6, 0.5, 0.38), "planks")
+        g = cairo.RadialGradient(W * 0.5, H * 0.4, 50, W * 0.5, H * 0.5, H); g.add_color_stop_rgba(0, 1, 0.8, 0.5, 0.12); g.add_color_stop_rgba(1, 0.1, 0.05, 0.02, 0.35); c.set_source(g); c.paint()
+    elif kind in ("thermopylae", "mountain_pass"):                      # narrow pass: cliffs left, sea right, stone wall
+        _vgrad(c, W, 0, H * 0.6, (0.95, 0.72, 0.45), (0.98, 0.9, 0.7))
+        poly(c, [(0, 0), (W * 0.32, 0), (W * 0.38, H * 0.3), (W * 0.3, H * 0.66), (0, H * 0.66)], (0.55, 0.45, 0.38), 5)
+        poly(c, [(W * 0.05, H * 0.1), (W * 0.25, H * 0.15), (W * 0.2, H * 0.4)], (0.62, 0.52, 0.42), 3)
+        _vgrad(c, W, H * 0.48, H * 0.66, (0.3, 0.5, 0.7), (0.4, 0.6, 0.75))
+        c.set_source_rgb(0.55, 0.45, 0.38); c.new_path(); c.move_to(0, 0); c.line_to(W * 0.32, 0); c.line_to(W * 0.38, H * 0.3); c.line_to(W * 0.3, H * 0.66); c.line_to(0, H * 0.66); c.close_path(); c.fill()
+        poly(c, [(W * 0.55, H * 0.48), (W * 0.75, H * 0.44), (W, H * 0.47), (W, H * 0.5), (W * 0.55, H * 0.5)], (0.5, 0.48, 0.55), 3)
+        for k in range(6): poly(c, [(W * (0.3 + k * 0.05), H * 0.66), (W * (0.35 + k * 0.05), H * 0.66), (W * (0.35 + k * 0.05), H * 0.6), (W * (0.3 + k * 0.05), H * 0.6)], (0.72, 0.66, 0.56), 3)
+        _floor(c, W, H, H * 0.66, (0.75, 0.62, 0.42), "sand")
+    elif kind in ("symposium", "greek_room"):                          # Greek dining room: painted red walls, meander band, couches
+        _vgrad(c, W, 0, H * 0.66, (0.72, 0.25, 0.18), (0.6, 0.2, 0.15))
+        c.set_source_rgb(0.95, 0.85, 0.6); c.rectangle(0, H * 0.18, W, H * 0.05); c.fill()
+        c.set_source_rgb(*INK); c.set_line_width(5)
+        for k in range(int(W / 60) + 1):
+            x0 = k * 60; c.new_path(); c.move_to(x0, H * 0.225); c.line_to(x0, H * 0.19); c.line_to(x0 + 40, H * 0.19); c.line_to(x0 + 40, H * 0.21); c.line_to(x0 + 20, H * 0.21); c.stroke()
+        for x in (W * 0.08, W * 0.92): _column(c, x, H * 0.05, H * 0.66, W * 0.05, (0.95, 0.92, 0.84), cap="plain")
+        for k in range(3): thing(c, "couch", W * (0.22 + k * 0.28), H * 0.66, W / 1920 * 1.0, t)
+        for k in range(2): thing(c, "amphora", W * (0.36 + k * 0.28), H * 0.66, W / 1920 * 0.8, t)
+        _floor(c, W, H, H * 0.66, (0.85, 0.75, 0.58), "tiles")
+        g = cairo.RadialGradient(W * 0.5, H * 0.4, 50, W * 0.5, H * 0.5, H); g.add_color_stop_rgba(0, 1, 0.85, 0.5, 0.15); g.add_color_stop_rgba(1, 0.1, 0.03, 0.02, 0.4); c.set_source(g); c.paint()
+    elif kind in ("olympia", "stadium"):                                # Olympia: earth banks of the stadium, temple of Zeus, track
+        _vgrad(c, W, 0, H * 0.5, (0.45, 0.72, 0.95), (0.95, 0.92, 0.82))
+        tx = W * 0.7; tw = W * 0.3
+        poly(c, [(tx - tw / 2, H * 0.4), (tx + tw / 2, H * 0.4), (tx + tw / 2, H * 0.39), (tx - tw / 2, H * 0.39)], (0.95, 0.9, 0.8), 3)
+        for k in range(8): poly(c, [(tx - tw / 2 + k * tw / 7.4, H * 0.39), (tx - tw / 2 + k * tw / 7.4 + 10, H * 0.39), (tx - tw / 2 + k * tw / 7.4 + 10, H * 0.3), (tx - tw / 2 + k * tw / 7.4, H * 0.3)], (0.95, 0.9, 0.8), 2)
+        poly(c, [(tx - tw / 2 - 8, H * 0.3), (tx, H * 0.25), (tx + tw / 2 + 8, H * 0.3)], (0.95, 0.9, 0.8), 3)
+        for k in range(5): ellipse(c, W * (0.05 + k * 0.09), H * 0.38, W * 0.05, H * 0.06, (0.35, 0.55, 0.3), 3)
+        c.new_path(); c.move_to(0, H * 0.45); c.curve_to(W * 0.3, H * 0.4, W * 0.7, H * 0.4, W, H * 0.45); c.line_to(W, H * 0.6); c.line_to(0, H * 0.6); c.close_path(); fill_stroke(c, (0.55, 0.65, 0.38), 4)
+        _floor(c, W, H, H * 0.6, (0.85, 0.72, 0.5), "sand")
+        c.set_source_rgba(1, 1, 1, 0.7); c.set_line_width(6)
+        for k in range(3): c.new_path(); c.move_to(0, H * (0.7 + k * 0.1)); c.line_to(W, H * (0.7 + k * 0.1)); c.stroke()
+    elif kind in ("olympia_tunnel",):                                  # vaulted stone entrance to the stadium
+        _vgrad(c, W, 0, H, (0.75, 0.68, 0.55), (0.6, 0.52, 0.42))
+        _stone_wall(c, W, 0, H * 0.7, (0.78, 0.7, 0.56), rnd)
+        c.new_path(); c.move_to(W * 0.35, H * 0.7); c.line_to(W * 0.35, H * 0.35); c.arc(W * 0.5, H * 0.35, W * 0.15, math.pi, 0); c.line_to(W * 0.65, H * 0.7); c.close_path(); fill_stroke(c, (0.2, 0.16, 0.13), 6)
+        c.new_path(); c.move_to(W * 0.42, H * 0.7); c.line_to(W * 0.42, H * 0.45); c.arc(W * 0.5, H * 0.45, W * 0.08, math.pi, 0); c.line_to(W * 0.58, H * 0.7); c.close_path(); c.set_source_rgb(0.95, 0.85, 0.55); c.fill()
+        _floor(c, W, H, H * 0.7, (0.72, 0.6, 0.45), "sand")
+    elif kind in ("greek_theatre", "theatre"):                          # open-air theatre: curved stone seats, stage building
+        _vgrad(c, W, 0, H * 0.5, (0.45, 0.7, 0.95), (0.95, 0.92, 0.85))
+        for k in range(9):
+            yy = H * (0.12 + k * 0.05); c.new_path(); c.move_to(-W * 0.05, yy + H * 0.08); c.curve_to(W * 0.25, yy, W * 0.75, yy, W * 1.05, yy + H * 0.08)
+            c.set_source_rgb(*shade((0.85, 0.8, 0.7), 0.9 + 0.02 * (k % 2))); c.set_line_width(H * 0.045); c.stroke()
+            c.new_path(); c.move_to(-W * 0.05, yy + H * 0.08 + H * 0.022); c.curve_to(W * 0.25, yy + H * 0.022, W * 0.75, yy + H * 0.022, W * 1.05, yy + H * 0.08 + H * 0.022); c.set_source_rgba(*INK, 0.35); c.set_line_width(3); c.stroke()
+        poly(c, [(W * 0.2, H * 0.66), (W * 0.8, H * 0.66), (W * 0.8, H * 0.55), (W * 0.2, H * 0.55)], (0.8, 0.72, 0.6), 5)
+        for k in range(5): poly(c, [(W * (0.26 + k * 0.12), H * 0.62), (W * (0.3 + k * 0.12), H * 0.62), (W * (0.3 + k * 0.12), H * 0.57), (W * (0.26 + k * 0.12), H * 0.57)], (0.3, 0.22, 0.18), 3)
+        _floor(c, W, H, H * 0.66, (0.88, 0.8, 0.62), "sand")
+        ellipse(c, W * 0.5, H * 0.82, W * 0.35, H * 0.1, None, 4)
     elif kind in ("agora", "athens", "greek_street"):                 # Athens agora: columns, temple on a hill, blue sky
         _vgrad(c, W, 0, H * 0.64, (0.45, 0.7, 0.95), (0.9, 0.92, 0.9))
         poly(c, [(0, H * 0.52), (W * 0.25, H * 0.42), (W * 0.55, H * 0.4), (W * 0.8, H * 0.45), (W, H * 0.5), (W, H * 0.64), (0, H * 0.64)], (0.65, 0.6, 0.45), 4)

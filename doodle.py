@@ -399,13 +399,14 @@ POSES = {  # (left shoulder->elbow angle, elbow->hand angle, right ...) in degre
 
 def person(c, x, y, s=1.0, outfit="egypt_dress", cloth="white", cloth2=None, skin="tan", hair="egypt_bob", haircol="black",
            head=None, headcloth=None, emo="neutral", pose="stand", female=True, facing=1, t=0.0, seed=0, beard=None,
-           jewel=None, makeup=None, held=None, look=None, body="slim", sweat=False, action=None, stink=False, sparkle_teeth=False, red_stripe=False, shiny_head=False, **_):
+           jewel=None, makeup=None, held=None, look=None, body="slim", sweat=False, action=None, stink=False, sparkle_teeth=False, red_stripe=False, shiny_head=False, metal_nose=False, **_):
     """Draw a cartoon person with feet at (x, y). s=1 -> ~560 px tall. Returns anchor points (hands, head)."""
     if look:
         L = dict(LOOKS.get(look, {}) if isinstance(look, str) else look)
         loc = locals(); kw = dict(outfit=outfit, cloth=cloth, cloth2=cloth2, skin=skin, hair=hair, haircol=haircol, head=head, headcloth=headcloth,
                                   female=female, beard=beard, jewel=jewel, makeup=makeup, body=body)
         for k, v in L.items(): kw[k] = v
+        metal_nose = kw.get("metal_nose", metal_nose)
         outfit, cloth, cloth2, skin, hair, haircol, head, headcloth, female, beard, jewel, makeup, body = (
             kw["outfit"], kw["cloth"], kw["cloth2"], kw["skin"], kw["hair"], kw["haircol"], kw["head"], kw["headcloth"], kw["female"], kw["beard"], kw["jewel"], kw["makeup"], kw["body"])
     skc = col(skin, SKINS["tan"]) if not isinstance(skin, str) else SKINS.get(skin, SKINS["tan"])
@@ -549,6 +550,9 @@ def person(c, x, y, s=1.0, outfit="egypt_dress", cloth="white", cloth2=None, ski
         blob(c, [(hx - hr * 0.92, hy + hr * 0.05), (hx - hr * 0.75, hy + hr * 0.95), (hx, hy + hr * 1.45), (hx + hr * 0.75, hy + hr * 0.95), (hx + hr * 0.92, hy + hr * 0.05),
                  (hx + hr * 0.5, hy + hr * 0.6), (hx, hy + hr * 0.7), (hx - hr * 0.5, hy + hr * 0.6)], bc, lw, 0.45)
     face(c, hx, hy, hr, emo, female, skc, look_dx=0.2, makeup=makeup, t=t, seed=seed)
+    if metal_nose:   # Tycho Brahe's shiny metal nose bridge
+        blob(c, [(hx - hr * 0.1, hy - hr * 0.05), (hx + hr * 0.12, hy - hr * 0.05), (hx + hr * 0.16, hy + hr * 0.26), (hx - hr * 0.08, hy + hr * 0.3)], GOLD, 3, 0.5)
+        c.set_source_rgba(1, 1, 1, 0.7); c.new_path(); c.arc(hx, hy + hr * 0.05, hr * 0.04, 0, 7); c.fill()
     if beard:   # moustache over mouth line
         bc = HAIRS.get(beard, hc)
         blob(c, [(hx - hr * 0.35, hy + hr * 0.45), (hx, hy + hr * 0.33), (hx + hr * 0.35, hy + hr * 0.45), (hx, hy + hr * 0.5)], bc, 3, 0.5)
@@ -622,6 +626,9 @@ LOOKS = {
     "queen": dict(outfit="gown", cloth="purple", cloth2="gold", skin="light", hair="long_wavy", haircol="black", head="crown", jewel="pearls", female=True),
     "princess": dict(outfit="gown", cloth="purple", cloth2="gold", skin="light", hair="long_wavy", haircol="black", head="tiara", jewel="pearls", female=True),
     "king": dict(outfit="royal_robe", cloth="red", skin="fair", hair="short", haircol="brown", head="crown", beard="brown", female=False),
+    "tycho": dict(outfit="tunic", cloth="black", cloth2=(0.85, 0.7, 0.3), skin="fair", hair="receding", haircol="auburn", beard="auburn", female=False),
+    "byron": dict(outfit="victorian", cloth="navy", cloth2="white", skin="light", hair="short_curly", haircol="black", female=False),
+    "justinian": dict(outfit="robe", cloth="purple", skin="olive", hair="short", haircol="brown", head="crown", female=False),
     "noble_man": dict(outfit="tunic", cloth="maroon", cloth2="brown", skin="fair", hair="short", haircol="brown", beard="brown", female=False),
     "peasant_man": dict(outfit="peasant", cloth="brown", cloth2="grey", skin="tan", hair="short", haircol="brown", beard="brown", female=False),
     "peasant_woman": dict(outfit="gown", cloth="brown", cloth2="cream", skin="tan", hair="long", haircol="brown", head="headscarf", headcloth="cream", female=True),
@@ -1770,6 +1777,15 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         poly(c, [(-130, 0), (130, 0), (130, -330), (-130, -330)], (0.5, 0.26, 0.14), lw)
         poly(c, [(-130, 0), (-100, 0), (-100, -330), (-130, -330)], (0.4, 0.2, 0.1), 4)
         c.set_source_rgb(*GOLD); c.set_line_width(5); c.rectangle(-75, -300, 180, 270); c.stroke(); c.new_path(); c.arc(15, -165, 40, 0, 7); c.stroke()
+    elif kind == "wolf":             # grey tame wolf sitting, pointy ears
+        blob(c, [(-90, 0), (-100, -110), (-40, -170), (50, -160), (90, -90), (80, 0)], (0.55, 0.55, 0.58), lw, 0.45)
+        ellipse(c, 0, -60, 45, 50, (0.85, 0.85, 0.86), 0, stroke=False)
+        c.set_source_rgb(*INK); c.set_line_width(14); c.new_path(); c.move_to(-95, -30); c.curve_to(-160, -40 + math.sin(t * 6) * 20, -170, -110, -150, -130 + math.sin(t * 6) * 15); c.stroke()
+        c.set_source_rgb(0.5, 0.5, 0.53); c.set_line_width(9); c.new_path(); c.move_to(-95, -30); c.curve_to(-160, -40 + math.sin(t * 6) * 20, -170, -110, -150, -130 + math.sin(t * 6) * 15); c.stroke()
+        for ex in (20, 85): poly(c, [(ex - 22, -255), (ex, -320), (ex + 22, -255)], (0.5, 0.5, 0.53), 4)
+        ellipse(c, 50, -220, 72, 62, (0.6, 0.6, 0.63), lw)
+        blob(c, [(70, -230), (150, -210), (150, -185), (70, -180)], (0.85, 0.85, 0.86), 4, 0.5)
+        ellipse(c, 150, -200, 12, 10, INK, 0, stroke=False); ellipse(c, 65, -240, 9, 10, INK, 0, stroke=False)
     elif kind == "dog":              # friendly cartoon street dog, sitting
         blob(c, [(-90, 0), (-100, -110), (-40, -170), (50, -160), (90, -90), (80, 0)], (0.78, 0.6, 0.38), lw, 0.45)
         c.set_source_rgb(*INK); c.set_line_width(9); c.new_path(); c.move_to(-95, -30); c.curve_to(-160, -40 + math.sin(t * 8) * 25, -170, -110, -150, -130 + math.sin(t * 8) * 20); c.stroke()
@@ -1998,6 +2014,61 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         else:
             ellipse(c, 65, -75, 13, 13, (1, 1, 1), 3); ellipse(c, 68, -75, 6, 6, INK, 0, stroke=False)
         c.restore()
+    elif kind == "metal_nose":       # Tycho Brahe's metal nose (colr="brass" -> dull brass with green stains)
+        base = (0.72, 0.58, 0.28) if colr == "brass" else GOLD
+        blob(c, [(-30, 0), (-55, -40), (-30, -200), (0, -230), (30, -200), (55, -40), (30, 0), (0, 12)], base, lw, 0.5)
+        c.set_source_rgba(1, 1, 1, 0.45); c.set_line_width(10); c.new_path(); c.move_to(-12, -200); c.curve_to(-30, -140, -32, -80, -28, -40); c.stroke()
+        for sx in (-1, 1): ellipse(c, sx * 22, -10, 14, 8, shade(base, 0.55), 3)
+        if colr == "brass":
+            for (gx, gy, gr) in ((18, -120, 20), (-20, -70, 14), (25, -40, 11), (-10, -170, 9)): ellipse(c, gx, gy, gr, gr * 0.8, (0.35, 0.62, 0.42), 0, stroke=False)
+    elif kind == "elk":              # big friendly brown elk (moose) standing, facing right, with wide antlers
+        for lx in (-130, -80, 80, 130): poly(c, [(lx - 16, -230), (lx + 16, -230), (lx + 13, 0), (lx - 13, 0)], (0.42, 0.28, 0.16), 4)
+        blob(c, [(-190, -230), (-180, -380), (120, -400), (200, -300), (160, -220), (-150, -210)], (0.52, 0.34, 0.2), lw, 0.5)
+        ellipse(c, -10, -250, 130, 30, (0.66, 0.5, 0.34), 0, stroke=False)
+        blob(c, [(130, -360), (200, -470), (290, -470), (360, -380), (330, -330), (230, -330)], (0.52, 0.34, 0.2), lw, 0.5)
+        ellipse(c, 345, -365, 40, 34, (0.62, 0.44, 0.3), 4)
+        blob(c, [(240, -335), (230, -280), (260, -270), (270, -330)], (0.45, 0.3, 0.18), 3, 0.5)
+        ac = (0.9, 0.82, 0.62)
+        for side in (-1, 1):
+            ax = 230 + side * 40
+            blob(c, [(ax, -470), (ax + side * 70, -560), (ax + side * 150, -600), (ax + side * 170, -540), (ax + side * 120, -500), (ax + side * 40, -460)], ac, 4, 0.4)
+            for k in range(3): poly(c, [(ax + side * (80 + k * 30), -575 - k * 8), (ax + side * (95 + k * 30), -650 - k * 10), (ax + side * (110 + k * 30), -580 - k * 8)], ac, 3)
+        ellipse(c, 285, -430, 11, 11, INK, 0, stroke=False)
+        c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.arc(330, -345, 16, 0.3, math.pi - 0.5); c.stroke()
+    elif kind == "bear":             # big friendly brown bear sitting, facing front
+        blob(c, [(-170, 0), (-200, -180), (-130, -330), (130, -330), (200, -180), (170, 0)], (0.45, 0.3, 0.18), lw, 0.5)
+        ellipse(c, 0, -150, 110, 120, (0.65, 0.5, 0.34), 0, stroke=False)
+        for sx in (-1, 1):
+            ellipse(c, sx * 120, -20, 60, 35, (0.4, 0.26, 0.15), lw)
+            ellipse(c, sx * 150, -200 + 6 * math.sin(t * 3 + sx), 45, 80, (0.42, 0.28, 0.16), lw)
+        ellipse(c, 0, -400, 120, 105, (0.47, 0.32, 0.19), lw)
+        for sx in (-1, 1): ellipse(c, sx * 95, -485, 34, 32, (0.47, 0.32, 0.19), lw); ellipse(c, sx * 95, -485, 16, 15, (0.7, 0.5, 0.4), 0, stroke=False)
+        ellipse(c, 0, -365, 55, 42, (0.75, 0.6, 0.45), 4)
+        ellipse(c, 0, -385, 20, 14, INK, 0, stroke=False)
+        for sx in (-1, 1): ellipse(c, sx * 45, -425, 11, 12, INK, 0, stroke=False)
+        c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.arc(0, -360, 20, 0.3, math.pi - 0.3); c.stroke()
+    elif kind == "silkworm":         # chubby cream silkworm on a green mulberry leaf
+        blob(c, [(-170, 0), (-120, -90), (0, -120), (140, -80), (180, 0), (0, 20)], (0.35, 0.65, 0.3), lw, 0.5)
+        c.set_source_rgb(0.2, 0.45, 0.2); c.set_line_width(4); c.new_path(); c.move_to(-150, -10); c.line_to(160, -40); c.stroke()
+        for k in range(7):
+            ellipse(c, -100 + k * 30, -70 - 10 * math.sin(k * 0.9 + t * 4), 24, 26, (0.96, 0.94, 0.86), 3)
+        ellipse(c, 105, -95, 22, 22, (0.92, 0.88, 0.8), 3); ellipse(c, 112, -100, 4, 4, INK, 0, stroke=False)
+    elif kind == "cocoon":           # fluffy white silk cocoon with a thread unwinding
+        ellipse(c, 0, -80, 120, 75, (0.98, 0.97, 0.92), lw)
+        c.set_source_rgba(0.7, 0.68, 0.6, 0.6); c.set_line_width(3)
+        for k in range(6): c.new_path(); c.arc(0, -80, 30 + k * 15, -0.5 + k * 0.4, 1.0 + k * 0.4); c.stroke()
+        c.set_source_rgb(0.95, 0.85, 0.5); c.set_line_width(4); c.new_path(); c.move_to(110, -60); c.curve_to(180, -20, 220, -120, 300 + 10 * math.sin(t * 3), -60); c.stroke()
+    elif kind == "hollow_cane":      # monk's bamboo walking cane cut open, full of tiny silkworm eggs
+        poly(c, [(-20, 0), (20, 0), (20, -620), (-20, -620)], (0.78, 0.66, 0.36), lw)
+        for k in range(1, 6): c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(-20, -k * 110); c.line_to(20, -k * 110); c.stroke()
+        poly(c, [(-12, -300), (12, -300), (12, -500), (-12, -500)], (0.35, 0.25, 0.12), 3)
+        for k in range(14): ellipse(c, -5 + (k % 2) * 10, -310 - k * 13, 5, 5, (0.95, 0.92, 0.8), 0, stroke=False)
+    elif kind == "silk_roll":        # shiny roll of purple and gold silk cloth
+        ellipse(c, -150, -90, 40, 90, (0.55, 0.2, 0.6), lw)
+        poly(c, [(-150, -180), (150, -180), (150, 0), (-150, 0)], (0.62, 0.25, 0.68), lw)
+        ellipse(c, 150, -90, 40, 90, (0.7, 0.35, 0.75), lw); ellipse(c, 150, -90, 14, 30, (0.4, 0.15, 0.45), 3)
+        for k in range(3): c.set_source_rgb(*GOLD); c.rectangle(-150, -150 + k * 55, 300, 10); c.fill()
+        c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(12); c.new_path(); c.move_to(-130, -160); c.line_to(130, -160); c.stroke()
     elif kind == "donkey":           # friendly grey donkey standing, facing right
         for lx in (-110, -60, 70, 120): poly(c, [(lx - 14, -150), (lx + 14, -150), (lx + 12, 0), (lx - 12, 0)], (0.62, 0.6, 0.58), 4)
         blob(c, [(-160, -150), (-150, -260), (130, -265), (170, -160), (120, -130), (-120, -125)], (0.66, 0.64, 0.62), lw, 0.5)

@@ -252,7 +252,6 @@ def pouf(c, cx, cy, r, lw, kind="pouf", t=0.0):
         yy = cy - r * (0.9 + k * 0.48)
         c.new_path(); c.arc(cx, yy, r * (0.95 - k * 0.07), math.pi * 1.15, math.pi * 1.85); c.stroke()
     if kind == "beehive":
-        c.restore() if False else None
         return
     for side in (-1, 1):
         for k in range(3): ellipse(c, cx + side * r * 1.12, cy + r * (-0.15 + k * 0.32), r * 0.22, r * 0.15, hc, lw * 0.7)
@@ -352,6 +351,8 @@ def headwear(c, cx, cy, r, kind, lw, cloth=None):
     elif kind == "bear_hood":      # berserker bear-skin hood with ears
         blob(c, [(cx - r * 1.15, cy + r * 0.2), (cx - r * 1.1, cy - r * 0.9), (cx, cy - r * 1.25), (cx + r * 1.1, cy - r * 0.9), (cx + r * 1.15, cy + r * 0.2), (cx + r * 0.85, cy - r * 0.45), (cx - r * 0.85, cy - r * 0.45)], (0.4, 0.27, 0.16), lw, 0.45)
         for sd in (-1, 1): ellipse(c, cx + sd * r * 0.75, cy - r * 1.05, r * 0.22, r * 0.2, (0.4, 0.27, 0.16), lw * 0.8)
+    elif kind == "tricorne":      # 18th-century three-cornered hat worn on the head (Frederick the Great)
+        c.save(); c.translate(cx, cy - r * 0.5); c.scale(r / 105.0, r / 105.0); thing(c, "tricorne", 0, 0, 1.0); c.restore()
     elif kind == "turban":
         blob(c, [(cx - r * 1.08, cy - r * 0.25), (cx - r * 1.1, cy - r * 0.9), (cx - r * 0.4, cy - r * 1.35), (cx + r * 0.5, cy - r * 1.35), (cx + r * 1.1, cy - r * 0.9), (cx + r * 1.08, cy - r * 0.25),
                  (cx, cy - r * 0.5)], col(cloth, CLOTH["cream"]), lw, 0.45)
@@ -1267,7 +1268,6 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         c.set_source_rgba(*INK, 0.35); c.set_line_width(3)
         for k in range(1, 8):
             yy = -k * 41; hw = 300 * (1 - k / 8.0); c.new_path(); c.move_to(-hw, yy); c.line_to(hw, yy); c.stroke()
-        poly(c, [(-300, 0), (0, -330), (300, 0)], None, lw) if False else None
         c.set_source_rgb(*INK); c.set_line_width(lw); c.new_path(); c.move_to(-300, 0); c.line_to(0, -330); c.line_to(300, 0); c.close_path(); c.stroke()
     elif kind == "stone_block":      # big limestone block
         poly(c, [(-120, 0), (-120, -130), (120, -130), (120, 0)], (0.9, 0.8, 0.6), lw)
@@ -1291,7 +1291,6 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         c.new_path(); c.move_to(-260, -90); c.curve_to(-200, 10, 200, 10, 260, -90); c.close_path(); fill_stroke(c, (0.55, 0.33, 0.18), lw)
         poly(c, [(-262, -100), (262, -100), (262, -86), (-262, -86)], (0.8, 0.6, 0.35), 4)
         c.set_source_rgb(0.45, 0.3, 0.16); c.set_line_width(12); c.new_path(); c.move_to(-120, -110); c.line_to(-330, -10); c.stroke()
-        poly(c, [(-0, -100), (10, -260), (20, -100)], (0.6, 0.4, 0.2), 3) if False else None
     elif kind == "bricks":           # stack of red bricks
         for r in range(4):
             for k in range(4 - r):
@@ -1628,7 +1627,6 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
             c.new_path(); c.move_to(k * 34 - 120, 0); c.line_to(k * 34 + 120, -260); c.stroke()
             c.new_path(); c.move_to(k * 34 + 120, 0); c.line_to(k * 34 - 120, -260); c.stroke()
         c.restore()
-        blob(c, [(-80, -30), (-95, -130), (-70, -215), (0, -240), (70, -215), (95, -130), (80, -30), (0, 0)], None, 6, 0.45) if False else None
     elif kind == "rotten_pineapple": # brown, droopy, rotten pineapple
         for k, a in enumerate((-0.9, -0.4, 0.4, 0.9)):
             poly(c, [(-14 + k * 9, -170), (math.sin(a) * 170, -150 + abs(math.sin(a)) * 60), (14 + k * 9, -170)], (0.45, 0.4, 0.2), 4)
@@ -1783,6 +1781,32 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         cc = (0.55, 0.32, 0.18) if colr is None else col(colr, (0.55, 0.32, 0.18))
         blob(c, [(-50, 0), (-55, -140), (-95, -180), (-80, -200), (-45, -175), (-50, -300), (-30, -305), (-20, -200), (-12, -320), (8, -322), (12, -205), (30, -310), (50, -305), (42, -195), (65, -280), (82, -272), (60, -140), (50, 0)], cc, lw, 0.35)
         poly(c, [(-55, 0), (55, 0), (55, -30), (-55, -30)], shade(cc, 0.75), 4)
+    elif kind == "slipper":          # soft Roman house slipper (soccus), side view
+        cc = (0.62, 0.22, 0.2) if colr is None else col(colr, (0.62, 0.22, 0.2))
+        blob(c, [(-150, 0), (-160, -50), (-130, -95), (-60, -100), (20, -80), (90, -110), (150, -70), (160, -20), (140, 0)], cc, lw, 0.4)
+        poly(c, [(-150, 0), (150, 0), (150, -18), (-150, -18)], shade(cc, 0.6), 4)
+        c.set_source_rgb(*GOLD); c.set_line_width(6); c.new_path(); c.move_to(-120, -80); c.curve_to(-40, -95, 40, -70, 120, -90); c.stroke()
+    elif kind == "potato":           # lumpy brown potato with little eyes (drawn at 0.55 so it fits a hand)
+        c.save(); c.scale(0.55, 0.55); thing(c, "potato_big", 0, 0, 1.0, t, colr); c.restore()
+    elif kind == "potato_big":
+        cc = (0.72, 0.52, 0.3) if colr is None or isinstance(colr, str) else col(colr, (0.72, 0.52, 0.3))
+        blob(c, [(-130, -10), (-150, -80), (-110, -150), (-20, -170), (80, -150), (145, -95), (135, -25), (60, 5), (-40, 8)], cc, lw, 0.45)
+        for (px, py) in ((-70, -100), (10, -130), (70, -70), (-20, -50), (95, -120)):
+            ellipse(c, px, py, 9, 6, shade(cc, 0.55), 0, stroke=False)
+    elif kind == "potato_pile":      # heap of potatoes
+        for (px, py, ss) in ((-150, 0, 0.8), (0, 0, 0.9), (150, 0, 0.8), (-80, -110, 0.8), (80, -110, 0.85), (0, -210, 0.75)):
+            c.save(); c.translate(px, py); c.scale(ss, ss); thing(c, "potato_big", 0, 0, 1.0); c.restore()
+    elif kind == "birdcage":         # gilded birdcage with a little songbird
+        c.set_source_rgb(*GOLD); c.set_line_width(7)
+        for k in range(-4, 5):
+            c.new_path(); c.move_to(k * 30, 0); c.line_to(k * 30, -230); c.stroke()
+        c.new_path(); c.arc(0, -230, 120, math.pi, 0); c.set_line_width(lw); c.set_source_rgb(*INK); c.stroke_preserve(); c.set_line_width(8); c.set_source_rgb(*GOLD); c.stroke()
+        poly(c, [(-135, 0), (135, 0), (135, -25), (-135, -25)], GOLD, lw)
+        ellipse(c, 0, -360, 22, 22, GOLD, lw * 0.7)
+        hop = abs(math.sin(t * 5)) * 18
+        blob(c, [(-50, -110 - hop), (-35, -165 - hop), (20, -175 - hop), (55, -140 - hop), (35, -105 - hop)], (0.98, 0.82, 0.2), lw * 0.8, 0.45)
+        poly(c, [(55, -150 - hop), (80, -142 - hop), (55, -134 - hop)], (0.95, 0.55, 0.15), 3)
+        ellipse(c, 30, -150 - hop, 6, 6, INK, 0, stroke=False)
     elif kind == "leather_book":     # leather-bound book with gold tooling
         poly(c, [(-130, 0), (130, 0), (130, -330), (-130, -330)], (0.5, 0.26, 0.14), lw)
         poly(c, [(-130, 0), (-100, 0), (-100, -330), (-130, -330)], (0.4, 0.2, 0.1), 4)
@@ -2158,6 +2182,9 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         c.new_path(); c.move_to(-120, -25); c.curve_to(-120, -170, 120, -170, 120, -25); c.close_path(); fill_stroke(c, (0.5, 0.35, 0.18), lw)
         c.set_source_rgb(0.35, 0.22, 0.1); c.set_line_width(4)
         for (cx, cy) in ((-50, -70), (0, -100), (50, -70), (0, -50)): c.new_path(); c.arc(cx, cy, 24, 0, 7); c.stroke()
+    elif kind == "candle_tortoise":  # tortoise with a lit candle on its shell (Ahmed III's tulip festivals)
+        thing(c, "tortoise", 0, 0, 1.0, t)
+        thing(c, "candle", 0, -118, 0.9, t)
     elif kind == "eagle":            # eagle flying, wings flapping, holding a tortoise in its talons
         fl = math.sin(t * 6) * 0.5
         for sx in (-1, 1):
@@ -2351,7 +2378,7 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         poly(c, [(-120, -380), (120, -380), (0, -450)], (0.8, 0.78, 0.72), lw)
         c.set_source_rgba(*INK, 0.6); c.set_line_width(5)
         for k in range(6): c.new_path(); c.move_to(-70, -320 + k * 40); c.line_to(70 - (k % 2) * 30, -320 + k * 40); c.stroke()
-        c.select_font_face("serif"); c.set_font_size(36); c.set_source_rgb(*INK); tw = c.text_extents("MARATHON").x_advance; c.move_to(-tw / 2, -60); c.show_text("MARATHON")
+        c.select_font_face("serif"); c.set_font_size(36); c.set_source_rgb(*INK); lab = colr if isinstance(colr, str) else "MARATHON"; c.set_font_size(36 if len(lab) <= 8 else 36 * 8 / len(lab)); tw = c.text_extents(lab).x_advance; c.move_to(-tw / 2, -60); c.show_text(lab)
     elif kind in ("viking_helmet", "horned_helmet"):   # helmet as an object
         headwear(c, 0, -60, 120, kind, lw)
     elif kind == "round_shield":     # Viking wooden round shield, painted, iron boss
@@ -2616,7 +2643,6 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
         # pyramids
         for (px, pw) in ((W * 0.2, W * 0.35), (W * 0.45, W * 0.22)):
             poly(c, [(px - pw / 2, H * 0.5), (px, H * 0.5 - pw * 0.6), (px + pw / 2, H * 0.5)], (0.88, 0.7, 0.45), 4)
-            poly(c, [(px, H * 0.5 - pw * 0.6), (px + pw / 2, H * 0.5), (px + pw * 0.1, H * 0.5)], (0.78, 0.58, 0.36), 0) if False else None
         _vgrad(c, W, H * 0.5, H * 0.62, (0.45, 0.65, 0.78), (0.3, 0.5, 0.65))
         c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(4)
         for k in range(10): c.new_path(); x0 = rnd.uniform(0, W); yy = rnd.uniform(H * 0.51, H * 0.6); c.move_to(x0, yy); c.line_to(x0 + 80, yy); c.stroke()

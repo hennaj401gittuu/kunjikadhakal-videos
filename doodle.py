@@ -725,6 +725,16 @@ LOOKS = {
 
 # Ancient Greece (Weird Things Ancient Greeks Did)
 LOOKS.update({
+    "chassenee": dict(outfit="robe", cloth="black", skin="fair", hair="short", haircol="brown", head="cap", female=False),
+    "medieval_judge": dict(outfit="robe", cloth="maroon", skin="fair", hair="short", haircol="grey", beard="grey", female=False, jewel="cross"),
+    "medieval_dandy": dict(outfit="tunic", cloth="green", cloth2="gold", skin="fair", hair="short_curly", haircol="brown", female=False),
+    "gerald": dict(outfit="robe", cloth="white", skin="fair", hair="tonsure", haircol="brown", female=False),
+    "albertus": dict(outfit="monk", cloth="black", skin="fair", hair="tonsure", haircol="grey", female=False),
+    "innocent_iii": dict(outfit="royal_robe", cloth="white", skin="fair", hair="short", haircol="grey", head="crown", female=False, jewel="cross"),
+    "weevil_lawyer": dict(outfit="robe", cloth="navy", skin="fair", hair="receding", haircol="grey", beard="grey", female=False),
+    "ekirch": dict(outfit="victorian", cloth="navy", skin="fair", hair="receding", haircol="grey", female=False),
+})
+LOOKS.update({
     "pythagoras": dict(outfit="robe", cloth="white", cloth2="cream", skin="olive", hair="long", haircol="grey", beard="grey", head="turban", headcloth="cream", female=False),
     "pythagorean": dict(outfit="robe", cloth="white", skin="olive", hair="short_curly", haircol="black", beard="black", female=False),
     "pythagorean_2": dict(outfit="robe", cloth="linen", skin="tan", hair="short", haircol="brown", female=False),
@@ -2203,6 +2213,83 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         ellipse(c, 132, -135, 6, 6, INK, 0, stroke=False)
         poly(c, [(100, -160), (115, -200), (130, -158)], (0.92, 0.6, 0.62), 3)
         c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.arc(-125, -110, 15, 0, 5); c.stroke()
+    elif kind == "poulaine":         # medieval pointy shoe (crakow) with a very long stuffed toe; colr = leather colour
+        cc = col(colr, (0.45, 0.12, 0.14))
+        blob(c, [(-120, 0), (-130, -60), (-90, -95), (-40, -80), (60, -40), (200, -22), (330, -30 + math.sin(t * 2) * 4), (340, -22), (210, 0)], cc, lw, 0.45)
+        ellipse(c, -85, -82, 42, 14, shade(cc, 0.6), 3)
+        c.set_source_rgb(*GOLD); c.set_line_width(4)
+        for k in range(3): c.new_path(); c.move_to(-60 + k * 30, -78 + k * 8); c.line_to(-50 + k * 30, -52 + k * 8); c.stroke()
+        for k in range(4): ellipse(c, 60 + k * 60, -26 + k * 1, 6, 5, (0.92, 0.85, 0.6), 0, stroke=False)
+    elif kind == "goose":            # barnacle goose: black neck and head, white face, grey barred back
+        fl = math.sin(t * 3) * 6
+        blob(c, [(-110, -60), (-60, -110), (40, -115), (90, -80), (80, -40), (-20, -20), (-100, -30)], (0.72, 0.74, 0.78), lw, 0.5)
+        c.set_source_rgb(0.4, 0.42, 0.48); c.set_line_width(3)
+        for k in range(4): c.new_path(); c.move_to(-70 + k * 35, -95); c.curve_to(-60 + k * 35, -70, -50 + k * 35, -60, -45 + k * 35, -55); c.stroke()
+        poly(c, [(60, -95), (95, -150), (110, -205 + fl), (80, -210 + fl), (55, -150), (35, -100)], (0.12, 0.12, 0.14), 4)
+        ellipse(c, 100, -215 + fl, 34, 26, (0.97, 0.97, 0.95), 4); ellipse(c, 110, -238 + fl, 26, 10, (0.12, 0.12, 0.14), 0, stroke=False)
+        poly(c, [(128, -218 + fl), (150, -212 + fl), (128, -205 + fl)], (0.15, 0.15, 0.15), 3)
+        ellipse(c, 112, -220 + fl, 5, 5, INK, 0, stroke=False)
+        for lx in (-20, 20): poly(c, [(lx - 5, -25), (lx + 5, -25), (lx + 5, 0), (lx - 5, 0)], (0.15, 0.15, 0.15), 3)
+    elif kind == "goose_tree":       # the legendary barnacle tree: shells hanging from branches with little geese poking out
+        c.set_source_rgb(*INK); c.set_line_width(34); c.new_path(); c.move_to(0, 0); c.line_to(0, -360); c.stroke()
+        c.set_source_rgb(0.45, 0.3, 0.16); c.set_line_width(26); c.new_path(); c.move_to(0, 0); c.line_to(0, -360); c.stroke()
+        for sx in (-1, 1):
+            c.set_source_rgb(*INK); c.set_line_width(18); c.new_path(); c.move_to(0, -300); c.curve_to(sx * 80, -340, sx * 160, -330, sx * 230, -300); c.stroke()
+            c.set_source_rgb(0.45, 0.3, 0.16); c.set_line_width(11); c.new_path(); c.move_to(0, -300); c.curve_to(sx * 80, -340, sx * 160, -330, sx * 230, -300); c.stroke()
+        ellipse(c, 0, -420, 230, 110, (0.33, 0.56, 0.28), lw)
+        for k, (hx, hy) in enumerate([(-200, -290), (-110, -315), (110, -315), (200, -290), (0, -330)]):
+            sw = math.sin(t * 2 + k) * 6
+            c.set_source_rgb(*INK); c.set_line_width(3); c.new_path(); c.move_to(hx, hy); c.line_to(hx + sw, hy + 40); c.stroke()
+            ellipse(c, hx + sw, hy + 70, 22, 32, (0.92, 0.9, 0.82), 4)
+            ellipse(c, hx + sw, hy + 104, 13, 11, (0.12, 0.12, 0.14), 3); ellipse(c, hx + sw + 3, hy + 105, 6, 5, (0.97, 0.97, 0.95), 0, stroke=False)
+    elif kind == "trencher":         # thick slab of stale brown bread used as a plate, with stew soaking in
+        blob(c, [(-150, 0), (-160, -40), (-120, -70), (120, -72), (160, -40), (150, 0)], (0.6, 0.4, 0.2), lw, 0.4)
+        ellipse(c, 0, -62, 140, 22, (0.72, 0.52, 0.3), 4)
+        ellipse(c, -10, -66, 90, 13, (0.5, 0.25, 0.12), 0, stroke=False)
+        for (mx, my) in [(-40, -72), (10, -76), (50, -70)]: ellipse(c, mx, my, 16, 10, (0.62, 0.3, 0.2), 3)
+        ellipse(c, 30, -80, 8, 6, (0.4, 0.62, 0.3), 2)
+        c.set_source_rgb(0.42, 0.26, 0.12); c.set_line_width(3)
+        for k in range(5): c.new_path(); c.arc(-110 + k * 55, -30, 4, 0, 6.3); c.stroke()
+    elif kind == "football":         # medieval leather-covered inflated bladder ball, laced
+        r = 70; ellipse(c, 0, -r, r * 1.05, r, (0.62, 0.42, 0.24), lw)
+        c.set_source_rgb(0.4, 0.25, 0.12); c.set_line_width(4)
+        c.new_path(); c.move_to(-r, -r); c.curve_to(-r * 0.4, -r * 1.5, r * 0.4, -r * 1.5, r, -r); c.stroke()
+        c.new_path(); c.move_to(-r, -r); c.curve_to(-r * 0.4, -r * 0.5, r * 0.4, -r * 0.5, r, -r); c.stroke()
+        c.set_source_rgb(0.95, 0.9, 0.75); c.set_line_width(3)
+        for k in range(5): c.new_path(); c.move_to(-20 + k * 10, -r * 1.33); c.line_to(-14 + k * 10, -r * 1.2); c.stroke()
+        ellipse(c, -r * 0.35, -r * 1.35, 14, 8, (0.85, 0.68, 0.45), 0, stroke=False)
+    elif kind == "weevil":           # small green vine weevil with a long snout
+        wig = math.sin(t * 8) * 4
+        for k in range(3):
+            c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(-30 + k * 30, -30); c.line_to(-40 + k * 30 + wig, 0); c.stroke()
+        ellipse(c, -10, -50, 60, 35, (0.36, 0.6, 0.3), lw)
+        c.set_source_rgb(0.22, 0.42, 0.2); c.set_line_width(3); c.new_path(); c.move_to(-60, -50); c.line_to(45, -50); c.stroke()
+        ellipse(c, 60, -60, 22, 20, (0.3, 0.52, 0.26), 4)
+        c.set_source_rgb(*INK); c.set_line_width(8); c.new_path(); c.move_to(78, -62); c.curve_to(110, -60, 125, -45, 132, -25); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(3)
+        for sx in (-1, 1): c.new_path(); c.move_to(70, -75); c.line_to(80 + sx * 14, -105); c.stroke()
+        ellipse(c, 66, -66, 6, 6, (1, 1, 1), 2); ellipse(c, 67, -66, 3, 3, INK, 0, stroke=False)
+    elif kind == "pig_dressed":      # the Falaise sow dressed up in a man's waistcoat, breeches and gloves
+        for lx in (-70, -30, 40, 80): poly(c, [(lx - 12, -60), (lx + 12, -60), (lx + 11, 0), (lx - 11, 0)], (0.25, 0.3, 0.55), 4)
+        for lx in (-70, -30, 40, 80): ellipse(c, lx, -4, 15, 10, (0.95, 0.95, 0.9), 3)
+        ellipse(c, 0, -100, 120, 70, (0.95, 0.7, 0.7), lw)
+        blob(c, [(-80, -150), (60, -160), (95, -100), (60, -40), (-80, -40), (-110, -100)], (0.75, 0.2, 0.18), lw, 0.5)
+        for k in range(3): ellipse(c, 70, -130 + k * 30, 6, 6, GOLD, 2)
+        ellipse(c, 120, -120, 50, 45, (0.95, 0.7, 0.7), lw); ellipse(c, 162, -112, 18, 14, (0.9, 0.55, 0.6), 3)
+        ellipse(c, 132, -135, 6, 6, INK, 0, stroke=False)
+        poly(c, [(100, -160), (115, -200), (130, -158)], (0.92, 0.6, 0.62), 3)
+        c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.arc(-125, -110, 15, 0, 5); c.stroke()
+    elif kind == "pig_masked":       # dressed sow wearing a pale human-face mask tied on with string
+        thing(c, "pig_dressed", 0, 0, 1.0, t)
+        ellipse(c, 128, -122, 44, 50, (0.96, 0.85, 0.72), 4)
+        for ex in (114, 144): ellipse(c, ex, -134, 6, 5, INK, 0, stroke=False)
+        c.set_source_rgb(*INK); c.set_line_width(3); c.new_path(); c.arc(129, -112, 14, 0.4, 2.7); c.stroke()
+        c.new_path(); c.move_to(85, -128); c.line_to(100, -126); c.stroke()
+    elif kind == "alms_basket":      # wicker basket of leftover bread trenchers for the poor
+        poly(c, [(-120, -110), (120, -110), (95, 0), (-95, 0)], (0.78, 0.6, 0.32), lw)
+        c.set_source_rgb(0.55, 0.38, 0.18); c.set_line_width(3)
+        for k in range(4): c.new_path(); c.move_to(-112 + k * 4, -85 + k * 25); c.line_to(112 - k * 6, -85 + k * 25); c.stroke()
+        for k in range(4): blob(c, [(-100 + k * 50, -110), (-95 + k * 50, -150), (-55 + k * 50, -160), (-50 + k * 50, -110)], (0.6, 0.4, 0.2), 4, 0.4)
     elif kind == "black_broth":
         thing(c, "soup", 0, 0, 1.0, t, (0.16, 0.06, 0.05))
     elif kind == "bow":              # Scythian bow (curved) held vertically

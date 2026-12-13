@@ -567,7 +567,7 @@ def phone_screen_card(ctx, t, lt_):
     rrect(ctx, -280, -480, 560, 960, 60); ctx.set_source_rgba(0.07, 0.07, 0.09, 1); ctx.fill()
     rrect(ctx, -250, -430, 500, 860, 20); ctx.set_source_rgba(0.97, 0.97, 0.98, 1); ctx.fill()
     ctx.arc(-190, -370, 34, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#d8a868')); ctx.fill()
-    ftext(ctx, 'ibrahim_antiques', 0, -358, 34, '#1a1a2a', 360)
+    ftext(ctx, 'ഇബ്രാഹിം ആന്റിക്സ്', 30, -358, 34, '#1a1a2a', 380)
     for k in range(4):
         x = -240 + (k % 2)*245; y = -300 + (k // 2)*250
         rrect(ctx, x, y, 235, 235, 6); ctx.set_source_rgba(*hexc(['#c8884a', '#a86a3a', '#c8884a', '#8a5a2a'][k])); ctx.fill()
@@ -712,7 +712,7 @@ def shot(name, b, t, lt_, dur):
         def d(ctx):
             shop_world(ctx, t, b, mode, people, behind, state, lid, prints, drawer)
             if yesterday: stamp(ctx, 'ഇന്നലെ')
-            if name == 'kannadi_cu': marker(ctx, MIR[0] + 110, MIR[1] - 120, 1, 'ആറന്മുള കണ്ണാടി', prog(lt_, 0.4, 0.3))
+            if name == 'kannadi_cu': marker(ctx, MIR[0] - 90, MIR[1] - 150, 1, 'ആറന്മുള കണ്ണാടി', prog(lt_, 0.4, 0.3), -1)
             if name == 'case_lock': marker(ctx, CASE[0] + CASE[2]/2 + 30, CASE[1] + CASE[3] - 20, 1, 'പൂട്ട്', prog(lt_, 0.4, 0.3))
             if name == 'drawer_cu': marker(ctx, DRAWER[0] - 40, DRAWER[1] + 30, 1, 'താക്കോൽ ഇവിടെ', prog(lt_, 0.4, 0.3), -1)
             if name == 'case_empty': marker(ctx, MIR[0] + 120, MIR[1] - 60, 1, 'കാലി!', prog(lt_, 0.4, 0.3))

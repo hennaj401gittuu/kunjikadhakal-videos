@@ -712,7 +712,7 @@ def shot(name, b, t, lt_, dur):
         def d(ctx):
             shop_world(ctx, t, b, mode, people, behind, state, lid, prints, drawer)
             if yesterday: stamp(ctx, 'ഇന്നലെ')
-            if name == 'kannadi_cu': marker(ctx, MIR[0] - 90, MIR[1] - 150, 1, 'ആറന്മുള കണ്ണാടി', prog(lt_, 0.4, 0.3), -1)
+            if name == 'kannadi_cu': marker(ctx, MIR[0] + 50, MIR[1] - 160, 1, 'ആറന്മുള കണ്ണാടി', prog(lt_, 0.4, 0.3))
             if name == 'case_lock': marker(ctx, CASE[0] + CASE[2]/2 + 30, CASE[1] + CASE[3] - 20, 1, 'പൂട്ട്', prog(lt_, 0.4, 0.3))
             if name == 'drawer_cu': marker(ctx, DRAWER[0] - 40, DRAWER[1] + 30, 1, 'താക്കോൽ ഇവിടെ', prog(lt_, 0.4, 0.3), -1)
             if name == 'case_empty': marker(ctx, MIR[0] + 120, MIR[1] - 60, 1, 'കാലി!', prog(lt_, 0.4, 0.3))
@@ -722,7 +722,7 @@ def shot(name, b, t, lt_, dur):
         def fc(k, z=3.0):
             fl_ = F - 60 if any(p_[0] == k for p_ in behind) else F + (6 if k == 'M' else 0)
             return fcam(k, pos.get(k, 960), z, fl_, SI)
-        cams = {'ibrahim_shop': [(960, 540, 1.0), (1200, 600, 1.3)], 'ibrahim_cu': [fc('I', 2.6)], 'case_wide': [(1270, 560, 1.6), (1270, 560, 1.9)], 'kannadi_cu': [(MIR[0], MIR[1] - 30, 4.2)],
+        cams = {'ibrahim_shop': [(960, 540, 1.0), (1200, 600, 1.3)], 'ibrahim_cu': [fc('I', 2.6)], 'case_wide': [(1270, 560, 1.6), (1270, 560, 1.9)], 'kannadi_cu': [(MIR[0], MIR[1] - 60, 2.2)],
                 'ibrahim_phone': [(1400, 600, 1.6), fc('I', 2.6)], 'joseph_counter': [(560, 600, 1.5)], 'joseph_cu': [fc('J', 2.6)], 'rukhiya_clean': [(980, 600, 1.4)], 'rukhiya_cu': [fc('R', 2.6)],
                 'case_lock': [(1300, 640, 2.0)], 'key_cu': [fc('I', 2.6)], 'drawer_cu': [(DRAWER[0] + 100, DRAWER[1] + 20, 3.0), (480, 600, 1.6)],
                 'menon_case': [(1270, 600, 1.4)], 'finger_menon': [(MIR[0] + 60, MIR[1] - 60, 3.0)], 'menon_shock': [fc('K', 2.4), fc('K', 3.0)], 'ibrahim_shock': [fc('I', 2.4)],

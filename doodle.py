@@ -2479,6 +2479,131 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
     elif kind == "hair_comb_lice":   # antler comb (re-use) with tiny lice
         thing(c, "comb", 0, 0, 1.0, t, colr)
         for k in range(4): ellipse(c, -90 + k * 60, -30 - 10 * math.sin(t * 6 + k), 8, 6, INK, 0, stroke=False)
+    elif kind == "cheese":           # giant round cheddar wheel with a royal crest
+        c.new_path(); c.move_to(-260, -60); c.line_to(-260, -300); c.curve_to(-200, -360, 200, -360, 260, -300); c.line_to(260, -60)
+        c.curve_to(200, 0, -200, 0, -260, -60); c.close_path(); fill_stroke(c, (0.96, 0.78, 0.32), lw)
+        ellipse(c, 0, -300, 260, 60, (0.99, 0.86, 0.45), lw)
+        for k in range(6): ellipse(c, -170 + k * 68, -300 + (k % 2) * 18, 12 + (k % 3) * 4, 6, (0.88, 0.68, 0.25), 0, stroke=False)
+        ellipse(c, 0, -165, 70, 70, (0.85, 0.2, 0.2), lw)
+        thing(c, "crown", 0, -150, 0.45, t)
+        c.set_source_rgba(1, 1, 1, 0.3); c.set_line_width(10); c.new_path(); c.move_to(-220, -260); c.line_to(-220, -90); c.stroke()
+    elif kind == "cheese_rotten":    # the same cheese gone grey-green and mouldy
+        thing(c, "cheese", 0, 0, 1.0, t)
+        for k in range(9): ellipse(c, -200 + (k * 53) % 400, -100 - (k * 37) % 220, 22 + k % 3 * 8, 16, (0.45, 0.6, 0.35), 3)
+    elif kind == "christmas_tree":   # decorated tree with candles, star and presents
+        poly(c, [(-30, 0), (30, 0), (30, -70), (-30, -70)], (0.45, 0.28, 0.15), lw)
+        for k, (w, y0) in enumerate(((250, -60), (200, -230), (150, -390))):
+            poly(c, [(-w, y0), (w, y0), (0, y0 - 230)], [(0.15, 0.48, 0.25), (0.18, 0.55, 0.28), (0.2, 0.6, 0.3)][k], lw)
+        cols = [(0.9, 0.2, 0.2), (0.95, 0.8, 0.2), (0.3, 0.5, 0.95), (0.95, 0.55, 0.85)]
+        for k in range(14):
+            bx = math.sin(k * 2.3) * (180 - (k % 7) * 22); by = -100 - (k * 41) % 480
+            ellipse(c, bx, by, 15, 15, cols[k % 4], 3)
+        for k in range(7):
+            cx2 = math.cos(k * 1.9) * (150 - k * 15); cy2 = -140 - k * 62
+            poly(c, [(cx2 - 6, cy2), (cx2 + 6, cy2), (cx2 + 6, cy2 - 30), (cx2 - 6, cy2 - 30)], (0.98, 0.96, 0.88), 2)
+            f = 1 + 0.2 * math.sin(t * 12 + k); ellipse(c, cx2, cy2 - 40 * f, 6, 11 * f, (1, 0.75, 0.2), 0, stroke=False)
+        star(c, 0, -640, 45, (1, 0.88, 0.25))
+        for k, (px, w, cc) in enumerate(((-200, 90, (0.85, 0.2, 0.25)), (160, 110, (0.25, 0.45, 0.85)))):
+            poly(c, [(px - w / 2, 0), (px + w / 2, 0), (px + w / 2, -w * 0.8), (px - w / 2, -w * 0.8)], cc, lw)
+            c.set_source_rgb(1, 0.85, 0.3); c.rectangle(px - 8, -w * 0.8, 16, w * 0.8); c.fill()
+    elif kind == "photo_frame":      # gold oval frame holding a sepia portrait
+        ellipse(c, 0, -160, 120, 160, (0.85, 0.68, 0.25), lw)
+        ellipse(c, 0, -160, 95, 132, (0.86, 0.76, 0.6), 3)
+        ellipse(c, 0, -195, 38, 44, (0.6, 0.45, 0.32), 0, stroke=False)
+        blob(c, [(-75, -60), (-60, -130), (0, -150), (60, -130), (75, -60)], (0.45, 0.32, 0.22), 0, 0.5)
+        c.set_source_rgb(0.4, 0.28, 0.18); c.new_path(); c.arc(0, -170, 30, 0, math.pi); c.fill()
+    elif kind == "ring":             # gold ring with a big gem (coronation ring)
+        c.set_source_rgb(*INK); c.set_line_width(46); c.new_path(); c.arc(0, -140, 110, 0, 7); c.stroke()
+        c.set_source_rgb(0.95, 0.78, 0.25); c.set_line_width(34); c.new_path(); c.arc(0, -140, 110, 0, 7); c.stroke()
+        c.set_source_rgba(1, 1, 1, 0.5); c.set_line_width(8); c.new_path(); c.arc(0, -140, 110, math.pi * 1.1, math.pi * 1.4); c.stroke()
+        poly(c, [(-55, -255), (55, -255), (35, -300), (-35, -300)], (0.25, 0.4, 0.9), lw)
+        poly(c, [(-35, -300), (35, -300), (0, -330)], (0.5, 0.65, 1.0), 4)
+    elif kind == "ice_bowl":         # bowl full of ice cubes and cold water
+        thing(c, "bowl", 0, 0, 1.4, t, (0.6, 0.8, 0.95))
+        for k in range(6):
+            x0 = -90 + k * 34; y0 = -80 - (k % 2) * 22
+            poly(c, [(x0 - 22, y0), (x0 + 22, y0 + 4), (x0 + 18, y0 - 38), (x0 - 20, y0 - 40)], (0.85, 0.95, 1.0), 3)
+    elif kind == "black_letter":     # writing paper with a thick black mourning border
+        poly(c, [(-150, 0), (150, 0), (150, -380), (-150, -380)], INK, lw)
+        poly(c, [(-115, -35), (115, -35), (115, -345), (-115, -345)], (0.98, 0.96, 0.9), 0)
+        for k in range(7): c.set_source_rgba(0.2, 0.2, 0.3, 0.6); c.rectangle(-90, -310 + k * 38, 170 - (k % 3) * 30, 6); c.fill()
+    elif kind == "thistle":          # purple Scottish thistle
+        c.set_source_rgb(0.25, 0.45, 0.2); c.set_line_width(12); c.new_path(); c.move_to(0, 0); c.line_to(0, -220); c.stroke()
+        for sx in (-1, 1): blob(c, [(0, -90), (sx * 90, -140), (sx * 60, -110), (sx * 100, -90), (0, -70)], (0.3, 0.55, 0.25), 4, 0.3)
+        ellipse(c, 0, -230, 45, 40, (0.35, 0.55, 0.3), lw)
+        for k in range(9):
+            a = math.pi * (1.1 + k * 0.1); c.set_source_rgb(0.62, 0.3, 0.72); c.set_line_width(14)
+            c.new_path(); c.move_to(0, -260); c.line_to(math.cos(a) * 80, -260 + math.sin(a) * 90); c.stroke()
+    elif kind == "ice_cream":        # huge chocolate ice in a glass dish with apricots
+        poly(c, [(-60, 0), (60, 0), (30, -50), (-30, -50)], (0.85, 0.92, 0.98), 4)
+        c.new_path(); c.move_to(-150, -60); c.curve_to(-140, -10, 140, -10, 150, -60); c.close_path(); fill_stroke(c, (0.85, 0.92, 0.98), lw)
+        for k, (dx, dy, r) in enumerate(((-60, -110, 75), (60, -110, 75), (0, -190, 80))): ellipse(c, dx, dy, r, r * 0.85, (0.45, 0.26, 0.14), lw)
+        for dx in (-170, 175): ellipse(c, dx, -30, 38, 34, (0.98, 0.6, 0.2), 4)
+        c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(8); c.new_path(); c.arc(-20, -200, 40, math.pi, math.pi * 1.4); c.stroke()
+    elif kind == "flowers":          # vase of fresh flowers
+        thing(c, "jar", 0, 0, 0.8, t, (0.3, 0.45, 0.75))
+        for k in range(7):
+            a = -math.pi / 2 + (k - 3) * 0.28; fx_ = math.cos(a) * 170; fy_ = -110 + math.sin(a) * 170
+            c.set_source_rgb(0.25, 0.5, 0.22); c.set_line_width(6); c.new_path(); c.move_to(0, -110); c.line_to(fx_, fy_); c.stroke()
+            for p in range(5): ellipse(c, fx_ + math.cos(p * 1.26) * 18, fy_ + math.sin(p * 1.26) * 18, 15, 15, [(0.98, 0.95, 0.95), (0.95, 0.55, 0.65), (0.98, 0.85, 0.3)][k % 3], 3)
+            ellipse(c, fx_, fy_, 10, 10, (0.95, 0.75, 0.2), 2)
+    elif kind == "orb":              # golden sovereign's orb with a cross
+        ellipse(c, 0, -130, 120, 120, (0.95, 0.78, 0.25), lw)
+        c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(-120, -130); c.line_to(120, -130); c.stroke()
+        c.new_path(); c.move_to(0, -250); c.line_to(0, -130); c.stroke()
+        for k in range(5): ellipse(c, -80 + k * 40, -130, 10, 10, [(0.9, 0.2, 0.2), (0.2, 0.6, 0.3), (0.3, 0.4, 0.9)][k % 3], 2)
+        poly(c, [(-12, -250), (12, -250), (12, -330), (-12, -330)], (0.95, 0.78, 0.25), 4)
+        poly(c, [(-40, -300), (40, -300), (40, -278), (-40, -278)], (0.95, 0.78, 0.25), 4)
+        c.set_source_rgba(1, 1, 1, 0.45); c.set_line_width(10); c.new_path(); c.arc(-30, -170, 60, math.pi, math.pi * 1.4); c.stroke()
+    elif kind == "christmas_card":   # 1843-style folded Christmas card with a family toasting
+        poly(c, [(-200, 0), (200, 0), (200, -280), (-200, -280)], (0.98, 0.95, 0.85), lw)
+        poly(c, [(-180, -20), (180, -20), (180, -260), (-180, -260)], (0.7, 0.85, 0.65), 3)
+        for k in range(3):
+            ellipse(c, -80 + k * 80, -150, 26, 30, (0.98, 0.85, 0.7), 3)
+            poly(c, [(-105 + k * 80, -40), (-55 + k * 80, -40), (-60 + k * 80, -120), (-100 + k * 80, -120)], [(0.8, 0.2, 0.2), (0.2, 0.4, 0.7), (0.5, 0.3, 0.6)][k], 3)
+        c.set_source_rgb(0.75, 0.15, 0.15); c.select_font_face("Serif", 0, 1); c.set_font_size(30)
+        c.move_to(-150, -220); c.show_text("A Merry Christmas")
+    elif kind == "hair_lock":        # lock of hair tied with a ribbon
+        for k in range(5):
+            c.set_source_rgb(*shade((0.55, 0.35, 0.2), 0.8 + k * 0.08)); c.set_line_width(16)
+            c.new_path(); c.move_to(-10 + k * 6, -40); c.curve_to(-80 + k * 25, -120, 60 - k * 10, -200, -20 + k * 12, -300); c.stroke()
+        blob(c, [(-50, -150), (0, -175), (50, -150), (0, -125)], (0.2, 0.3, 0.6), 4, 0.3)
+        for sx in (-1, 1): poly(c, [(0, -150), (sx * 60, -90), (sx * 40, -80)], (0.2, 0.3, 0.6), 3)
+    elif kind == "dressing_gown":    # quilted dressing gown on a hanger
+        c.set_source_rgb(*INK); c.set_line_width(6); c.new_path(); c.move_to(-120, -400); c.line_to(0, -440); c.line_to(120, -400); c.stroke()
+        blob(c, [(-130, -400), (-200, -260), (-150, 0), (150, 0), (200, -260), (130, -400), (0, -370)], (0.35, 0.3, 0.55), lw, 0.3)
+        c.set_source_rgb(0.85, 0.7, 0.3); c.set_line_width(12); c.new_path(); c.move_to(-140, -200); c.line_to(140, -200); c.stroke()
+        c.set_source_rgba(0.2, 0.15, 0.3, 0.5); c.set_line_width(3)
+        for k in range(5): c.new_path(); c.move_to(-120 + k * 60, -360); c.line_to(-140 + k * 70, -20); c.stroke()
+    elif kind == "hand_cast":        # white plaster cast of a hand on a small cushion
+        blob(c, [(-170, 0), (-180, -60), (170, -60), (180, 0)], (0.7, 0.2, 0.25), lw, 0.4)
+        blob(c, [(-120, -60), (-130, -130), (-60, -150), (60, -140), (120, -110), (130, -60)], (0.95, 0.94, 0.9), lw, 0.4)
+        for k in range(4): blob(c, [(-50 + k * 40, -140), (-58 + k * 40, -260 + abs(k - 1.5) * 25), (-30 + k * 40, -265 + abs(k - 1.5) * 25), (-20 + k * 40, -140)], (0.95, 0.94, 0.9), 4, 0.4)
+        blob(c, [(-120, -100), (-200, -170), (-180, -190), (-100, -135)], (0.95, 0.94, 0.9), 4, 0.4)
+    elif kind == "sandwiches":       # plate piled with sandwiches
+        ellipse(c, 0, -15, 200, 35, (0.95, 0.95, 0.98), lw)
+        for k, (dx, dy) in enumerate(((-90, -40), (0, -40), (90, -40), (-45, -95), (45, -95), (0, -150))):
+            poly(c, [(dx - 55, dy), (dx + 55, dy), (dx, dy - 55)], (0.97, 0.88, 0.65), 4)
+            c.set_source_rgb(0.4, 0.7, 0.3); c.rectangle(dx - 40, dy - 8, 80, 6); c.fill()
+    elif kind == "bust":             # white marble bust on a plinth
+        poly(c, [(-80, 0), (80, 0), (65, -200), (-65, -200)], (0.85, 0.83, 0.8), lw)
+        blob(c, [(-110, -200), (-100, -290), (0, -310), (100, -290), (110, -200)], (0.95, 0.94, 0.92), lw, 0.4)
+        ellipse(c, 0, -370, 60, 72, (0.95, 0.94, 0.92), lw)
+        c.set_source_rgb(0.75, 0.74, 0.72); c.new_path(); c.arc(0, -350, 50, 0.2, math.pi - 0.2); c.fill()
+        c.set_source_rgb(*INK); c.set_line_width(3)
+        for sx in (-22, 22): c.new_path(); c.arc(sx, -380, 7, math.pi, 2 * math.pi); c.stroke()
+    elif kind == "wash_jug":         # china jug, basin, soap and a folded towel
+        c.new_path(); c.move_to(-160, -60); c.curve_to(-150, 0, 150, 0, 160, -60); c.close_path(); fill_stroke(c, (0.95, 0.95, 0.98), lw)
+        blob(c, [(-50, -60), (-70, -180), (-40, -260), (40, -260), (70, -180), (50, -60)], (0.95, 0.95, 0.98), lw, 0.4)
+        c.set_source_rgb(0.3, 0.4, 0.75); c.set_line_width(8); c.new_path(); c.move_to(-60, -160); c.line_to(60, -160); c.stroke()
+        poly(c, [(180, 0), (330, 0), (330, -60), (180, -60)], (0.98, 0.98, 0.98), 4)
+        c.set_source_rgb(0.4, 0.5, 0.8); c.rectangle(180, -40, 150, 8); c.fill()
+        thing(c, "steam", 0, -270, 0.8, t)
+    elif kind == "diary_stack":      # tall stack of leather diaries
+        for k in range(7):
+            w = 220 - (k % 2) * 20; y0 = -k * 70
+            poly(c, [(-w / 2, y0), (w / 2, y0), (w / 2, y0 - 66), (-w / 2, y0 - 66)], [(0.55, 0.2, 0.2), (0.2, 0.35, 0.25), (0.3, 0.25, 0.45)][k % 3], 4)
+            c.set_source_rgb(0.95, 0.8, 0.3); c.rectangle(-w / 2 + 20, y0 - 40, 40, 12); c.fill()
     elif kind == "smoke":
         for k in range(4):
             ph = (t * 0.4 + k * 0.25) % 1
@@ -2862,6 +2987,44 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
             x0 = rnd.uniform(0, W); y0 = rnd.uniform(fl + 10, H); c.set_source_rgba(0.95, 0.82, 0.4, 0.8); c.set_line_width(4); c.new_path(); c.move_to(x0, y0); c.line_to(x0 + rnd.uniform(-40, 40), y0 + rnd.uniform(-12, 12)); c.stroke()
         g = cairo.RadialGradient(W * 0.5, H * 0.35, 50, W * 0.5, H * 0.4, H); g.add_color_stop_rgba(0, 1, 0.88, 0.6, 0.08); g.add_color_stop_rgba(1, 0.06, 0.03, 0, 0.4)
         c.set_source(g); c.paint()
+    elif kind in ("balmoral", "highlands"):                              # Scottish castle with turrets under grey hills
+        _vgrad(c, W, 0, H * 0.6, (0.62, 0.7, 0.8), (0.86, 0.88, 0.88))
+        for k, (col_, y0) in enumerate((((0.45, 0.5, 0.55), 0.42), ((0.38, 0.5, 0.38), 0.5))):
+            c.set_source_rgb(*col_); c.new_path(); c.move_to(0, H * y0)
+            for i in range(7): c.line_to(i * W / 6, H * (y0 - 0.08 * ((i + k) % 2)) + rnd.uniform(-20, 20))
+            c.line_to(W, H); c.line_to(0, H); c.close_path(); c.fill()
+        cx = W * 0.62; base = H * 0.6
+        poly(c, [(cx - W * 0.2, base), (cx + W * 0.16, base), (cx + W * 0.16, base - H * 0.22), (cx - W * 0.2, base - H * 0.22)], (0.85, 0.82, 0.74), 5)
+        poly(c, [(cx + W * 0.1, base), (cx + W * 0.2, base), (cx + W * 0.2, base - H * 0.36), (cx + W * 0.1, base - H * 0.36)], (0.88, 0.85, 0.77), 5)
+        poly(c, [(cx + W * 0.09, base - H * 0.36), (cx + W * 0.21, base - H * 0.36), (cx + W * 0.15, base - H * 0.44)], (0.4, 0.42, 0.5), 5)
+        for tx in (cx - W * 0.2, cx + W * 0.16):
+            poly(c, [(tx - W * 0.02, base - H * 0.22), (tx + W * 0.02, base - H * 0.22), (tx + W * 0.02, base - H * 0.28), (tx - W * 0.02, base - H * 0.28)], (0.88, 0.85, 0.77), 4)
+            poly(c, [(tx - W * 0.025, base - H * 0.28), (tx + W * 0.025, base - H * 0.28), (tx, base - H * 0.33)], (0.4, 0.42, 0.5), 4)
+        for k in range(6): poly(c, [(cx - W * 0.18 + k * W * 0.055, base - H * 0.15), (cx - W * 0.16 + k * W * 0.055, base - H * 0.15), (cx - W * 0.16 + k * W * 0.055, base - H * 0.08), (cx - W * 0.18 + k * W * 0.055, base - H * 0.08)], (0.5, 0.6, 0.75), 3)
+        c.set_source_rgb(0.62, 0.42, 0.62)
+        for k in range(30): ellipse(c, rnd.uniform(0, W), rnd.uniform(H * 0.7, H), 14, 8, (0.62, 0.4, 0.62), 0, stroke=False)
+        c.set_source_rgb(0.4, 0.55, 0.32); c.rectangle(0, H * 0.66, W, H * 0.34); c.fill()
+        for k in range(40): ellipse(c, rnd.uniform(0, W), rnd.uniform(H * 0.68, H), 16, 9, (0.6, 0.38, 0.6), 0, stroke=False)
+    elif kind in ("tartan_room", "balmoral_room"):                        # tartan everywhere: walls, curtains, carpet
+        _vgrad(c, W, 0, fl, (0.75, 0.2, 0.2), (0.6, 0.15, 0.15))
+        def tartan(x0, y0, x1, y1, base):
+            c.save(); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.clip()
+            c.set_source_rgb(*base); c.paint()
+            for i in range(int((x1 - x0) / 60) + 2):
+                c.set_source_rgba(0.1, 0.25, 0.15, 0.45); c.rectangle(x0 + i * 60, y0, 22, y1 - y0); c.fill()
+                c.set_source_rgba(1, 0.95, 0.6, 0.35); c.rectangle(x0 + i * 60 + 35, y0, 4, y1 - y0); c.fill()
+            for j in range(int((y1 - y0) / 60) + 2):
+                c.set_source_rgba(0.1, 0.25, 0.15, 0.45); c.rectangle(x0, y0 + j * 60, x1 - x0, 22); c.fill()
+                c.set_source_rgba(1, 0.95, 0.6, 0.35); c.rectangle(x0, y0 + j * 60 + 35, x1 - x0, 4); c.fill()
+            c.restore()
+        tartan(0, 0, W, fl, (0.72, 0.18, 0.18))
+        poly(c, [(W * 0.38, H * 0.08), (W * 0.62, H * 0.08), (W * 0.62, H * 0.5), (W * 0.38, H * 0.5)], (0.85, 0.9, 0.95), 6)
+        c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(W * 0.5, H * 0.08); c.line_to(W * 0.5, H * 0.5); c.move_to(W * 0.38, H * 0.29); c.line_to(W * 0.62, H * 0.29); c.stroke()
+        for k in range(8): ellipse(c, W * (0.41 + k * 0.03), H * (0.12 + (k % 3) * 0.1), 18, 12, (1, 1, 1), 0, stroke=False)
+        for x0 in (W * 0.3, W * 0.62): tartan(x0, H * 0.05, x0 + W * 0.08, H * 0.55, (0.2, 0.35, 0.55))
+        tartan(0, fl, W, H, (0.2, 0.4, 0.3))
+        c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(0, fl); c.line_to(W, fl); c.stroke()
+        thing(c, "thistle", W * 0.12, fl - H * 0.02, W / 1920 * 0.9, t)
     elif kind in ("victorian_parlour", "lecture_hall"):
         _vgrad(c, W, 0, fl, (0.45, 0.2, 0.18), (0.32, 0.14, 0.12))
         for k in range(9):

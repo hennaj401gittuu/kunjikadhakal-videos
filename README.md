@@ -330,3 +330,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Kalari whodunit (9:16, added 14 Dec 2026, Kandupidi run B)
 - `pz/case_kalari.py`: imports `case_kathakali` (all Malayalam wd patches) and adds flat() location 'kalari' (Kannur kalari at night: crescent moon, swaying `palm()` silhouettes, laterite hall with two-tier tiled roof, കളരി board, open doorway with crossed wooden `staff()`s, 7-step puttara + small lamp and red glow, barred side windows, കണ്ണൂർ / രാത്രി 10 മണി sign). 1 TRUTH case: Sudheer "I didn't" / Bindu "Kannan didn't" / Kannan "Sudheer did it". ANSWER: Kannan. 48 s, -15 LUFS.
+
+## Fake-change-note money Short (9:16, added 14 Dec 2026, Kandupidi run C)
+- `money/upi_short.py` (+ `ledger_upi.py`): pawn_short.py structure, all text Malayalam. വാസു ഇലക്ട്രിക്കൽസ് / കുഞ്ഞമ്മ ബേക്കറി row (fan + cake posters); new paper-cut table `fan()` (spinning blades, price tag), held `mphone()` (green tick screen) + `upi_fly()` phone-payment pill with signal dots, `pay0` (note handed back with red X) before `pay`, evening tint (`eve=True`), big fake ₹500 + കള്ളനോട്ട് stamp, per-beat speaker (spk='MALE'/'WOMAN'). ANSWER (never shown): Vasu lost ₹500. 56.3 s, voice ~24 dB over bed, -15 LUFS.

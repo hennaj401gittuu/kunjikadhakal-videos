@@ -348,6 +348,14 @@ def headwear(c, cx, cy, r, kind, lw, cloth=None):
         for sd in (-1, 1):
             blob(c, [(cx + sd * r * 0.8, cy - r * 0.7), (cx + sd * r * 1.45, cy - r * 1.0), (cx + sd * r * 1.7, cy - r * 1.75), (cx + sd * r * 1.55, cy - r * 1.8), (cx + sd * r * 1.25, cy - r * 1.25), (cx + sd * r * 0.75, cy - r * 1.0)], (0.97, 0.93, 0.82), lw * 0.8, 0.4)
         c.set_source_rgb(0.6, 0.5, 0.25); c.set_line_width(r * 0.1); c.new_path(); c.move_to(cx - r, cy - r * 0.5); c.curve_to(cx - r * 0.3, cy - r * 0.62, cx + r * 0.3, cy - r * 0.62, cx + r, cy - r * 0.5); c.stroke()
+    elif kind == "lion_hood":      # Hercules lion-skin hood (Commodus)
+        blob(c, [(cx - r * 1.3, cy + r * 0.9), (cx - r * 1.35, cy - r * 0.5), (cx - r * 0.8, cy - r * 1.3), (cx, cy - r * 1.5), (cx + r * 0.8, cy - r * 1.3), (cx + r * 1.35, cy - r * 0.5), (cx + r * 1.3, cy + r * 0.9), (cx + r * 0.98, cy + r * 0.2), (cx + r * 0.8, cy - r * 0.48), (cx - r * 0.8, cy - r * 0.48), (cx - r * 0.98, cy + r * 0.2)], (0.66, 0.38, 0.15), lw, 0.45)
+        blob(c, [(cx - r * 0.8, cy - r * 0.55), (cx - r * 0.75, cy - r * 1.1), (cx, cy - r * 1.35), (cx + r * 0.75, cy - r * 1.1), (cx + r * 0.8, cy - r * 0.55)], (0.93, 0.72, 0.38), lw, 0.45)
+        for sd in (-1, 1):
+            ellipse(c, cx + sd * r * 0.75, cy - r * 1.32, r * 0.2, r * 0.2, (0.93, 0.72, 0.38), lw * 0.8)
+            ellipse(c, cx + sd * r * 0.32, cy - r * 1.02, r * 0.08, r * 0.1, INK, 0, stroke=False)
+        ellipse(c, cx, cy - r * 0.8, r * 0.14, r * 0.09, INK, 0, stroke=False)
+        for k in range(5): poly(c, [(cx - r * 0.6 + k * r * 0.3 - r * 0.07, cy - r * 0.55), (cx - r * 0.6 + k * r * 0.3 + r * 0.07, cy - r * 0.55), (cx - r * 0.6 + k * r * 0.3, cy - r * 0.38)], (1, 1, 0.97), 2.5)
     elif kind == "bear_hood":      # berserker bear-skin hood with ears
         blob(c, [(cx - r * 1.15, cy + r * 0.2), (cx - r * 1.1, cy - r * 0.9), (cx, cy - r * 1.25), (cx + r * 1.1, cy - r * 0.9), (cx + r * 1.15, cy + r * 0.2), (cx + r * 0.85, cy - r * 0.45), (cx - r * 0.85, cy - r * 0.45)], (0.4, 0.27, 0.16), lw, 0.45)
         for sd in (-1, 1): ellipse(c, cx + sd * r * 0.75, cy - r * 1.05, r * 0.22, r * 0.2, (0.4, 0.27, 0.16), lw * 0.8)
@@ -2723,6 +2731,339 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         c.save(); c.translate(-40, -85); c.scale(0.35, 0.35); thing(c, "mummy", 0, 0, 1.0, t); c.restore()
         c.select_font_face("Bebas Neue"); c.set_font_size(44); c.set_source_rgb(0.85, 0.1, 0.1); c.move_to(-180, -230); c.show_text("LIVE")
         for k in range(2): ellipse(c, 175, -230 + k * 70, 22, 22, (0.85, 0.75, 0.5), 4)
+    # ---- Roman emperors (16 Dec 2026)
+    elif kind == "ostrich":          # big startled ostrich
+        c.set_source_rgb(*INK); c.set_line_width(26)
+        for lx in (-35, 35):
+            c.new_path(); c.move_to(lx, -190); c.line_to(lx + 10, -95); c.line_to(lx, -8); c.line_to(lx + 32, -4); c.stroke()
+        c.set_source_rgb(0.92, 0.68, 0.58); c.set_line_width(16)
+        for lx in (-35, 35):
+            c.new_path(); c.move_to(lx, -190); c.line_to(lx + 10, -95); c.line_to(lx, -8); c.line_to(lx + 32, -4); c.stroke()
+        for k in range(4): blob(c, [(-100, -250 - k * 22), (-190, -300 - k * 25), (-180, -240 - k * 20)], (0.97, 0.96, 0.93), 4)
+        blob(c, [(-130, -240), (-110, -340), (10, -370), (120, -320), (130, -220), (40, -165), (-80, -170)], (0.2, 0.18, 0.2), 6, 0.45)
+        blob(c, [(-90, -220), (-60, -300), (40, -300), (70, -230), (0, -195)], (0.3, 0.28, 0.3), 4)
+        nx = 10 * math.sin(t * 3)
+        limb(c, [(95, -300), (140, -400), (125 + nx, -520), (140 + nx, -610)], [52, 40, 34, 34], (0.92, 0.68, 0.58))
+        ellipse(c, 150 + nx, -635, 48, 40, (0.92, 0.7, 0.6), 5)
+        for k in range(4): c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(125 + nx + k * 14, -668); c.line_to(118 + nx + k * 18, -700); c.stroke()
+        poly(c, [(188 + nx, -648), (250 + nx, -628), (188 + nx, -615)], (0.95, 0.72, 0.25), 4)
+        ellipse(c, 162 + nx, -645, 17, 19, (1, 1, 1), 4); ellipse(c, 166 + nx, -643, 8, 9, INK, 0, stroke=False)
+    elif kind == "ostrich_head":     # comic ostrich head and neck, held up (neck wrapped in a ribbon)
+        limb(c, [(0, 0), (-14, -90), (6, -190), (0, -260)], [58, 48, 42, 44], (0.92, 0.68, 0.58))
+        poly(c, [(-38, 6), (38, 6), (34, -34), (-34, -34)], (0.72, 0.14, 0.18), 5); c.set_source_rgb(*GOLD); c.set_line_width(5); c.new_path(); c.move_to(-36, -14); c.line_to(36, -14); c.stroke()
+        ellipse(c, 12, -300, 68, 56, (0.93, 0.71, 0.6), 6)
+        for k in range(6): c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(-30 + k * 16, -345); c.line_to(-44 + k * 22, -390); c.stroke()
+        poly(c, [(66, -322), (168, -296), (66, -268)], (0.95, 0.72, 0.25), 5); c.set_source_rgb(*INK); c.set_line_width(3); c.new_path(); c.move_to(70, -294); c.line_to(150, -295); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(7)
+        c.new_path(); c.move_to(14, -330); c.line_to(44, -300); c.move_to(44, -330); c.line_to(14, -300); c.stroke()
+    elif kind in ("laurel_sprig", "laurel_leaf"):
+        c.set_source_rgb(0.35, 0.26, 0.12); c.set_line_width(8); c.new_path(); c.move_to(0, 0); c.curve_to(-10, -80, 10, -160, 0, -230); c.stroke()
+        for k in range(5):
+            for sx in (-1, 1):
+                yy = -35 - k * 42
+                blob(c, [(0, yy), (sx * 34, yy - 34), (sx * 78, yy - 38), (sx * 44, yy - 4)], (0.28, 0.55, 0.27) if (k + (sx > 0)) % 2 else (0.38, 0.65, 0.3), 4)
+        blob(c, [(0, -225), (-18, -260), (0, -300), (18, -260)], (0.38, 0.65, 0.3), 4)
+    elif kind == "club":             # Hercules' knobbly club
+        blob(c, [(-14, 0), (-18, -90), (-46, -190), (-40, -280), (0, -305), (40, -280), (46, -190), (18, -90), (14, 0)], (0.55, 0.36, 0.2), 6, 0.45)
+        for (dx, dy) in ((-24, -200), (20, -240), (4, -165), (-10, -265), (26, -185)): ellipse(c, dx, dy, 10, 8, (0.4, 0.25, 0.13), 3)
+    elif kind == "wooden_sword":
+        poly(c, [(-16, -60), (16, -60), (16, -270), (0, -310), (-16, -270)], (0.76, 0.55, 0.32), 5)
+        poly(c, [(-46, -46), (46, -46), (46, -64), (-46, -64)], (0.55, 0.36, 0.2), 5); poly(c, [(-11, -46), (11, -46), (11, 10), (-11, 10)], (0.55, 0.36, 0.2), 5)
+        c.set_source_rgba(0.4, 0.25, 0.12, 0.6); c.set_line_width(3)
+        for dx in (-6, 5): c.new_path(); c.move_to(dx, -75); c.line_to(dx, -255); c.stroke()
+    elif kind == "lead_plate":       # heavy lead slab
+        poly(c, [(-130, 0), (130, 0), (130, -60), (-130, -60)], (0.42, 0.44, 0.5), 6)
+        poly(c, [(-130, -60), (130, -60), (100, -95), (-100, -95)], (0.58, 0.6, 0.66), 6)
+        c.select_font_face("Bebas Neue"); c.set_font_size(50); tw = c.text_extents("LEAD").x_advance; c.set_source_rgb(0.9, 0.9, 0.92); c.move_to(-tw / 2, -13); c.show_text("LEAD")
+    elif kind == "lyre":
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for w_, cc_ in ((30, INK), (20, GOLD)):
+            for sx in (-1, 1):
+                c.set_source_rgb(*cc_); c.set_line_width(w_); c.new_path(); c.move_to(sx * 45, -60); c.curve_to(sx * 130, -120, sx * 60, -190, sx * 95, -270); c.stroke()
+            c.new_path(); c.move_to(-88, -235); c.line_to(88, -235); c.stroke()
+        blob(c, [(-75, -20), (-70, -90), (70, -90), (75, -20), (0, 0)], (0.6, 0.36, 0.18), 5, 0.4)
+        c.set_source_rgb(0.98, 0.96, 0.9); c.set_line_width(3)
+        for k in range(5): c.new_path(); c.move_to(-32 + k * 16, -232); c.line_to(-24 + k * 12 + 3 * math.sin(t * 20 + k), -50); c.stroke()
+    elif kind == "seal":             # cute grey seal
+        blob(c, [(-190, -10), (-170, -60), (-60, -110), (40, -160), (60, -230), (120, -250), (165, -210), (150, -130), (120, -20), (0, 0)], (0.5, 0.54, 0.6), 6, 0.45)
+        blob(c, [(-180, -20), (-250, -70), (-230, -10), (-255, 20)], (0.45, 0.49, 0.55), 5); blob(c, [(40, -50), (10, 5), (80, 5)], (0.42, 0.46, 0.52), 5)
+        ellipse(c, 98, -205, 9, 11, INK, 0, stroke=False); ellipse(c, 138, -205, 8, 10, INK, 0, stroke=False); ellipse(c, 124, -184, 12, 8, INK, 0, stroke=False)
+        c.set_source_rgb(*INK); c.set_line_width(3)
+        for sx in (-1, 1):
+            for j in (0, 1): c.new_path(); c.move_to(124 + sx * 12, -176 + j * 6); c.line_to(124 + sx * 52, -182 + j * 16); c.stroke()
+    elif kind == "sealskin":         # seal hide used as a lightning-proof blanket
+        blob(c, [(-150, -20), (-175, -120), (-120, -250), (-40, -300), (40, -300), (120, -250), (175, -120), (150, -20), (60, -40), (0, 0), (-60, -40)], (0.48, 0.52, 0.58), 6, 0.4)
+        for (dx, dy) in ((-80, -170), (60, -210), (10, -110), (-40, -70), (90, -110), (-20, -230)): ellipse(c, dx, dy, 15, 10, (0.36, 0.4, 0.46), 0, stroke=False)
+        for sx in (-1, 1): ellipse(c, sx * 26, -272, 7, 9, INK, 0, stroke=False)
+        ellipse(c, 0, -254, 11, 7, INK, 0, stroke=False)
+    elif kind == "lightning":        # flashing bolt, (x, y) = lower tip
+        a = 0.55 + 0.45 * abs(math.sin(t * 7))
+        g = cairo.RadialGradient(0, -220, 10, 0, -220, 330); g.add_color_stop_rgba(0, 1, 1, 0.75, 0.6 * a); g.add_color_stop_rgba(1, 1, 1, 0.75, 0); c.set_source(g); c.new_path(); c.arc(0, -220, 330, 0, 7); c.fill()
+        poly(c, [(0, 0), (70, -220), (15, -205), (90, -440), (-40, -440), (-80, -170), (-18, -185)], (1, 0.88, 0.25), 6)
+    elif kind in ("sandal", "sandal_left", "sandal_right"):
+        c.save()
+        if kind == "sandal_left": c.scale(-1, 1)
+        blob(c, [(-130, 0), (-140, -26), (-40, -30), (60, -30), (140, -22), (135, 0)], (0.5, 0.3, 0.16), 6, 0.35)
+        c.set_source_rgb(*INK); c.set_line_width(24)
+        for p_ in (((20, -26), (45, -100), (95, -26)), ((-40, -28), (0, -130), (50, -28)), ((-120, -26), (-95, -160), (-30, -28))):
+            c.new_path(); c.move_to(*p_[0]); c.curve_to(p_[1][0] - 20, p_[1][1], p_[1][0] + 20, p_[1][1], *p_[2]); c.set_source_rgb(*INK); c.set_line_width(24); c.stroke_preserve(); c.set_source_rgb(0.72, 0.45, 0.24); c.set_line_width(15); c.stroke()
+        c.restore()
+        if kind != "sandal":
+            c.select_font_face("Bebas Neue"); c.set_font_size(64); tx_ = "LEFT" if kind == "sandal_left" else "RIGHT"; tw = c.text_extents(tx_).x_advance
+            c.new_path(); c.move_to(-tw / 2, 66); c.text_path(tx_); c.set_source_rgb(0, 0, 0); c.set_line_width(10); c.stroke_preserve(); c.set_source_rgb(1, 0.95, 0.8); c.fill()
+    elif kind == "cucumber":
+        blob(c, [(-150, -40), (-120, -85), (0, -95), (120, -75), (155, -35), (110, -5), (0, -8), (-120, 0)], (0.32, 0.58, 0.26), 6, 0.45)
+        c.set_source_rgba(0.7, 0.88, 0.5, 0.8); c.set_line_width(6)
+        for k in range(3): c.new_path(); c.move_to(-110, -60 + k * 18); c.curve_to(-40, -78 + k * 22, 50, -74 + k * 22, 120, -50 + k * 12); c.stroke()
+        c.set_source_rgb(0.3, 0.45, 0.2); c.set_line_width(10); c.new_path(); c.move_to(-146, -48); c.curve_to(-170, -60, -175, -80, -165, -95); c.stroke()
+    elif kind == "cucumber_cart":    # raised cucumber bed on wheels
+        poly(c, [(-220, -60), (220, -60), (205, -150), (-205, -150)], (0.6, 0.4, 0.22), 6); ellipse(c, 0, -150, 205, 20, (0.35, 0.23, 0.13), 4)
+        for k in range(7):
+            xx = -165 + k * 55
+            c.set_source_rgb(0.25, 0.5, 0.22); c.set_line_width(7); c.new_path(); c.move_to(xx, -150); c.curve_to(xx - 20, -190, xx + 20, -210, xx, -245 - (k % 2) * 20); c.stroke()
+            blob(c, [(xx - 34, -215), (xx, -250 - (k % 2) * 20), (xx + 34, -215), (xx, -190)], (0.4, 0.68, 0.32), 4)
+        for k in range(4): c.save(); c.translate(-140 + k * 95, -130); c.scale(0.42, 0.42); thing(c, "cucumber", 0, 0); c.restore()
+        for xx in (-130, 130):
+            ellipse(c, xx, -45, 46, 46, (0.5, 0.32, 0.17), 7); ellipse(c, xx, -45, 10, 10, GOLD, 3)
+            for j in range(4):
+                a = j * math.pi / 4 + t * 1.2; c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(xx - 42 * math.cos(a), -45 - 42 * math.sin(a)); c.line_to(xx + 42 * math.cos(a), -45 + 42 * math.sin(a)); c.stroke()
+    elif kind == "stylus":           # iron writing pen, point up (colr "fly" = fly on the tip)
+        poly(c, [(-9, 0), (9, 0), (7, -200), (0, -260), (-7, -200)], (0.72, 0.74, 0.78), 5); poly(c, [(-20, 0), (20, 0), (14, 26), (-14, 26)], (0.6, 0.62, 0.68), 4)
+        if colr == "fly":
+            for sx in (-1, 1): ellipse(c, sx * 48, -262, 48, 26, (0.85, 0.92, 1), 4)
+            ellipse(c, 0, -238, 32, 48, (0.15, 0.15, 0.18), 4); ellipse(c, 0, -296, 25, 22, (0.15, 0.15, 0.18), 4)
+            c.set_source_rgb(1, 0.35, 0.3); c.set_line_width(5)
+            for sx in (-12, 12): c.new_path(); c.move_to(sx - 7, -304); c.line_to(sx + 7, -290); c.move_to(sx + 7, -304); c.line_to(sx - 7, -290); c.stroke()
+    elif kind == "name_slab":        # silver tombstone-shaped place card; label = name
+        c.new_path(); c.move_to(-110, 0); c.line_to(-110, -210); c.arc(0, -210, 110, math.pi, 2 * math.pi); c.line_to(110, 0); c.close_path(); fill_stroke(c, (0.75, 0.77, 0.82), 7)
+        c.set_source_rgba(1, 1, 1, 0.5); c.set_line_width(8); c.new_path(); c.arc(0, -210, 88, math.pi * 1.1, math.pi * 1.45); c.stroke()
+        lab = colr if isinstance(colr, str) else "MARCUS"; c.select_font_face("DM Serif Display"); c.set_font_size(54); tw = c.text_extents(lab).x_advance; c.set_font_size(54 * min(1, 185 / tw)); tw = c.text_extents(lab).x_advance
+        c.set_source_rgb(0.15, 0.13, 0.18); c.move_to(-tw / 2, -150); c.show_text(lab)
+        c.set_line_width(6)
+        for k in range(3): c.new_path(); c.move_to(-60 + k * 8, -105 + k * 28); c.line_to(60 - k * 8, -105 + k * 28); c.stroke()
+    elif kind == "black_feast":      # everything black: dishes and food
+        ellipse(c, 0, -14, 190, 36, (0.2, 0.19, 0.24), 6)
+        for (dx, r) in ((-110, 42), (-40, 55), (45, 50), (115, 38)): ellipse(c, dx, -44, r, r * 0.75, (0.12, 0.11, 0.15), 5); c.set_source_rgba(0.7, 0.7, 0.9, 0.5); c.set_line_width(6); c.new_path(); c.arc(dx, -44, r * 0.6, math.pi * 1.1, math.pi * 1.5); c.stroke()
+    elif kind == "ghost_dancer":
+        a = 18 * math.sin(t * 4)
+        blob(c, [(-80, 0), (-100 + a, -180), (-60 + a, -330), (0 + a, -380), (60 + a, -330), (100 + a, -180), (80, 0), (40, -30), (0, 0), (-40, -30)], (0.78, 0.82, 0.92), 6, 0.4)
+        for sx in (-1, 1): ellipse(c, sx * 24 + a, -290, 13, 18, INK, 0, stroke=False); blob(c, [(sx * 75 + a, -220), (sx * 160 + a, -290 - sx * a), (sx * 150 + a, -240 - sx * a), (sx * 85 + a, -160)], (0.78, 0.82, 0.92), 5)
+        ellipse(c, a, -240, 14, 20, INK, 0, stroke=False)
+    elif kind == "air_cushion":      # inflated dinner cushion; colr "flat" = the air is gone
+        if colr == "flat":
+            blob(c, [(-170, 0), (-185, -18), (-80, -34), (0, -22), (80, -36), (185, -16), (170, 0)], (0.62, 0.2, 0.46), 6, 0.4)
+            for k in range(3):
+                ph = (t * 0.9 + k * 0.33) % 1; c.set_source_rgba(1, 1, 1, 0.9 * (1 - ph)); c.set_line_width(9); c.new_path(); c.arc(200 + ph * 130, -24 - k * 16, 14 + 12 * ph, 0, 5); c.stroke()
+        else:
+            blob(c, [(-160, 0), (-185, -60), (-150, -130), (0, -150), (150, -130), (185, -60), (160, 0)], (0.68, 0.22, 0.5), 6, 0.5)
+            c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(14); c.new_path(); c.move_to(-120, -100); c.curve_to(-70, -125, -20, -128, 30, -126); c.stroke()
+            for sx in (-1, 1): ellipse(c, sx * 182, -62, 14, 20, GOLD, 4)
+            c.set_source_rgb(*GOLD); c.set_line_width(7); c.new_path(); c.move_to(-176, -40); c.curve_to(-60, -20, 60, -20, 176, -40); c.stroke()
+    elif kind == "lion":             # friendly (but huge) lion, sitting, facing front
+        blob(c, [(-120, 0), (-140, -150), (-80, -260), (80, -260), (140, -150), (120, 0)], (0.88, 0.66, 0.32), 6, 0.45)
+        c.set_source_rgb(*INK); c.set_line_width(22); c.new_path(); c.move_to(120, -20); c.curve_to(230, -20, 230, -130 + 20 * math.sin(t * 3), 200, -170); c.stroke(); c.set_source_rgb(0.88, 0.66, 0.32); c.set_line_width(12); c.stroke()
+        c.new_path(); c.move_to(120, -20); c.curve_to(230, -20, 230, -130 + 20 * math.sin(t * 3), 200, -170); c.stroke(); ellipse(c, 200, -180, 26, 30, (0.5, 0.28, 0.12), 5)
+        for sx in (-1, 1): ellipse(c, sx * 62, -14, 52, 26, (0.93, 0.74, 0.42), 5)
+        pts = []
+        for k in range(16):
+            a = k * math.pi / 8; r_ = 165 if k % 2 else 138; pts.append((r_ * math.cos(a), -330 + r_ * math.sin(a)))
+        blob(c, pts, (0.55, 0.3, 0.13), 6, 0.6)
+        for sx in (-1, 1): ellipse(c, sx * 88, -420, 30, 30, (0.88, 0.66, 0.32), 5)
+        ellipse(c, 0, -330, 100, 95, (0.92, 0.71, 0.37), 5)
+        for sx in (-1, 1): ellipse(c, sx * 38, -350, 17, 19, (1, 1, 1), 4); ellipse(c, sx * 38, -348, 8, 10, INK, 0, stroke=False)
+        ellipse(c, 0, -295, 48, 34, (0.98, 0.9, 0.75), 4); poly(c, [(-18, -318), (18, -318), (0, -298)], (0.35, 0.18, 0.12), 4)
+        c.new_path(); c.move_to(-28, -290); c.curve_to(-20, -250, 20, -250, 28, -290); c.close_path(); fill_stroke(c, (0.5, 0.1, 0.12), 4)
+        for sx in (-1, 1): poly(c, [(sx * 18, -288), (sx * 10, -288), (sx * 14, -270)], (1, 1, 1), 2)
+    elif kind == "spider_web":       # giant heap of cobwebs with a worried spider
+        blob(c, [(-190, 0), (-170, -120), (-90, -210), (10, -240), (110, -200), (180, -110), (195, 0)], (0.86, 0.87, 0.9), 6, 0.5)
+        c.set_source_rgba(0.45, 0.46, 0.52, 0.8); c.set_line_width(3)
+        for k in range(9): a = math.pi * k / 8; c.new_path(); c.move_to(0, -90); c.line_to(185 * math.cos(a), -90 - 135 * math.sin(a)); c.stroke()
+        for r_ in (35, 70, 105, 135): c.new_path(); c.save(); c.translate(0, -90); c.scale(1.25, 1); c.arc(0, 0, r_, math.pi, 2 * math.pi); c.restore(); c.stroke()
+        sy = -250 + 12 * math.sin(t * 4); c.set_source_rgb(*INK); c.set_line_width(6)
+        for sx in (-1, 1):
+            for k in range(4): c.new_path(); c.move_to(60, sy); c.curve_to(60 + sx * 30, sy - 45 + k * 14, 60 + sx * 55, sy - 25 + k * 16, 60 + sx * 62, sy + 5 + k * 14); c.stroke()
+        ellipse(c, 60, sy, 34, 30, (0.22, 0.18, 0.25), 4)
+        for sx in (-1, 1): ellipse(c, 60 + sx * 11, sy - 4, 9, 10, (1, 1, 1), 2); ellipse(c, 60 + sx * 11, sy - 2, 4, 5, INK, 0, stroke=False)
+    elif kind == "spoon":            # lottery spoon; label = the prize
+        c.save(); c.translate(0, -110)
+        ellipse(c, -170, 0, 95, 66, (0.88, 0.89, 0.93), 6); ellipse(c, -170, 4, 74, 46, (0.75, 0.77, 0.82), 3)
+        poly(c, [(-78, -34), (230, -34), (230, 34), (-78, 34)], (0.88, 0.89, 0.93), 6)
+        lab = colr if isinstance(colr, str) else "10 FLIES"; c.select_font_face("Bebas Neue"); c.set_font_size(62); tw = c.text_extents(lab).x_advance; c.set_font_size(62 * min(1, 285 / tw)); tw = c.text_extents(lab).x_advance
+        c.set_source_rgb(0.3, 0.1, 0.15); c.move_to(76 - tw / 2, 22); c.show_text(lab); c.restore()
+    elif kind == "wax_food":         # shiny fake fruit and roast
+        ellipse(c, 0, -12, 170, 32, (0.82, 0.84, 0.88), 6)
+        ellipse(c, -75, -62, 48, 46, (0.88, 0.22, 0.2), 5); ellipse(c, 80, -58, 46, 42, (0.95, 0.72, 0.25), 5); blob(c, [(-50, -30), (-45, -120), (10, -145), (55, -110), (45, -30)], (0.72, 0.42, 0.22), 5)
+        for k in range(7): ellipse(c, 118 + (k % 3) * 17 - k * 3, -35 - (k // 2) * 18, 14, 14, (0.5, 0.2, 0.5), 3)
+        for (dx, dy) in ((-90, -80), (66, -74), (-20, -108)): c.set_source_rgba(1, 1, 1, 0.85); c.new_path(); c.save(); c.translate(dx, dy); c.rotate(-0.6); c.scale(16, 7); c.arc(0, 0, 1, 0, 7); c.restore(); c.fill()
+        for dx in (-70, 0, 78): c.set_source_rgb(0.95, 0.93, 0.85); c.set_line_width(5); c.new_path(); c.move_to(dx, -14); c.curve_to(dx - 4, 0, dx + 4, 8, dx, 22); c.stroke()
+    elif kind == "rooster":          # proud colourful rooster
+        for k in range(5):
+            cc_ = [(0.12, 0.32, 0.35), (0.16, 0.45, 0.4), (0.1, 0.25, 0.4), (0.5, 0.2, 0.12), (0.16, 0.4, 0.3)][k]
+            blob(c, [(-70, -130), (-150 - k * 14, -260 - k * 14 + 8 * math.sin(t * 3)), (-230 + k * 12, -200 - k * 22), (-190 + k * 18, -120 - k * 12), (-90, -100)], cc_, 5)
+        blob(c, [(-100, -110), (-60, -180), (40, -200), (110, -160), (100, -70), (30, -35), (-60, -50)], (0.75, 0.32, 0.12), 6, 0.45)
+        blob(c, [(30, -180), (45, -290), (110, -300), (130, -180), (90, -130)], (0.95, 0.68, 0.2), 6, 0.45)
+        ellipse(c, 85, -310, 46, 44, (0.95, 0.68, 0.2), 6)
+        for k in range(4): ellipse(c, 52 + k * 20, -362 - (12 if k in (1, 2) else 0), 15, 21, (0.88, 0.14, 0.14), 4)
+        poly(c, [(124, -325), (170, -308), (124, -294)], (0.97, 0.78, 0.2), 4); ellipse(c, 122, -272, 13, 22, (0.88, 0.14, 0.14), 4)
+        ellipse(c, 98, -318, 13, 14, (1, 1, 1), 4); ellipse(c, 101, -317, 6, 7, INK, 0, stroke=False)
+        blob(c, [(-60, -130), (10, -160), (60, -120), (10, -80), (-50, -85)], (0.5, 0.18, 0.1), 5)
+        c.set_source_rgb(0.92, 0.65, 0.15); c.set_line_width(10)
+        for lx in (-15, 35): c.new_path(); c.move_to(lx, -42); c.line_to(lx, -4); c.move_to(lx - 20, 0); c.line_to(lx, -6); c.line_to(lx + 24, 0); c.stroke()
+    elif kind == "calendar":         # stone calendar whose months are all his own names
+        poly(c, [(-190, 0), (190, 0), (190, -400), (-190, -400)], (0.86, 0.83, 0.76), 7); poly(c, [(-210, -400), (210, -400), (190, -440), (-190, -440)], (0.78, 0.74, 0.66), 6)
+        for k, w_ in enumerate(("AMAZONIUS", "INVICTUS", "FELIX", "PIUS", "LUCIUS", "AELIUS", "AURELIUS", "COMMODUS", "AUGUSTUS", "HERCULEUS", "ROMANUS", "EXSUPERATORIUS")):
+            c.select_font_face("Bebas Neue"); c.set_font_size(42); tw = c.text_extents(w_).x_advance; c.set_font_size(42 * min(1, 160 / tw)); tw = c.text_extents(w_).x_advance
+            c.set_source_rgb(*((0.7, 0.12, 0.12) if w_ == "COMMODUS" else (0.22, 0.17, 0.14))); c.move_to((-95 if k < 6 else 95) - tw / 2, -340 + (k % 6) * 60); c.show_text(w_)
+    elif kind == "elephant":
+        for lx in (-110, -50, 50, 110): poly(c, [(lx - 30, -150), (lx + 30, -150), (lx + 28, 0), (lx - 28, 0)], (0.55, 0.57, 0.63), 5)
+        blob(c, [(-190, -180), (-160, -320), (0, -370), (150, -320), (180, -190), (110, -120), (-120, -120)], (0.62, 0.64, 0.7), 6, 0.45)
+        limb(c, [(250, -290), (320, -220), (315, -120), (350 + 12 * math.sin(t * 2), -60)], [80, 62, 46, 36], (0.62, 0.64, 0.7))
+        ellipse(c, 205, -320, 95, 90, (0.62, 0.64, 0.7), 6); blob(c, [(130, -390), (60, -370), (50, -260), (110, -210), (165, -260)], (0.54, 0.56, 0.62), 6)
+        blob(c, [(250, -255), (310, -225), (350, -250), (300, -240)], (0.97, 0.94, 0.85), 4); ellipse(c, 232, -345, 10, 12, INK, 0, stroke=False)
+    elif kind == "camel":
+        for lx in (-90, -50, 60, 100): poly(c, [(lx - 14, -170), (lx + 14, -170), (lx + 12, 0), (lx - 12, 0)], (0.78, 0.58, 0.34), 5)
+        blob(c, [(-150, -190), (-120, -270), (-60, -360), (0, -275), (60, -350), (120, -270), (150, -190), (60, -150), (-80, -150)], (0.84, 0.64, 0.38), 6, 0.45)
+        limb(c, [(125, -230), (190, -230), (205, -330), (215, -385)], [66, 52, 44, 44], (0.84, 0.64, 0.38)); blob(c, [(190, -420), (230, -440), (310, -400), (305, -365), (215, -365)], (0.84, 0.64, 0.38), 5)
+        ellipse(c, 240, -410, 8, 10, INK, 0, stroke=False); c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(305, -378); c.curve_to(285, -368, 270, -372, 260, -378); c.stroke()
+    elif kind == "snow_mountain":
+        blob(c, [(-330, 0), (-230, -170), (-110, -270), (-20, -400), (60, -330), (170, -210), (330, 0)], (0.94, 0.97, 1.0), 6, 0.35)
+        for p_ in (((-60, -300), (-110, -150)), ((40, -280), (90, -130)), ((-160, -130), (-190, -50)), ((150, -120), (190, -40))): c.set_source_rgba(0.6, 0.72, 0.88, 0.7); c.set_line_width(9); c.new_path(); c.move_to(*p_[0]); c.line_to(*p_[1]); c.stroke()
+    elif kind == "petals":           # petals pouring down; (x, y) = ground, 900 wide
+        rr = random.Random(7)
+        for k in range(70):
+            px = rr.uniform(-520, 520); sp = rr.uniform(0.25, 0.5); ph = (t * sp + rr.random()) % 1
+            c.save(); c.translate(px + 25 * math.sin(t * 2 + k), -900 + ph * 900); c.rotate(t * 2 + k); ellipse(c, 0, 0, 20, 12, [(0.92, 0.35, 0.5), (0.6, 0.38, 0.8), (0.98, 0.7, 0.78)][k % 3], 2.5); c.restore()
+        for k in range(34): ellipse(c, -520 + k * 32, -10 - rr.uniform(0, 30), 30, 18, [(0.92, 0.35, 0.5), (0.6, 0.38, 0.8), (0.98, 0.7, 0.78)][k % 3], 3)
+    elif kind == "crowd":            # two rows of Roman spectators, clapping; colr "bored" / "shock" changes faces
+        rr = random.Random(11); em = {"bored": "sad", "shock": "shock", "angry": "angry"}.get(colr, "happy")
+        for row in (0, 1):
+            for k in range(7 - row):
+                px = -420 + k * 140 + row * 70; py = -70 - (1 - row) * 130 + 6 * math.sin(t * 5 + k * 1.7 + row); sk = [SKINS["fair"], SKINS["olive"], SKINS["tan"], SKINS["brown"]][(k + row) % 4]
+                blob(c, [(px - 62, py + 130), (px - 55, py + 60), (px, py + 42), (px + 55, py + 60), (px + 62, py + 130)], [(0.95, 0.93, 0.88), (0.75, 0.35, 0.3), (0.4, 0.5, 0.7), (0.85, 0.7, 0.4)][(k * 3 + row) % 4], 5)
+                ellipse(c, px, py, 48, 52, sk, 5); blob(c, [(px - 50, py - 10), (px - 40, py - 50), (px, py - 64), (px + 40, py - 50), (px + 50, py - 10), (px, py - 34)], [(0.2, 0.14, 0.1), (0.4, 0.25, 0.14), (0.7, 0.68, 0.65)][(k + row) % 3], 4)
+                face(c, px, py, 48, em, False, sk, t=t, seed=k + row * 9)
+                if em == "happy":
+                    q = 10 * abs(math.sin(t * 9 + k))
+                    for sx in (-1, 1): ellipse(c, px + sx * (9 + q), py + 72, 14, 17, sk, 4)
+    elif kind == "chariot":          # racing chariot seen from the side (colr "broken" = tipped over)
+        c.save()
+        if colr == "broken": c.translate(0, -30); c.rotate(-0.6)
+        blob(c, [(-120, -70), (-110, -190), (60, -230), (90, -70)], (0.72, 0.15, 0.18), 6, 0.25); c.set_source_rgb(*GOLD); c.set_line_width(10); c.new_path(); c.move_to(-110, -185); c.line_to(60, -224); c.stroke()
+        c.set_source_rgb(0.5, 0.32, 0.17); c.set_line_width(14); c.new_path(); c.move_to(80, -90); c.line_to(250, -120); c.stroke()
+        ellipse(c, -20, -62, 64, 64, None, 18); c.set_source_rgb(*GOLD); c.set_line_width(8); c.new_path(); c.arc(-20, -62, 64, 0, 7); c.stroke()
+        for j in range(4): a = j * math.pi / 4 + t * 3; c.set_source_rgb(0.5, 0.32, 0.17); c.set_line_width(8); c.new_path(); c.move_to(-20 - 58 * math.cos(a), -62 - 58 * math.sin(a)); c.line_to(-20 + 58 * math.cos(a), -62 + 58 * math.sin(a)); c.stroke()
+        c.restore()
+    elif kind == "ten_horses":       # a ridiculous team of ten horses
+        for k in range(10):
+            hc_ = [(0.55, 0.33, 0.18), (0.85, 0.83, 0.8), (0.3, 0.2, 0.15), (0.7, 0.48, 0.28)][k % 4]
+            c.save(); c.translate(-330 + k * 72, -140 + k * 14 - abs(math.sin(t * 8 + k)) * 14); c.scale(0.62, 0.62); thing(c, "horse", 0, 0, 1.0, t + k, hc_); c.restore()
+    elif kind == "gladiator_helmet":
+        blob(c, [(-95, 0), (-110, -110), (-70, -200), (0, -225), (70, -200), (110, -110), (95, 0), (0, 20)], (0.8, 0.62, 0.28), 7, 0.45)
+        blob(c, [(-14, -215), (-20, -290), (10, -300), (20, -215)], (0.75, 0.15, 0.17), 5)
+        for sx in (-1, 1): ellipse(c, sx * 42, -110, 24, 24, (0.12, 0.1, 0.1), 5)
+        c.set_source_rgb(*INK); c.set_line_width(6); c.new_path(); c.move_to(0, -200); c.line_to(0, 10); c.stroke()
+    elif kind == "pouch":            # fat money pouch; label = amount
+        blob(c, [(-110, 0), (-135, -90), (-60, -175), (60, -175), (135, -90), (110, 0)], (0.62, 0.42, 0.22), 6, 0.5); blob(c, [(-55, -175), (-75, -225), (0, -205), (75, -225), (55, -175)], (0.7, 0.5, 0.28), 5)
+        c.set_source_rgb(*GOLD); c.set_line_width(11); c.new_path(); c.move_to(-58, -176); c.line_to(58, -176); c.stroke()
+        if isinstance(colr, str):
+            c.select_font_face("Bebas Neue"); c.set_font_size(74); tw = c.text_extents(colr).x_advance; c.set_font_size(74 * min(1, 215 / tw)); tw = c.text_extents(colr).x_advance; c.new_path(); c.move_to(-tw / 2, -62); c.text_path(colr); c.set_source_rgb(*INK); c.set_line_width(9); c.stroke_preserve(); c.set_source_rgb(1, 0.88, 0.35); c.fill()
+        for (dx, dy) in ((-120, 8), (-85, 16), (110, 12), (140, 4)): ellipse(c, dx, dy, 26, 12, GOLD, 4)
+    elif kind == "rome_city":        # little walled city of Rome (colr "fire" = burning)
+        poly(c, [(-260, 0), (260, 0), (260, -110), (-260, -110)], (0.82, 0.7, 0.52), 6)
+        for k in range(9): poly(c, [(-260 + k * 60, -110), (-225 + k * 60, -110), (-225 + k * 60, -135), (-260 + k * 60, -135)], (0.82, 0.7, 0.52), 4)
+        for (bx, bw, bh) in ((-190, 100, 130), (-60, 130, 190), (90, 90, 120), (190, 90, 160)):
+            poly(c, [(bx - bw / 2, -135), (bx + bw / 2, -135), (bx + bw / 2, -135 - bh), (bx - bw / 2, -135 - bh)], (0.94, 0.9, 0.82), 5); poly(c, [(bx - bw / 2 - 8, -135 - bh), (bx + bw / 2 + 8, -135 - bh), (bx, -175 - bh)], (0.76, 0.36, 0.25), 5)
+            for j in (-1, 0, 1): c.set_source_rgba(*INK, 0.5); c.set_line_width(7); c.new_path(); c.move_to(bx + j * bw * 0.28, -140); c.line_to(bx + j * bw * 0.28, -125 - bh); c.stroke()
+        c.new_path(); c.move_to(-35, 0); c.line_to(-35, -55); c.arc(0, -55, 35, math.pi, 0); c.line_to(35, 0); c.close_path(); fill_stroke(c, (0.28, 0.18, 0.12), 5)
+        if colr == "fire":
+            for k, fx_ in enumerate((-200, -70, 60, 190)): c.save(); c.translate(fx_, -230 - (k % 2) * 50); c.scale(1.1, 1.1); thing(c, "flame", 0, 0, 1.0, t + k); c.restore()
+    elif kind == "handkerchief_flag":
+        c.set_source_rgb(0.5, 0.32, 0.17); c.set_line_width(9); c.new_path(); c.move_to(0, 0); c.line_to(0, -200); c.stroke()
+        blob(c, [(0, -200), (90, -210 + 8 * math.sin(t * 5)), (150, -185), (140, -120), (70, -135), (0, -120)], (1, 1, 1), 4)
+    elif kind == "sleeper":          # person asleep in bed; colr "nero" = Nero with a lead plate on his chest
+        poly(c, [(-240, 0), (240, 0), (240, -90), (-240, -90)], (0.5, 0.31, 0.17), 6)
+        for lx in (-225, 225): poly(c, [(lx - 14, 30), (lx + 14, 30), (lx + 14, -150 if lx < 0 else -110), (lx - 14, -150 if lx < 0 else -110)], (0.42, 0.25, 0.13), 5)
+        blob(c, [(-215, -90), (-222, -130), (-130, -140), (-90, -120), (-92, -90)], (0.97, 0.96, 0.93), 5)
+        br = 4 * math.sin(t * 2)
+        blob(c, [(-95, -88), (-85, -150 - br), (0, -172 - br), (120, -150), (215, -140), (232, -90)], (0.5, 0.18, 0.42) if colr == "nero" else (0.3, 0.42, 0.62), 6, 0.4)
+        sk = SKINS["light"] if colr == "nero" else SKINS["tan"]
+        c.save(); c.translate(-140, -158); c.rotate(-0.35)
+        if colr == "nero": blob(c, [(-58, 10), (-40, 62), (0, 84), (40, 62), (58, 10), (28, 34), (0, 40), (-28, 34)], HAIRS["auburn"], 5, 0.45)
+        ellipse(c, 0, 0, 56, 58, sk, 5)
+        if colr == "nero": blob(c, [(-58, -5), (-50, -48), (0, -72), (50, -48), (58, -5), (30, -32), (-30, -32)], HAIRS["auburn"], 5, 0.45)
+        face(c, 0, 4, 54, "worried" if colr == "nero" else "bliss", False, sk, t=1.0 if colr == "nero" else t)
+        c.restore()
+        if colr == "nero": c.save(); c.translate(15, -168 - br); c.scale(0.85, 0.85); thing(c, "lead_plate", 0, 0); c.restore()
+        else:
+            c.select_font_face("Bebas Neue")
+            for k in range(3): c.set_source_rgba(1, 1, 1, 0.9); c.set_font_size(40 + k * 16); c.move_to(-90 + k * 42, -240 - k * 46 - 8 * math.sin(t * 2 + k)); c.show_text("Z")
+    elif kind == "bier":             # funeral stretcher with a man only pretending to be dead (one eye open)
+        c.set_source_rgb(0.45, 0.28, 0.15); c.set_line_width(16); c.new_path(); c.move_to(-330, -60); c.line_to(330, -60); c.stroke()
+        poly(c, [(-235, -45), (235, -45), (235, -82), (-235, -82)], (0.6, 0.4, 0.22), 6)
+        blob(c, [(-110, -82), (-95, -140), (0, -165), (130, -140), (215, -150), (232, -84)], (0.96, 0.95, 0.91), 6, 0.4)
+        ellipse(c, -160, -128, 58, 55, SKINS["tan"], 6)
+        c.set_source_rgb(*INK); c.set_line_width(6); c.new_path(); c.arc(-182, -138, 12, 0.2, math.pi - 0.2); c.stroke()
+        if (t * 0.6) % 1 > 0.25: ellipse(c, -138, -140, 13, 15, (1, 1, 1), 4); ellipse(c, -134 + 4 * math.sin(t * 5), -139, 6, 7, INK, 0, stroke=False)
+        else: c.new_path(); c.arc(-138, -138, 12, 0.2, math.pi - 0.2); c.stroke()
+        c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(-178, -106); c.curve_to(-165, -100, -150, -100, -138, -108); c.stroke()
+        for k in range(5): ellipse(c, -30 + k * 24, -158 + abs(k - 2) * 5, 13, 13, [(0.9, 0.4, 0.5), (0.98, 0.85, 0.4)][k % 2], 3)
+    elif kind == "bee":
+        fx_ = math.sin(t * 6) * 30; fy_ = math.cos(t * 5) * 20 - 60
+        c.save(); c.translate(fx_, fy_); fl = 0.8 + 0.2 * math.sin(t * 40)
+        for sx in (-1, 1): ellipse(c, -4 + sx * 20, -44, 22, 32 * fl, (0.88, 0.95, 1), 3)
+        ellipse(c, 0, 0, 50, 34, (0.98, 0.78, 0.2), 5)
+        for dx in (-20, 2, 22): c.set_source_rgb(*INK); c.set_line_width(9); c.new_path(); h_ = 34 * math.sqrt(max(0, 1 - (dx / 50) ** 2)) - 3; c.move_to(dx, -h_); c.line_to(dx, h_); c.stroke()
+        poly(c, [(-50, -6), (-68, 0), (-50, 6)], INK, 2); ellipse(c, 46, -6, 22, 22, (0.98, 0.78, 0.2), 4)
+        ellipse(c, 52, -10, 6, 7, INK, 0, stroke=False); c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.arc(52, 0, 8, 0.2, 2.6); c.stroke()
+        for dx in (38, 54): c.new_path(); c.move_to(dx, -26); c.line_to(dx + 8, -44); c.stroke()
+        c.restore()
+    elif kind == "titled_book":      # closed book; label = title, "|" splits lines
+        poly(c, [(-100, 0), (-100, -260), (100, -260), (100, 0)], (0.5, 0.14, 0.16), 7); poly(c, [(100, 0), (100, -260), (120, -248), (120, -8)], (0.95, 0.91, 0.8), 5)
+        c.set_source_rgb(*GOLD); c.set_line_width(5); c.rectangle(-84, -244, 168, 228); c.stroke(); c.rectangle(-78, -260, 0.1, 260)
+        ls = (colr if isinstance(colr, str) else "HISTORY").split("|"); c.new_path()
+        for k, ln in enumerate(ls):
+            c.select_font_face("Bebas Neue"); c.set_font_size(58); tw = c.text_extents(ln).x_advance; c.set_font_size(58 * min(1, 150 / tw)); tw = c.text_extents(ln).x_advance
+            c.set_source_rgb(1, 0.88, 0.45); c.move_to(-tw / 2, -110 - (len(ls) - 1) * 29 + k * 58); c.show_text(ln)
+    elif kind == "crossed_list":     # winners' list with NERO crossed out
+        thing(c, "scroll_open", 0, 0, 1.0); poly(c, [(-118, -20), (118, -20), (118, -212), (-118, -212)], (0.96, 0.88, 0.66), 0.1)
+        c.select_font_face("Bebas Neue"); c.set_font_size(40); c.set_source_rgb(*INK)
+        for k, w_ in enumerate(("WINNERS", "NERO", "NERO", "NERO")):
+            tw = c.text_extents(w_).x_advance; c.set_source_rgb(*INK); c.move_to(-tw / 2, -170 + k * 46); c.show_text(w_)
+            if k: c.set_source_rgb(0.85, 0.1, 0.1); c.set_line_width(8); c.new_path(); c.move_to(-60, -180 + k * 46); c.line_to(60, -188 + k * 46); c.stroke()
+    elif kind == "lion_skin":        # folded-out lion pelt with head
+        blob(c, [(-60, -150), (-160, -130), (-110, -80), (-70, -60), (-120, 10), (-60, -5), (0, 25), (60, -5), (120, 10), (70, -60), (110, -80), (160, -130), (60, -150)], (0.9, 0.69, 0.36), 6, 0.4)
+        c.save(); c.translate(0, -150); headwear(c, 0, 40, 62, "lion_hood", 5); c.restore()
+    elif kind == "hand_five":        # big hand, five fingers spread
+        for (a, L) in ((-1.0, 95), (-0.42, 135), (-0.08, 148), (0.25, 138), (0.6, 115)):
+            for w_, cc_ in ((50, INK), (38, SKINS["fair"])):
+                c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_source_rgb(*cc_); c.set_line_width(w_); c.new_path(); c.move_to(math.sin(a) * 40, -90 - math.cos(a) * 25); c.line_to(math.sin(a) * (40 + L), -90 - math.cos(a) * (25 + L)); c.stroke()
+        poly(c, [(-42, 20), (42, 20), (40, -40), (-40, -40)], SKINS["fair"], 6); ellipse(c, 0, -85, 66, 64, SKINS["fair"], 6)
+        c.set_source_rgb(*SKINS["fair"]); c.new_path(); c.arc(0, -85, 60, 0, 7); c.fill(); c.set_source_rgba(*INK, 0.5); c.set_line_width(5); c.new_path(); c.arc(-10, -60, 42, math.pi * 1.2, math.pi * 1.8); c.stroke()
+    elif kind == "dice":
+        for (dx, dy, r_, n_) in ((-65, 0, -0.15, 5), (60, 8, 0.2, 3)):
+            c.save(); c.translate(dx, dy - 55); c.rotate(r_); poly(c, [(-50, 50), (50, 50), (50, -50), (-50, -50)], (0.97, 0.94, 0.86), 6)
+            for (px, py) in (((-25, -25), (25, 25), (0, 0), (25, -25), (-25, 25)) if n_ == 5 else ((-25, -25), (25, 25), (0, 0))): ellipse(c, px, py, 9, 9, INK, 0, stroke=False)
+            c.restore()
+    elif kind == "leopard":          # sitting leopard, facing front
+        yl = (0.95, 0.76, 0.36)
+        blob(c, [(-105, 0), (-120, -140), (-70, -250), (70, -250), (120, -140), (105, 0)], yl, 6, 0.45)
+        for sx in (-1, 1): ellipse(c, sx * 55, -14, 46, 24, shade(yl, 1.04), 5); ellipse(c, sx * 72, -385, 28, 28, yl, 5)
+        ellipse(c, 0, -315, 96, 88, yl, 6)
+        for (dx, dy) in ((-70, -110), (-40, -170), (30, -130), (68, -180), (0, -80), (60, -70), (-60, -215), (10, -210), (-60, -365), (0, -385), (55, -362), (-80, -310), (80, -310), (-30, -375), (30, -372)): ellipse(c, dx, dy, 13, 11, (0.3, 0.18, 0.08), 0, stroke=False); ellipse(c, dx, dy, 5, 4, (0.8, 0.55, 0.22), 0, stroke=False)
+        for sx in (-1, 1): ellipse(c, sx * 36, -328, 16, 18, (1, 1, 1), 4); ellipse(c, sx * 36, -326, 7, 10, INK, 0, stroke=False)
+        ellipse(c, 0, -280, 42, 30, (0.99, 0.94, 0.82), 4); poly(c, [(-14, -300), (14, -300), (0, -284)], (0.4, 0.18, 0.15), 4); c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.arc(0, -282, 18, 0.3, math.pi - 0.3); c.stroke()
+    elif kind == "purple_cloak":     # imperial cloak dropped on the ground
+        blob(c, [(-190, 0), (-170, -60), (-90, -110), (-20, -80), (50, -130), (130, -80), (195, -40), (185, 5), (0, 15)], (0.5, 0.16, 0.45), 6, 0.45)
+        c.set_source_rgb(*GOLD); c.set_line_width(9); c.new_path(); c.move_to(-185, -8); c.curve_to(-80, 10, 80, 12, 188, -8); c.stroke(); c.set_source_rgba(0.25, 0.05, 0.22, 0.7); c.set_line_width(6)
+        for p_ in (((-90, -105), (-70, -20)), ((-15, -78), (10, -10)), ((55, -125), (70, -25))): c.new_path(); c.move_to(*p_[0]); c.line_to(*p_[1]); c.stroke()
+        ellipse(c, -20, -84, 18, 18, GOLD, 4)
+    elif kind == "baby":             # swaddled crying newborn
+        blob(c, [(-130, -20), (-120, -90), (-20, -110), (100, -90), (150, -50), (100, -8), (-40, 0)], (0.97, 0.95, 0.88), 6, 0.45)
+        c.set_source_rgba(*INK, 0.35); c.set_line_width(5)
+        for k in range(4): c.new_path(); c.move_to(-40 + k * 42, -102 + k * 5); c.line_to(-65 + k * 42, -8); c.stroke()
+        ellipse(c, -95, -70, 52, 50, SKINS["light"], 5); c.set_source_rgb(*INK); c.set_line_width(5)
+        for sx in (-1, 1): c.new_path(); c.arc(-95 + sx * 20, -78, 10, math.pi * 1.1, math.pi * 1.9); c.stroke()
+        ellipse(c, -95, -50, 15, 12 + 4 * math.sin(t * 9), (0.5, 0.1, 0.14), 4); c.new_path(); c.arc(-95, -124, 8, 0.5, 5); c.stroke()
     elif kind == "smoke":
         for k in range(4):
             ph = (t * 0.4 + k * 0.25) % 1
@@ -2960,6 +3301,82 @@ def background(c, W, H, kind="egypt_palace", seed=0, t=0.0):
             x += w
         _column(c, W * 0.5, H * 0.25, H * 0.62, W * 0.06, (0.92, 0.9, 0.85), cap="plain")
         _floor(c, W, H, H * 0.62, (0.68, 0.62, 0.55), "tiles")
+    elif kind in ("arena", "colosseum"):                               # inside the Colosseum: arched tiers, crowd dots, sand
+        _vgrad(c, W, 0, H * 0.3, (0.42, 0.7, 0.95), (0.85, 0.92, 0.95))
+        for row in range(4):
+            y0 = H * (0.12 + row * 0.115); c.set_source_rgb(*shade((0.86, 0.75, 0.58), 1.02 - row * 0.05)); c.rectangle(0, y0, W, H * 0.12); c.fill()
+            c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.move_to(0, y0); c.line_to(W, y0); c.stroke()
+            if row == 0:
+                n = 16
+                for k in range(n):
+                    x = W * (k + 0.5) / n; aw = W / n * 0.28; c.new_path(); c.move_to(x - aw, y0 + H * 0.11); c.line_to(x - aw, y0 + H * 0.05); c.arc(x, y0 + H * 0.05, aw, math.pi, 0); c.line_to(x + aw, y0 + H * 0.11); c.close_path(); fill_stroke(c, (0.3, 0.2, 0.15), 3)
+            else:
+                for k in range(46):
+                    x = W * (k + rnd.uniform(0.2, 0.8)) / 46; yy = y0 + H * rnd.uniform(0.04, 0.085)
+                    c.set_source_rgb(*rnd.choice([(0.95, 0.93, 0.88), (0.7, 0.3, 0.28), (0.4, 0.5, 0.7), (0.85, 0.65, 0.3)])); c.new_path(); c.arc(x, yy + H * 0.022, H * 0.018, math.pi, 0); c.fill()
+                    c.set_source_rgb(*rnd.choice([SKINS["fair"], SKINS["olive"], SKINS["brown"]])); c.new_path(); c.arc(x, yy, H * 0.012, 0, 7); c.fill()
+        poly(c, [(0, H * 0.575), (W, H * 0.575), (W, H * 0.67), (0, H * 0.67)], (0.72, 0.52, 0.36), 6)
+        for k in range(6): _c = W * (0.08 + k * 0.168); poly(c, [(_c - W * 0.03, H * 0.575), (_c + W * 0.03, H * 0.575), (_c + W * 0.03, H * 0.645), (_c, H * 0.66), (_c - W * 0.03, H * 0.645)], (0.7, 0.14, 0.16), 4)
+        _floor(c, W, H, H * 0.67, (0.92, 0.8, 0.58), "sand")
+    elif kind in ("black_room",):                                       # Domitian's funeral dining room: everything black
+        _vgrad(c, W, 0, H * 0.66, (0.07, 0.06, 0.1), (0.13, 0.11, 0.17))
+        for x in (0.1, 0.36, 0.64, 0.9): _column(c, W * x, H * 0.05, H * 0.66, W * 0.06, (0.17, 0.15, 0.22), cap="plain")
+        _floor(c, W, H, H * 0.66, (0.12, 0.1, 0.15), "tiles")
+        for x in (0.23, 0.5, 0.77):
+            g = cairo.RadialGradient(W * x, H * 0.4, 5, W * x, H * 0.4, H * 0.28); g.add_color_stop_rgba(0, 1, 0.75, 0.35, 0.5); g.add_color_stop_rgba(1, 1, 0.7, 0.3, 0); c.set_source(g); c.new_path(); c.arc(W * x, H * 0.4, H * 0.28, 0, 7); c.fill()
+            c.save(); c.translate(W * x, H * 0.43); c.scale(H / 1500, H / 1500); thing(c, "lamp", 0, 0); c.restore()
+    elif kind in ("roman_palace", "triclinium", "roman_banquet"):                        # frescoed imperial room with garden view
+        _vgrad(c, W, 0, H * 0.66, (0.68, 0.18, 0.15), (0.56, 0.13, 0.12))
+        c.set_source_rgb(0.12, 0.1, 0.12); c.rectangle(0, H * 0.52, W, H * 0.14); c.fill(); c.set_source_rgb(*GOLD); c.rectangle(0, H * 0.51, W, H * 0.012); c.fill(); c.rectangle(0, H * 0.1, W, H * 0.012); c.fill()
+        for x in (0.22, 0.78):
+            poly(c, [(W * x - W * 0.085, H * 0.16), (W * x + W * 0.085, H * 0.16), (W * x + W * 0.085, H * 0.46), (W * x - W * 0.085, H * 0.46)], (0.55, 0.75, 0.85), 6)
+            for k in range(5): ellipse(c, W * (x - 0.065 + k * 0.032), H * (0.4 - (k % 2) * 0.03), W * 0.024, H * 0.06, (0.3, 0.52, 0.3), 3)
+            for k in range(6): ellipse(c, W * (x - 0.068 + k * 0.027), H * 0.37 - (k % 3) * H * 0.02, 8, 8, (0.95, 0.65, 0.2), 2)
+        for x in (0.04, 0.4, 0.6, 0.96): _column(c, W * x, H * 0.03, H * 0.66, W * 0.04, (0.94, 0.9, 0.82), cap="plain")
+        _floor(c, W, H, H * 0.66, (0.82, 0.76, 0.66), "tiles")
+        if kind == "roman_banquet":                                      # long low table with food and silver
+            for x in (0.1, 0.5, 0.9): poly(c, [(W * x - 22, H * 0.62), (W * x + 22, H * 0.62), (W * x + 16, H * 0.8), (W * x - 16, H * 0.8)], (0.85, 0.65, 0.25), 5)
+            poly(c, [(W * 0.02, H * 0.6), (W * 0.98, H * 0.6), (W * 0.98, H * 0.635), (W * 0.02, H * 0.635)], (0.6, 0.36, 0.18), 6)
+            for k, kd in enumerate(("plate", "goblet", "bread", "amphora", "plate", "goblet", "figs", "plate")): c.save(); c.translate(W * (0.08 + k * 0.12), H * 0.6); c.scale(H / 1600, H / 1600); thing(c, kd, 0, 0); c.restore()
+    elif kind in ("vault", "cellar"):                                   # underground vaulted room
+        _stone_wall(c, W, 0, H * 0.7, (0.44, 0.4, 0.4), rnd)
+        for k in range(3):
+            x = W * (0.18 + k * 0.32); c.new_path(); c.move_to(x - W * 0.12, H * 0.7); c.line_to(x - W * 0.12, H * 0.35); c.arc(x, H * 0.35, W * 0.12, math.pi, 0); c.line_to(x + W * 0.12, H * 0.7); c.close_path(); fill_stroke(c, (0.2, 0.17, 0.2), 7)
+        _floor(c, W, H, H * 0.7, (0.38, 0.34, 0.34), "tiles")
+    elif kind in ("storm", "stormy_road"):                              # black storm clouds over Roman hills
+        _vgrad(c, W, 0, H * 0.62, (0.14, 0.16, 0.26), (0.36, 0.4, 0.5))
+        for k in range(11): ellipse(c, W * rnd.uniform(0, 1), H * rnd.uniform(0.02, 0.2), W * rnd.uniform(0.09, 0.16), H * rnd.uniform(0.07, 0.12), (0.22 + 0.02 * (k % 3), 0.24 + 0.02 * (k % 3), 0.34), 4)
+        poly(c, [(0, H * 0.55), (W * 0.3, H * 0.45), (W * 0.6, H * 0.53), (W * 0.85, H * 0.44), (W, H * 0.5), (W, H * 0.66), (0, H * 0.66)], (0.24, 0.32, 0.28), 4)
+        for x in (0.07, 0.14, 0.9, 0.97): blob(c, [(W * x - W * 0.018, H * 0.64), (W * x - W * 0.02, H * 0.45), (W * x, H * 0.3), (W * x + W * 0.02, H * 0.45), (W * x + W * 0.018, H * 0.64)], (0.14, 0.26, 0.2), 4)
+        _floor(c, W, H, H * 0.64, (0.42, 0.4, 0.4), "tiles")
+        c.set_source_rgba(0.75, 0.82, 0.95, 0.4); c.set_line_width(3)
+        for _ in range(130): x = rnd.uniform(0, W); y = rnd.uniform(0, H); c.new_path(); c.move_to(x, y); c.line_to(x - 12, y + 42); c.stroke()
+    elif kind in ("praetorian_camp", "camp_gate"):                      # brick wall and gate of the Praetorian camp
+        _vgrad(c, W, 0, H * 0.4, (0.5, 0.72, 0.92), (0.95, 0.88, 0.75))
+        _stone_wall(c, W, H * 0.22, H * 0.67, (0.78, 0.46, 0.32), rnd)
+        for k in range(17): poly(c, [(W * k / 16 - W * 0.02, H * 0.23), (W * k / 16 + W * 0.02, H * 0.23), (W * k / 16 + W * 0.02, H * 0.16), (W * k / 16 - W * 0.02, H * 0.16)], (0.74, 0.43, 0.3), 4)
+        c.new_path(); c.move_to(W * 0.39, H * 0.67); c.line_to(W * 0.39, H * 0.46); c.arc(W * 0.5, H * 0.46, W * 0.11, math.pi, 0); c.line_to(W * 0.61, H * 0.67); c.close_path(); fill_stroke(c, (0.4, 0.26, 0.15), 7)
+        for k in range(5): c.set_source_rgba(*INK, 0.6); c.set_line_width(4); c.new_path(); c.move_to(W * (0.42 + k * 0.04), H * 0.67); c.line_to(W * (0.42 + k * 0.04), H * 0.36); c.stroke()
+        for x in (0.2, 0.8): _banner(c, W * x, H * 0.26, W * 0.08, H * 0.28, (0.66, 0.12, 0.15))
+        _floor(c, W, H, H * 0.67, (0.84, 0.74, 0.58), "sand")
+    elif kind in ("split_garden", "split_palace"):                      # Diocletian's seaside palace and vegetable garden
+        _vgrad(c, W, 0, H * 0.42, (0.4, 0.72, 0.96), (0.88, 0.94, 0.96)); ellipse(c, W * 0.88, H * 0.12, H * 0.07, H * 0.07, (1, 0.93, 0.55), 0, stroke=False)
+        c.set_source_rgb(0.18, 0.5, 0.72); c.rectangle(0, H * 0.42, W, H * 0.17); c.fill()
+        for k in range(16): c.set_source_rgba(1, 1, 1, 0.5); c.set_line_width(4); xx = rnd.uniform(0, W); yy = rnd.uniform(H * 0.44, H * 0.54); c.new_path(); c.move_to(xx, yy); c.line_to(xx + 50, yy); c.stroke()
+        poly(c, [(0, H * 0.6), (W * 0.42, H * 0.6), (W * 0.42, H * 0.2), (0, H * 0.2)], (0.95, 0.9, 0.8), 6); poly(c, [(0, H * 0.2), (W * 0.44, H * 0.2), (W * 0.42, H * 0.15), (0, H * 0.15)], (0.78, 0.4, 0.28), 5)
+        for k in range(5):
+            x = W * (0.045 + k * 0.083); c.new_path(); c.move_to(x - W * 0.026, H * 0.6); c.line_to(x - W * 0.026, H * 0.36); c.arc(x, H * 0.36, W * 0.026, math.pi, 0); c.line_to(x + W * 0.026, H * 0.6); c.close_path(); fill_stroke(c, (0.5, 0.42, 0.38), 4)
+        _floor(c, W, H, H * 0.58, (0.5, 0.36, 0.22), "sand")
+        for row in range(4):
+            yy = H * (0.65 + row * 0.1); c.set_source_rgba(0.3, 0.2, 0.12, 0.5); c.set_line_width(10); c.new_path(); c.move_to(0, yy + 8); c.line_to(W, yy + 8); c.stroke()
+            for k in range(13): c.save(); c.translate(W * (k + 0.5 * (row % 2)) / 12, yy); sc_ = H / 1080 * (0.34 + row * 0.09); c.scale(sc_, sc_); thing(c, "cabbage", 0, 0); c.restore()
+    elif kind in ("split_today", "old_town"):                           # modern old town inside the palace walls
+        _vgrad(c, W, 0, H * 0.4, (0.42, 0.72, 0.96), (0.9, 0.94, 0.96)); _stone_wall(c, W, H * 0.14, H * 0.66, (0.93, 0.87, 0.76), rnd)
+        for k in range(5):
+            x = W * (0.1 + k * 0.2); c.new_path(); c.move_to(x - W * 0.055, H * 0.66); c.line_to(x - W * 0.055, H * 0.4); c.arc(x, H * 0.4, W * 0.055, math.pi, 0); c.line_to(x + W * 0.055, H * 0.66); c.close_path(); fill_stroke(c, [(0.35, 0.5, 0.55), (0.55, 0.35, 0.3)][k % 2], 5)
+            cw = W * 0.07; poly(c, [(x - cw, H * 0.46), (x + cw, H * 0.46), (x + cw * 1.15, H * 0.52), (x - cw * 1.15, H * 0.52)], [(0.85, 0.25, 0.22), (0.2, 0.5, 0.6), (0.95, 0.72, 0.25)][k % 3], 4)
+            for j in (-1, 1): poly(c, [(x + j * W * 0.03 - 22, H * 0.19), (x + j * W * 0.03 + 22, H * 0.19), (x + j * W * 0.03 + 22, H * 0.27), (x + j * W * 0.03 - 22, H * 0.27)], (0.3, 0.45, 0.4), 4)
+        _floor(c, W, H, H * 0.66, (0.88, 0.82, 0.72), "tiles")
     elif kind == "fullery":
         _stone_wall(c, W, 0, H * 0.66, (0.82, 0.72, 0.58), rnd, 150, 60)
         _arch_window(c, W * 0.5, H * 0.08, W * 0.2, H * 0.2, (0.6, 0.78, 0.92))
@@ -3573,4 +3990,34 @@ LOOKS.update({
     "ibn_fadlan": dict(outfit="robe", cloth=(0.3, 0.45, 0.4), cloth2="cream", skin="olive", hair="short", haircol="black", beard="black", head="turban", female=False),
     "viking_servant": dict(outfit="peasant", cloth="grey", cloth2="linen", skin="fair", hair="braids", haircol="brown", female=True),
     "tech_engineer": dict(outfit="victorian", cloth="blue", cloth2="white", skin="light", hair="short", haircol="brown", female=False),
+})
+
+
+# Roman emperors (The Weirdest Habits of Roman Emperors, 16 Dec 2026)
+LOOKS.update({
+    "augustus": dict(outfit="toga", cloth="white", skin="fair", hair="short_curly", haircol="blonde", head="laurel", female=False),
+    "augustus_wrapped": dict(outfit="robe", cloth=(0.55, 0.5, 0.42), skin="fair", hair="short_curly", haircol="blonde", head="laurel", female=False, body="round"),
+    "tiberius": dict(outfit="toga", cloth=(0.88, 0.85, 0.92), skin="light", hair="short", haircol="grey", head="laurel", female=False),
+    "domitian": dict(outfit="robe", cloth=(0.28, 0.2, 0.4), skin="fair", hair="receding", haircol="brown", head="laurel", female=False),
+    "nero": dict(outfit="robe", cloth="purple", skin="light", hair="short_curly", haircol="auburn", head="laurel", beard="auburn", female=False, body="round"),
+    "nero_red": dict(outfit="robe", cloth=(0.8, 0.2, 0.2), skin="light", hair="short_curly", haircol="auburn", head="laurel", beard="auburn", female=False, body="round"),
+    "commodus": dict(outfit="tunic", cloth=(0.95, 0.9, 0.8), cloth2="brown", skin="tan", hair="short_curly", haircol="blonde", head="lion_hood", beard="blonde", female=False, body="broad"),
+    "commodus_gold": dict(outfit="robe", cloth="purple", skin="tan", hair="short_curly", haircol="blonde", head="crown", beard="blonde", female=False, body="broad"),
+    "cassius_dio": dict(outfit="toga", cloth="white", skin="olive", hair="short_curly", haircol="brown", beard="brown", head="laurel", female=False),
+    "suetonius": dict(outfit="toga", cloth="cream", skin="olive", hair="receding", haircol="grey", female=False),
+    "senator_2": dict(outfit="toga", cloth="white", skin="tan", hair="bald", haircol="grey", female=False, body="round"),
+    "senator_3": dict(outfit="toga", cloth="white", skin="olive", hair="short", haircol="black", beard="black", female=False),
+    "elagabalus": dict(outfit="robe", cloth=(0.62, 0.16, 0.5), skin="olive", hair="short_curly", haircol="black", head="crown", jewel="collar", female=False),
+    "praetorian": dict(outfit="soldier", cloth=(0.75, 0.62, 0.35), cloth2="red", skin="fair", hair="short", haircol="brown", head="helmet", female=False),
+    "praetorian_2": dict(outfit="soldier", cloth=(0.68, 0.68, 0.72), cloth2="red", skin="olive", hair="short", haircol="black", head="helmet", beard="black", female=False),
+    "julianus": dict(outfit="toga", cloth=(0.96, 0.88, 0.7), skin="fair", hair="receding", haircol="grey", beard="grey", jewel="pearls", female=False, body="round"),
+    "sulpicianus": dict(outfit="toga", cloth="white", skin="tan", hair="short", haircol="white", beard="white", female=False),
+    "honorius": dict(outfit="royal_robe", cloth="purple", skin="light", hair="bob", haircol="brown", head="crown", jewel="pearls", female=False),
+    "poultry_keeper": dict(outfit="tunic", cloth=(0.55, 0.62, 0.4), cloth2="brown", skin="fair", hair="short", haircol="brown", female=False),
+    "alaric": dict(outfit="tunic", cloth=(0.35, 0.3, 0.25), cloth2="brown", skin="fair", hair="long", haircol="blonde", beard="blonde", head="helmet", female=False, body="broad"),
+    "diocletian": dict(outfit="royal_robe", cloth="purple", skin="tan", hair="short", haircol="grey", beard="grey", head="crown", female=False),
+    "diocletian_gardener": dict(outfit="peasant", cloth=(0.5, 0.58, 0.36), cloth2="brown", skin="tan", hair="short", haircol="grey", beard="grey", female=False),
+    "maximian": dict(outfit="royal_robe", cloth="red", skin="fair", hair="short", haircol="brown", beard="brown", head="laurel", female=False, body="round"),
+    "procopius": dict(outfit="robe", cloth="cream", skin="olive", hair="short", haircol="black", beard="black", female=False),
+    "modern_woman": dict(outfit="gown", cloth="teal", cloth2="white", skin="fair", hair="long", haircol="brown", female=True),
 })

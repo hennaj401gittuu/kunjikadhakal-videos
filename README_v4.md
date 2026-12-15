@@ -82,3 +82,9 @@ Example: example_doodle_short.py (Roman urine tax, approved by the owner on 5 De
 - Long titles: "Disgusting Things <Civilisation> Did Every Day", "The Weirdest Habits of <Famous Person>", "What Life Was REALLY Like in <Place/Era>".
 - Long thumbnail: render a single 1280x720 doodle frame (render_doodle scene drawn at landscape) with the main person
   reacting (disgust/shock) next to the key object, plus 2-4 huge yellow/white words (e.g. "THEY DRANK THIS?").
+
+## Added 16 Dec 2026 (Roman emperors)
+- Looks: augustus, augustus_wrapped, tiberius, domitian, nero, nero_red, commodus (lion skin), commodus_gold, cassius_dio, suetonius, senator_2, senator_3, elagabalus, praetorian, praetorian_2, julianus, sulpicianus, honorius, poultry_keeper, alaric, diocletian, diocletian_gardener, maximian, procopius, modern_woman.
+- Settings: arena, black_room, roman_palace, roman_banquet, vault, storm, praetorian_camp, split_garden, split_today.
+- Things: ostrich, ostrich_head, laurel_sprig, club, wooden_sword, lead_plate, lyre, seal, sealskin, lightning, sandal_left/right, cucumber, cucumber_cart, stylus (label "fly"), name_slab (label), black_feast, ghost_dancer, air_cushion (label "flat"), lion, leopard, lion_skin, spider_web, spoon (label), wax_food, rooster, calendar, elephant, camel, snow_mountain, petals, crowd (label bored/shock/angry), chariot (label "broken"), ten_horses, gladiator_helmet, pouch (label), rome_city (label "fire"), sleeper (label "nero"), bier, bee, titled_book (label "A|B"), crossed_list, hand_five, dice, purple_cloak, baby.
+- thumb.json accepts "fs" (word size, 0.17 default) and "gap" (line spacing, 0.2 default).

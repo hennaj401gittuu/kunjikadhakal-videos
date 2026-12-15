@@ -347,3 +347,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Fake-weight fish money Short (9:16, added 15 Dec 2026, Kandupidi run B)
 - `money/weight_short.py` (+ `ledger_weight.py`): cycle_short.py structure, all text Malayalam. സുകു മീൻകട / രമ സ്റ്റോഴ്സ് market row with boards clear of the characters' heads; new props `fish()` sardine, `heap()`, `crate()`, `weight()` iron weight, `scale_()` tilting hand balance, `table()` stall; `closeup()` scene (weight flips 1 കിലോ -> 800 ഗ്രാം over rays). ANSWER (never shown): ₹400 profit. 50.9 s, -15 LUFS. `python3 weight_short.py stills|render`.
+
+## Reading-in-the-dark story-riddle Short (9:16, added 15 Dec 2026, Kandupidi run C)
+- `money/dark_short.py` (+ `dark_verify.py`): coffee_short.py structure, all text Malayalam. New `hostel()` (Palakkad hostel at night, windows on/off, one window dark from the start), `dark()` power-cut overlay (draw chips/bubbles after it), `corridor()` with Vishnu's door, `room()`, `vishnu_desk()`, open `book()` with page flip, close-up `hand()`, `warden()` (white hair, glasses), `waves()` sound arcs, `wallclock()`, candle/torch/phone/moon `icon()` cards. ANSWER (never shown): Braille book, Vishnu is blind. 54.4 s, -15.1 LUFS, voice ~23 dB over bed.

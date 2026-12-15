@@ -88,3 +88,10 @@ Example: example_doodle_short.py (Roman urine tax, approved by the owner on 5 De
 - Settings: arena, black_room, roman_palace, roman_banquet, vault, storm, praetorian_camp, split_garden, split_today.
 - Things: ostrich, ostrich_head, laurel_sprig, club, wooden_sword, lead_plate, lyre, seal, sealskin, lightning, sandal_left/right, cucumber, cucumber_cart, stylus (label "fly"), name_slab (label), black_feast, ghost_dancer, air_cushion (label "flat"), lion, leopard, lion_skin, spider_web, spoon (label), wax_food, rooster, calendar, elephant, camel, snow_mountain, petals, crowd (label bored/shock/angry), chariot (label "broken"), ten_horses, gladiator_helmet, pouch (label), rome_city (label "fire"), sleeper (label "nero"), bier, bee, titled_book (label "A|B"), crossed_list, hand_five, dice, purple_cloak, baby.
 - thumb.json accepts "fs" (word size, 0.17 default) and "gap" (line spacing, 0.2 default).
+
+## Added 16 Dec 2026 Shorts (Buckland, Edo night soil, Xerxes and the sea)
+- Looks: buckland, archbishop_harcourt, regency_lady, regency_man, edo_farmer, edo_farmer_2, edo_landlord, edo_woman, daimyo, persian_soldier, persian_soldier_2.
+- Settings: hellespont, hellespont_storm, edo_street, edo_farm, modern_bathroom.
+- Things: dining_table (front, y 0.93), royal_heart, heart_box, heart_box_empty, mice_toast, mole_plate, fly_plate, hedgehog_plate, roast_ostrich, crocodile_steak, hyena (label = name tag), dino_skeleton, animal_parade, walnut, koban, koban_pile, yoke_buckets, daikon, daikon_pile, edo_toilet, pee_pot, sake_barrel (label), modern_toilet, crop_rows (label "green"), long_scoop, whip (held), whip_big (insert), shackles, branding_iron, sea_face (label scared/smug/angry; y 0.85+ so captions miss the face), boat_bridge (label "broken"), water_splash (use this for water: "splash" is red wine and looks like blood), gold_bowl, sea_gifts.
+- To show someone holding a small object up: pose "wave" + held + facing 1 (the "offer" hand falls below the captions in close shots).
+- thumb.json vertical covers: "fs" 0.15, "vgap" 0.115, "top" 0.14 give huge words (words now fill up to 90% of the width).

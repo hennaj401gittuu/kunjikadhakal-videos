@@ -27,11 +27,11 @@ words = J.get("words", [])
 fs = H * J.get("fs", 0.17 if not vertical else 0.085)
 for k, wd in enumerate(words[:3]):
     c.select_font_face("Bebas Neue"); c.set_font_size(fs); tw = c.text_extents(wd).x_advance
-    size = fs if tw < W * 0.48 else fs * W * 0.48 / tw
+    lim = W * (0.9 if vertical else 0.48); size = fs if tw < lim else fs * lim / tw
     if vertical and tw > W * 0.9: size = fs * W * 0.9 / tw
     c.set_font_size(size); tw = c.text_extents(wd).x_advance
     x = (W * 0.74 - tw / 2) if not vertical else (W / 2 - tw / 2)
-    y = H * (0.3 + k * J.get("gap", 0.2)) if not vertical else H * (0.12 + k * 0.08)
+    y = H * (0.3 + k * J.get("gap", 0.2)) if not vertical else H * (J.get("top", 0.12) + k * J.get("vgap", 0.08))
     c.move_to(x, y); c.text_path(wd); c.set_source_rgb(0, 0, 0); c.set_line_width(size * 0.14); c.set_line_join(cairo.LINE_JOIN_ROUND); c.stroke_preserve()
     c.set_source_rgb(*((1, 0.86, 0.2) if k == len(words) - 1 else (1, 1, 1))); c.fill()
 sf.write_to_png("thumb.png")

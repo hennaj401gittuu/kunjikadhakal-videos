@@ -208,7 +208,7 @@ def meta():
 
 def render_part(part, nparts):
     fps = 30; nf = int(TOTAL*fps); a = nf*part//nparts; z = nf*(part + 1)//nparts
-    out = f'{OUT}/part{part}.mp4'
+    out = f'{OUT}/{os.environ.get("PFX", "part")}{part}.mp4'
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-',
            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

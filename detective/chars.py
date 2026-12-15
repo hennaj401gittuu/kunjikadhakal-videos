@@ -27,7 +27,7 @@ def outline(ctx, w=3.0, a=0.55):
     ctx.set_source_rgba(0.08, 0.05, 0.05, a); ctx.set_line_width(w); ctx.stroke()
 
 def ellipse(ctx, x, y, rx, ry):
-    ctx.save(); ctx.translate(x, y); ctx.scale(rx, ry); ctx.arc(0, 0, 1, 0, 2*math.pi); ctx.restore()
+    ctx.save(); ctx.translate(x, y); ctx.scale(max(rx, 1e-3), max(ry, 1e-3)); ctx.arc(0, 0, 1, 0, 2*math.pi); ctx.restore()
 
 def rrect(ctx, x, y, w, h, r):
     r = min(r, w/2, h/2)

@@ -441,6 +441,9 @@ def head(ctx, spec, g, pose, t):
         ctx.move_to(-rx*1.05, hc - ry*0.2); ctx.curve_to(-rx*1.2, hc + ry*0.8, -rx*0.9, hc + ry*1.3, -rx*0.7, hc + ry*1.3)
         ctx.line_to(rx*0.7, hc + ry*1.3); ctx.curve_to(rx*0.9, hc + ry*1.3, rx*1.2, hc + ry*0.8, rx*1.05, hc - ry*0.2); ctx.close_path()
         ctx.set_source_rgba(*hexc(hair)); ctx.fill()
+        # neck again IN FRONT of the back hair (15 Dec 2026 fix: the hair covered the throat and looked like a beard)
+        ctx.rectangle(-rx*0.42, hc + ry*0.6, rx*0.84, g['sh'] - hc - ry*0.6); shade(ctx, dk(skin, 0.08), -rx*0.42, rx*0.42); ctx.fill()
+        ctx.rectangle(-rx*0.42, g['chin'] - hh*0.05, rx*0.84, hh*0.12); ctx.set_source_rgba(0, 0, 0, 0.15); ctx.fill()
     if hs == 'bun':
         ctx.arc(-f*rx*0.85, hc - ry*0.35, rx*0.42, 0, 2*math.pi); shade(ctx, hair, -rx, rx, 0.25, 0.2); ctx.fill()
         for k in range(5): ctx.arc(-f*rx*0.85 + (k-2)*rx*0.13, hc - ry*0.75, rx*0.07, 0, 2*math.pi); ctx.set_source_rgba(1, 1, 0.97, 1); ctx.fill()

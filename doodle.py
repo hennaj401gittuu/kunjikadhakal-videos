@@ -5562,3 +5562,377 @@ def _narwhal(c, t, lab):           # smiling narwhal with a spiral tusk
 
 
 EXTRA_THINGS.update({"legs_flat": _legs_flat, "narwhal": _narwhal})
+
+
+# ================================================================== added 18 Dec 2026 Shorts: London smoke kits 1774, Yongle's giraffe 1414, Sweden's bun king 1771
+def _puff(c, x, y, r, a=0.8, cc=(0.86, 0.86, 0.84)):
+    c.set_source_rgba(*cc, a); c.new_path(); c.arc(x, y, r, 0, 7); c.fill()
+    c.set_source_rgba(0.45, 0.45, 0.46, a); c.set_line_width(max(2, r * .12)); c.new_path(); c.arc(x, y, r, 2.6, 5.9); c.stroke()
+
+
+def _clay_pipe(c, t, lab):         # long white clay tobacco pipe with smoke (held in the hand at the stem)
+    c.save(); c.rotate(-0.25)
+    c.set_source_rgb(*INK); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_width(24); c.new_path(); c.move_to(-110, 8); c.line_to(150, 0); c.stroke()
+    c.set_source_rgb(0.96, 0.94, 0.88); c.set_line_width(14); c.new_path(); c.move_to(-110, 8); c.line_to(150, 0); c.stroke()
+    blob(c, [(128, 12), (118, -70), (190, -78), (196, -10), (165, 22)], (0.96, 0.94, 0.88), 6, 0.4); ellipse(c, 154, -74, 35, 11, (0.9, 0.42, 0.12), 5); c.restore()
+    for k in range(4): ph = (t * .5 + k / 4) % 1; _puff(c, 128 + math.sin(ph * 6 + k) * 22, -125 - ph * 170, 18 + ph * 34, .85 * (1 - ph))
+
+
+def _broken_pipe(c, t, lab):
+    for a, b, r in (((-150, -12), (-20, -30), 1), ((15, -8), (110, -22), 0)):
+        _line(c, [a, b], 24); _line(c, [a, b], 14, (0.96, 0.94, 0.88))
+    blob(c, [(92, -8), (90, -90), (162, -92), (160, -22), (130, 2)], (0.96, 0.94, 0.88), 6, 0.4); ellipse(c, 126, -90, 35, 11, (0.35, 0.3, 0.28), 5)
+    for x, y in ((-5, -8), (4, -36), (-12, -50)): poly(c, [(x, y), (x + 12, y - 5), (x + 7, y + 9)], (0.96, 0.94, 0.88), 3)
+
+
+def _smoke_bellows(c, t, lab):     # hand bellows with a glowing tobacco bowl and a leather tube
+    sq = math.sin(t * 5) * 16
+    _line(c, [(105, -110), (165, -105), (190, -50), (150, -10), (60, -5), (-40, -8)], 26); _line(c, [(105, -110), (165, -105), (190, -50), (150, -10), (60, -5), (-40, -8)], 15, (0.62, 0.4, 0.22))
+    poly(c, [(-40, -20), (-40, 4), (-85, 0), (-85, -16)], (0.95, 0.92, 0.82), 5)
+    blob(c, [(60, -110), (-40, -175 - sq), (-165, -160 - sq), (-165, -60 + sq), (-40, -45 + sq)], (0.5, 0.28, 0.17), 6, 0.35)
+    for k in range(3): _line(c, [(-150 + k * 40, -150 - sq * .8), (-150 + k * 40, -70 + sq * .8)], 4, (0.33, 0.18, 0.1))
+    blob(c, [(70, -118), (-40, -195 - sq), (-180, -180 - sq), (-260, -172 - sq), (-260, -150 - sq), (-180, -152 - sq), (-40, -165 - sq)], _WOOD, 6, 0.3)
+    blob(c, [(70, -102), (-40, -25 + sq), (-180, -40 + sq), (-260, -48 + sq), (-260, -70 + sq), (-180, -68 + sq), (-40, -55 + sq)], _WOOD, 6, 0.3)
+    for k in range(5): ellipse(c, -150 + k * 42, -178 - sq + abs(k - 2) * 3, 5, 5, GOLD, 3)
+    poly(c, [(60, -125), (115, -120), (115, -98), (60, -93)], GOLD, 5); poly(c, [(72, -125), (108, -125), (116, -185), (64, -185)], (0.78, 0.55, 0.2), 6); ellipse(c, 90, -186, 27, 9, (0.95, 0.4, 0.1), 5)
+    for k in range(4): ph = (t * .6 + k / 4) % 1; _puff(c, 90 + math.sin(ph * 6 + k) * 18, -205 - ph * 110, 12 + ph * 26, .8 * (1 - ph))
+
+
+def _patient(c, t, lab):           # soaked person flat on a plank table under a blanket, head on the left. label: out | smoke | warm | wife | wife_awake
+    lab = lab or "out"; wife = lab.startswith("wife"); awake = lab == "wife_awake"; up = -8 * abs(math.sin(t * 6)) if awake else 0
+    for x in (-190, 190): poly(c, [(x - 14, -70), (x + 14, -70), (x + 18, 0), (x - 18, 0)], _DWOOD, 6)
+    poly(c, [(-250, -92), (250, -92), (250, -66), (-250, -66)], _WOOD, 6)
+    for x in (-210, -150): ph = (t * .9 + x) % 1; ellipse(c, x, -60 + ph * 60, 6, 9, (0.55, 0.8, 0.95), 3)
+    sk = (0.97, 0.8, 0.69) if awake else (0.74, 0.83, 0.86); hc = (0.45, 0.22, 0.12) if wife else (0.33, 0.22, 0.13)
+    c.save(); c.translate(0, up)
+    if wife: blob(c, [(-225, -150), (-250, -120), (-262, -60), (-240, -20), (-222, -60), (-205, -25), (-195, -80), (-170, -110)], hc, 5, 0.5)
+    ellipse(c, -175, -138, 54, 50, sk, 6); blob(c, [(-228, -130), (-232, -175), (-190, -200), (-140, -192), (-150, -175), (-195, -168), (-212, -140)], hc, 5, 0.5)
+    c.set_source_rgb(*INK); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_width(5)
+    if awake:
+        for x in (-182, -152): ellipse(c, x, -150, 12, 14, (1, 1, 1), 4); ellipse(c, x, -152, 5, 6, INK, 0, stroke=False)
+        ellipse(c, -160, -118, 12, 14, (0.45, 0.1, 0.1), 5)
+    else:
+        for x in (-184, -152): c.new_path(); c.arc(x, -150, 10, 0.2, 2.94); c.stroke()
+        c.new_path(); c.move_to(-178, -116); c.curve_to(-170, -123, -160, -109, -150, -117); c.stroke()
+    blob(c, [(-128, -96), (-120, -165), (-40, -188), (40, -208), (90, -205), (130, -150), (215, -138), (245, -98), (60, -94)], (0.72, 0.3, 0.25) if not wife else (0.36, 0.5, 0.62), 7, 0.45)
+    c.restore(); cc = (0.5, 0.18, 0.16) if not wife else (0.24, 0.35, 0.45)
+    for x in (-70, 0, 150): _line(c, [(x, -105), (x + 8, -150)], 4, cc)
+    if lab in ("smoke", "warm", "wife_awake"):
+        if lab != "wife_awake":
+            _line(c, [(290, -60), (200, -35), (170, -105), (128, -135)], 24); _line(c, [(290, -60), (200, -35), (170, -105), (128, -135)], 14, (0.62, 0.4, 0.22))
+        if lab == "warm":
+            for k in range(3):
+                c.set_source_rgba(0.95, 0.45, 0.12, 0.9); c.set_line_width(9); c.new_path(); c.move_to(-40 + k * 60, -215); c.curve_to(-65 + k * 60, -245, -15 + k * 60, -265, -40 + k * 60, -300 + math.sin(t * 4 + k) * 8); c.stroke()
+        for k in range(5):
+            ph = (t * .7 + k / 5) % 1
+            if lab == "smoke": _puff(c, 95 + ph * 130 + k * 4, -205 - ph * 120, 16 + ph * 36, .9 * (1 - ph))
+            _puff(c, -235 - ph * 45, -150 - ph * 60, 9 + ph * 20, .9 * (1 - ph))
+    if lab == "smoke":
+        c.save(); c.translate(330, -20); c.scale(-.6, .6); c.restore()
+
+
+def _rescue_kit(c, t, lab):        # open wooden kit: bellows, tubes, nozzles, tobacco; lid painted with the Society's purpose
+    poly(c, [(-170, -150), (170, -150), (150, -290), (-150, -290)], _WOOD, 7); poly(c, [(-145, -163), (145, -163), (130, -277), (-130, -277)], (0.95, 0.9, 0.76), 5)
+    _txt(c, "FOR THE", 0, -240, 34); _txt(c, "DROWNED", 0, -185, 60, _RED, maxw=240)
+    poly(c, [(-185, -150), (185, -150), (185, 0), (-185, 0)], _WOOD, 8); poly(c, [(-165, -132), (165, -132), (165, -18), (-165, -18)], (0.45, 0.14, 0.16), 5)
+    c.save(); c.translate(-48, -22); c.scale(.46, .46); thing(c, "smoke_bellows", 0, 0, 1, 0); c.restore()
+    for k in range(3): y = -110 + k * 30; _line(c, [(60, y), (140, y)], 16); _line(c, [(60, y), (140, y)], 9, (0.95, 0.92, 0.82)); ellipse(c, 146, y, 8, 11, (0.95, 0.92, 0.82), 4)
+    poly(c, [(-185, -18), (185, -18), (185, 4), (-185, 4)], shade(_WOOD, .8), 6); ellipse(c, 0, -8, 12, 12, GOLD, 4)
+
+
+def _kiss_sign(c, t, lab):         # two heads, mouth to mouth, crossed out
+    ellipse(c, 0, -170, 165, 165, (0.97, 0.95, 0.9), 8)
+    for s in (-1, 1):
+        ellipse(c, s * 68, -165, 60, 66, (0.96, 0.8, 0.68), 6); blob(c, [(s * 30, -215), (s * 70, -245), (s * 125, -215), (s * 132, -160), (s * 108, -190)], (0.35, 0.22, 0.12) if s < 0 else (0.62, 0.4, 0.18), 5, .5)
+        ellipse(c, s * 9, -148, 11, 13, (0.85, 0.4, 0.4), 4); _line(c, [(s * 45, -178), (s * 62, -178)], 6)
+    c.set_source_rgb(0.85, 0.12, 0.12); c.set_line_width(22); c.new_path(); c.arc(0, -170, 160, 0, 7); c.stroke(); c.new_path(); c.move_to(-112, -282); c.line_to(112, -58); c.stroke()
+
+
+def _nicotine(c, t, lab):          # tobacco leaves behind a green poison bottle with a skull label
+    for a in (-.75, -.35, .35, .75):
+        c.save(); c.translate(0, -30); c.rotate(a); blob(c, [(0, 0), (-55, -120), (-35, -240), (0, -300), (35, -240), (55, -120)], (0.52, 0.5, 0.2) if abs(a) > .5 else (0.45, 0.55, 0.22), 6, .5); _line(c, [(0, -10), (0, -275)], 5, (0.3, 0.33, 0.12)); c.restore()
+    poly(c, [(-28, -275), (28, -275), (28, -215), (-28, -215)], (0.5, 0.8, 0.45), 6); poly(c, [(-34, -300), (34, -300), (30, -268), (-30, -268)], (0.6, 0.42, 0.25), 6)
+    blob(c, [(-30, -220), (-95, -170), (-98, -10), (0, 0), (98, -10), (95, -170), (30, -220)], (0.45, 0.78, 0.4), 8, .35); poly(c, [(-74, -158), (74, -158), (74, -24), (-74, -24)], (0.97, 0.94, 0.84), 5)
+    ellipse(c, 0, -112, 36, 33, (1, 1, 1), 5); poly(c, [(-18, -88), (18, -88), (15, -66), (-15, -66)], (1, 1, 1), 5)
+    for s in (-1, 1): ellipse(c, s * 14, -112, 9, 10, INK, 0, stroke=False)
+    _txt(c, "POISON", 0, -32, 34, _RED)
+    for k in range(3): ph = (t * .6 + k / 3) % 1; _puff(c, math.sin(k * 2 + ph * 5) * 16, -310 - ph * 80, 8 + 16 * ph, .7 * (1 - ph), (0.7, 0.9, 0.5))
+
+
+def _life_ring(c, t, lab):
+    c.set_line_cap(cairo.LINE_CAP_BUTT)
+    for w, cc in ((66, INK), (54, (0.97, 0.97, 0.95))): c.set_source_rgb(*cc); c.set_line_width(w); c.new_path(); c.arc(0, -110, 88, 0, 7); c.stroke()
+    for k in range(4): a = k * math.pi / 2 + .5; c.set_source_rgb(0.88, 0.2, 0.15); c.set_line_width(54); c.new_path(); c.arc(0, -110, 88, a, a + .6); c.stroke()
+
+
+def _bg_thames_1700s(c, W, H, rnd, t):     # Georgian Thames: St Paul's dome, brick houses, sailing boats, wooden jetty in front
+    u = H / 1920 if H > W else H / 1080; _vgrad(c, W, 0, H * .46, (0.5, 0.7, 0.86), (0.95, 0.9, 0.78))
+    for k in range(4):
+        x, y = rnd.uniform(0, W), rnd.uniform(H * .05, H * .2)
+        for j in range(3): ellipse(c, x + j * 45 * u, y - (j % 2) * 18 * u, 55 * u, 30 * u, (1, 0.99, 0.96), 0, stroke=False)
+    S = (0.82, 0.79, 0.74); x = W * .5; b = H * .42
+    poly(c, [(x - 170 * u, b), (x - 170 * u, b - 130 * u), (x + 170 * u, b - 130 * u), (x + 170 * u, b)], S, 5); poly(c, [(x - 95 * u, b - 130 * u), (x - 95 * u, b - 215 * u), (x + 95 * u, b - 215 * u), (x + 95 * u, b - 130 * u)], S, 5)
+    for k in range(6): _line(c, [(x + (k - 2.5) * 32 * u, b - 138 * u), (x + (k - 2.5) * 32 * u, b - 208 * u)], 5 * u, (0.6, 0.57, 0.53))
+    blob(c, [(x - 108 * u, b - 212 * u), (x - 88 * u, b - 300 * u), (x, b - 345 * u), (x + 88 * u, b - 300 * u), (x + 108 * u, b - 212 * u)], (0.55, 0.62, 0.66), 5, .5); poly(c, [(x - 18 * u, b - 340 * u), (x + 18 * u, b - 340 * u), (x + 12 * u, b - 400 * u), (x - 12 * u, b - 400 * u)], S, 4); _line(c, [(x, b - 400 * u), (x, b - 445 * u)], 6 * u, GOLD); _line(c, [(x - 12 * u, b - 428 * u), (x + 12 * u, b - 428 * u)], 6 * u, GOLD)
+    x = -30 * u
+    while x < W:
+        bw = rnd.uniform(90, 140) * u; bh = rnd.uniform(110, 200) * u
+        if not (W * .34 < x + bw / 2 < W * .66): pass
+        else: bh = rnd.uniform(55, 80) * u
+        poly(c, [(x, H * .455), (x, H * .455 - bh), (x + bw / 2, H * .455 - bh - 45 * u), (x + bw, H * .455 - bh), (x + bw, H * .455)], rnd.choice([(0.68, 0.4, 0.31), (0.76, 0.55, 0.42), (0.6, 0.36, 0.3)]), 4)
+        for wy in range(int(bh // (60 * u))):
+            for wx in (.25, .62): poly(c, [(x + bw * wx, H * .455 - bh + (14 + wy * 58) * u), (x + bw * (wx + .18), H * .455 - bh + (14 + wy * 58) * u), (x + bw * (wx + .18), H * .455 - bh + (48 + wy * 58) * u), (x + bw * wx, H * .455 - bh + (48 + wy * 58) * u)], (0.88, 0.92, 0.9), 3)
+        x += bw
+    _vgrad(c, W, H * .455, H, (0.36, 0.56, 0.62), (0.2, 0.38, 0.46))
+    for k in range(34): x = rnd.uniform(0, W); y = rnd.uniform(H * .47, H * .74); c.set_source_rgba(1, 1, 1, .4); c.set_line_width(5 * u); c.new_path(); c.move_to(x, y); c.curve_to(x + 25 * u, y - 12 * u, x + 50 * u, y - 12 * u, x + 75 * u, y); c.stroke()
+    for x, y, s in ((.14, .53, .8), (.86, .55, .95)):
+        x *= W; y *= H; s *= u; _line(c, [(x, y), (x, y - 220 * s)], 9 * s); poly(c, [(x + 8 * s, y - 210 * s), (x + 110 * s, y - 50 * s), (x + 8 * s, y - 40 * s)], (0.95, 0.9, 0.78), 5); poly(c, [(x - 8 * s, y - 180 * s), (x - 70 * s, y - 45 * s), (x - 8 * s, y - 40 * s)], (0.85, 0.5, 0.35), 5); poly(c, [(x - 100 * s, y - 32 * s), (x + 115 * s, y - 32 * s), (x + 85 * s, y + 18 * s), (x - 75 * s, y + 18 * s)], _DWOOD, 5)
+    _floor(c, W, H, H * .74, (0.58, 0.42, 0.27), "planks")
+    for x in (.04, .96): poly(c, [(W * x - 28 * u, H * .8), (W * x + 28 * u, H * .8), (W * x + 28 * u, H * .67), (W * x - 28 * u, H * .67)], _DWOOD, 6)
+
+
+EXTRA_THINGS.update({"clay_pipe": _clay_pipe, "broken_pipe": _broken_pipe, "smoke_bellows": _smoke_bellows, "patient": _patient, "rescue_kit": _rescue_kit, "kiss_sign": _kiss_sign, "nicotine": _nicotine, "life_ring": _life_ring})
+EXTRA_BGS.update({"thames_1700s": _bg_thames_1700s})
+LOOKS.update({
+    "georgian_doctor": dict(outfit="victorian", cloth="black", cloth2="white", skin="light", hair="short", haircol="white", head="wig_white", female=False),
+    "hawes": dict(outfit="victorian", cloth=(0.5, 0.33, 0.22), cloth2="cream", skin="light", hair="short", haircol="white", head="wig_white", female=False, body="round"),
+    "cogan": dict(outfit="victorian", cloth=(0.22, 0.4, 0.36), cloth2="white", skin="fair", hair="short", haircol="white", head="wig_white", female=False),
+    "hunter": dict(outfit="victorian", cloth="maroon", cloth2="white", skin="light", hair="short", haircol="white", head="wig_white", female=False),
+    "husband_1746": dict(outfit="peasant", cloth=(0.45, 0.5, 0.35), cloth2="brown", skin="fair", hair="short", haircol="brown", female=False),
+    "sailor_1746": dict(outfit="tunic", cloth="navy", cloth2="cream", skin="tan", hair="long", haircol="black", head="bandana", beard="black", female=False),
+    "lifeguard": dict(outfit="tunic", cloth=(0.9, 0.2, 0.16), cloth2=(0.95, 0.8, 0.2), skin="tan", hair="short", haircol="blonde", female=False),
+})
+
+
+# ---- Yongle's giraffe (Ming China)
+_GIR, _GSP = (0.95, 0.78, 0.45), (0.62, 0.36, 0.17)
+def _giraffe(c, t, lab):           # smiling giraffe, about 520 tall; label "scales" = spots drawn as fish scales
+    sw = math.sin(t * 1.6) * 6
+    c.save(); c.translate(-30, 0)
+    for x in (60, 120): poly(c, [(x - 13, -190), (x + 13, -190), (x + 10, -8), (x - 10, -8)], shade(_GIR, .85), 6); poly(c, [(x - 13, -18), (x + 13, -18), (x + 15, 0), (x - 15, 0)], _DWOOD, 5)
+    _line(c, [(140, -235), (168, -190 + sw), (162, -140 + sw)], 9, INK); blob(c, [(150, -145 + sw), (172, -145 + sw), (176, -105 + sw), (160, -92 + sw), (148, -108 + sw)], _DWOOD, 4)
+    blob(c, [(-85, -185), (-75, -290), (40, -275), (135, -240), (145, -180), (60, -160), (-40, -158)], _GIR, 7, .5)
+    blob(c, [(-88, -205), (-118, -340), (-128, -452), (-72, -462), (-52, -350), (-10, -262)], _GIR, 7, .4)
+    for k in range(8): x, y = -70 + k * 5.5, -452 + k * 25; poly(c, [(x - 4, y), (x + 17, y + 6), (x + 3, y + 24)], (0.5, 0.27, 0.13), 4)
+    for x in (-60, 10): poly(c, [(x - 14, -190), (x + 14, -190), (x + 11, -8), (x - 11, -8)], _GIR, 6); poly(c, [(x - 14, -18), (x + 14, -18), (x + 16, 0), (x - 16, 0)], _DWOOD, 5)
+    if lab == "scales":
+        for r, (y, x0, x1) in enumerate(((-262, -60, 40), (-236, -70, 110), (-210, -62, 118), (-184, -56, 112), (-300, -88, -52), (-330, -98, -62), (-360, -105, -70), (-390, -110, -76), (-420, -112, -80))):
+            x = x0 + (r % 2) * 10
+            while x < x1: c.set_source_rgb(0.2, 0.5, 0.42); c.set_line_width(6); c.new_path(); c.arc(x, y, 13, 0, math.pi); c.stroke(); x += 25
+    else:
+        for x, y, r in ((-45, -245, 20), (5, -235, 22), (55, -235, 20), (100, -215, 17), (-25, -195, 17), (30, -190, 19), (82, -182, 15), (-70, -290, 14), (-84, -325, 14), (-92, -360, 13), (-98, -395, 12), (-70, -345, 10), (-60, -265, 12)): blob(c, [(x - r, y - r * .4), (x - r * .2, y - r * .8), (x + r, y - r * .5), (x + r * .8, y + r * .6), (x - r * .3, y + r * .8)], _GSP, 0.1, .3)
+    for x, y in ((-118, -500), (-84, -504)): _line(c, [(x, y + 25), (x - 3, y - 14)], 14); _line(c, [(x, y + 25), (x - 3, y - 14)], 7, _GIR); ellipse(c, x - 3, y - 18, 10, 9, _DWOOD, 4)
+    blob(c, [(-62, -478), (-28, -498), (-20, -482), (-50, -460)], _GIR, 5, .5)
+    blob(c, [(-58, -455), (-70, -495), (-125, -498), (-160, -465), (-200, -440), (-204, -412), (-165, -402), (-100, -420)], _GIR, 7, .5); blob(c, [(-170, -455), (-203, -438), (-206, -412), (-168, -403), (-152, -425)], (0.98, 0.88, 0.68), 4, .5)
+    ellipse(c, -118, -468, 15, 17, (1, 1, 1), 4); ellipse(c, -122, -466, 7, 9, INK, 0, stroke=False); ellipse(c, -192, -432, 4, 5, INK, 0, stroke=False)
+    c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(-195, -418); c.curve_to(-180, -408, -165, -412, -155, -424); c.stroke(); c.restore()
+
+
+def _qilin(c, t, lab):             # green-scaled Chinese unicorn with a golden mane and one horn; label "dream" = thought cloud, "labels" = name tags
+    if lab == "dream":
+        for x, y, r in ((-130, -120, 80), (-60, -210, 95), (60, -215, 95), (135, -130, 82), (50, -60, 85), (-60, -55, 80)): ellipse(c, x, y, r, r * .85, (1, 1, 1), 7)
+        ellipse(c, 0, -130, 160, 110, (1, 1, 1), 0, stroke=False); ellipse(c, 170, -15, 24, 20, (1, 1, 1), 5); ellipse(c, 205, 25, 14, 12, (1, 1, 1), 5); c.save(); c.translate(5, -45); c.scale(.72, .72)
+    G = (0.3, 0.62, 0.5); Y = (0.96, 0.7, 0.2)
+    for x in (50, 95): poly(c, [(x - 12, -100), (x + 12, -100), (x + 10, 0), (x - 10, 0)], shade(G, .8), 5); poly(c, [(x - 13, -16), (x + 13, -16), (x + 15, 0), (x - 15, 0)], _DWOOD, 4)
+    blob(c, [(100, -165), (150, -215), (190, -195), (175, -150), (205, -120), (160, -95), (135, -125), (105, -130)], Y, 6, .6)
+    blob(c, [(-75, -110), (-70, -175), (20, -180), (105, -170), (115, -110), (40, -82), (-40, -82)], G, 7, .5)
+    for r in range(3):
+        for k in range(7): c.set_source_rgb(0.16, 0.42, 0.34); c.set_line_width(4); c.new_path(); c.arc(-55 + k * 25 + (r % 2) * 12, -160 + r * 24, 11, 0, math.pi); c.stroke()
+    blob(c, [(-30, -175), (-35, -250), (-75, -280), (-115, -190), (-70, -135)], Y, 6, .6)
+    for x in (-55, -8): poly(c, [(x - 12, -100), (x + 12, -100), (x + 10, 0), (x - 10, 0)], G, 5); poly(c, [(x - 13, -16), (x + 13, -16), (x + 15, 0), (x - 15, 0)], _DWOOD, 4)
+    blob(c, [(-65, -195), (-65, -255), (-110, -268), (-150, -235), (-180, -205), (-160, -178), (-100, -180)], G, 7, .5); poly(c, [(-124, -258), (-88, -262), (-128, -355)], (0.98, 0.93, 0.76), 5)
+    for k in range(3): _line(c, [(-119 - k * 2, -276 - k * 17), (-101 - k * 6, -282 - k * 17)], 4, (0.8, 0.6, 0.25))
+    ellipse(c, -118, -226, 12, 14, (1, 1, 1), 4); ellipse(c, -121, -225, 5, 7, INK, 0, stroke=False); ellipse(c, -168, -203, 4, 4, INK, 0, stroke=False); c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.arc(-145, -200, 18, .4, 1.9); c.stroke()
+    _line(c, [(-160, -180), (-172, -150 + math.sin(t * 3) * 6), (-160, -130)], 6, Y)
+    if lab == "dream": c.restore()
+    if lab == "labels":
+        for s, x, y, a, b in (("HORN", -30, -335, -97, -335), ("DEER BODY", 30, -225, 30, -180), ("OX TAIL", 140, -268, 160, -205), ("HORSE HOOVES", -128, -78, -72, -14)):
+            _line(c, [(a if s == "HORN" else x, b if s == "HORN" else y), (a - 20 if s == "HORN" else a, b)], 5); c.select_font_face("Bebas Neue"); c.set_font_size(34); w = c.text_extents(s).x_advance / 2 + 9
+            poly(c, [(x - w, y - 20), (x + w, y - 20), (x + w, y + 19), (x - w, y + 19)], (0.98, 0.93, 0.78), 4); _txt(c, s, x, y + 12, 34, _RED)
+
+
+def _giraffe_ship(c, t, lab):      # treasure junk with a giraffe's neck sticking out above the rail
+    c.save(); c.translate(20, -60); c.scale(.62, .62); _giraffe(c, t, None); c.restore()
+    for x, h, w in ((-150, 270, 80), (130, 320, 95)):
+        poly(c, [(x - 7, -60), (x + 7, -60), (x + 7, -h - 20), (x - 7, -h - 20)], _DWOOD, 5); poly(c, [(x - w * .55, -h), (x + w * .5, -h + 12), (x + w * .75, -125), (x - w * .75, -125)], (0.8, 0.25, 0.18), 6)
+        for k in range(1, 4): y = -h + k * (h - 125) / 4; _line(c, [(x - w * .6, y), (x + w * .62, y + 6)], 5, (0.45, 0.1, 0.1))
+    blob(c, [(-250, -150), (-190, -100), (150, -100), (225, -165), (250, -160), (200, 0), (-190, 0)], _WOOD, 8, .25); poly(c, [(-205, -78), (205, -78), (200, -58), (-203, -58)], (0.78, 0.2, 0.16), 5)
+    for k in range(5): ellipse(c, -130 + k * 65, -32, 11, 11, GOLD, 4)
+    for k in range(5): x = -260 + k * 120; c.set_source_rgba(1, 1, 1, .85); c.set_line_width(10); c.new_path(); c.arc(x + math.sin(t * 2) * 10, 22, 42, 3.5, 5.9); c.stroke()
+
+
+def _giraffe_scroll(c, t, lab):    # hanging silk painting of the giraffe with scale-like spots
+    poly(c, [(-130, -440), (130, -440), (130, 0), (-130, 0)], (0.72, 0.58, 0.36), 7); poly(c, [(-108, -400), (108, -400), (108, -40), (-108, -40)], (0.97, 0.92, 0.78), 5)
+    for y in (-445, 0): poly(c, [(-155, y - 12), (155, y - 12), (155, y + 12), (-155, y + 12)], _DWOOD, 6)
+    c.save(); c.translate(22, -55); c.scale(.62, .62); _giraffe(c, 0, "scales"); c.restore()
+    for k in range(5): _line(c, [(78, -382 + k * 17), (92, -384 + k * 17)], 5)
+    _line(c, [(85, -386), (85, -312)], 4)
+    poly(c, [(72, -295), (98, -295), (98, -270), (72, -270)], _RED, 3)
+
+
+def _zebra(c, t, lab):
+    W_ = (0.97, 0.96, 0.93)
+    for x in (45, 90): poly(c, [(x - 13, -110), (x + 13, -110), (x + 10, 0), (x - 10, 0)], shade(W_, .85), 5)
+    _line(c, [(115, -165), (140, -120)], 10); ellipse(c, 142, -108, 9, 16, INK, 3)
+    blob(c, [(-80, -120), (-75, -185), (20, -185), (110, -180), (120, -115), (40, -88), (-40, -88)], W_, 7, .5); blob(c, [(-85, -140), (-125, -240), (-80, -275), (-25, -180)], W_, 7, .4)
+    for x in (-55, -12): poly(c, [(x - 13, -110), (x + 13, -110), (x + 10, 0), (x - 10, 0)], W_, 5)
+    for k in range(6): x = -45 + k * 28; _line(c, [(x, -180), (x + 9, -145), (x + 2, -108)], 9)
+    for k in range(3): _line(c, [(-100 + k * 12, -225 + k * 24), (-62 + k * 12, -232 + k * 24)], 8)
+    for x in (-55, -12, 45, 90):
+        for y in (-78, -55, -32): _line(c, [(x - 8, y), (x + 8, y)], 6)
+        poly(c, [(x - 12, -14), (x + 12, -14), (x + 14, 0), (x - 14, 0)], INK, 4)
+    blob(c, [(-70, -285), (-95, -310), (-105, -280), (-35, -195), (-25, -215)], INK, 4, .3); blob(c, [(-75, -262), (-90, -290), (-130, -290), (-175, -245), (-182, -215), (-150, -205), (-105, -222)], W_, 7, .5); blob(c, [(-158, -252), (-180, -232), (-182, -212), (-152, -206), (-140, -228)], (0.3, 0.28, 0.3), 4, .5)
+    ellipse(c, -118, -258, 10, 12, (1, 1, 1), 4); ellipse(c, -120, -257, 5, 6, INK, 0, stroke=False); poly(c, [(-98, -285), (-85, -320), (-72, -280)], W_, 5)
+
+
+def _ink_brush(c, t, lab): _line(c, [(-10, 60), (25, -110)], 18); _line(c, [(-10, 60), (25, -110)], 10, (0.75, 0.55, 0.3)); blob(c, [(14, -105), (38, -100), (46, -145), (40, -175), (20, -140)], INK, 4, .5)
+
+
+def _bg_zoo(c, W, H, rnd, t):      # sunny modern zoo: fence, trees, city far away
+    background(c, W, H, "field", 4); _vgrad(c, W, 0, H * .4, (0.45, 0.75, 0.95), (0.9, 0.95, 0.95))
+    for k in range(7): x = W * k / 6; h = rnd.uniform(.06, .15) * H; poly(c, [(x - W * .06, H * .42), (x - W * .06, H * .42 - h), (x + W * .06, H * .42 - h), (x + W * .06, H * .42)], (0.75, 0.82, 0.88), 3)
+    for x in (.02, .35, .7, .98): ellipse(c, W * x, H * .4, W * .15, H * .07, (0.36, 0.6, 0.32), 5)
+    _floor(c, W, H, H * .47, (0.6, 0.76, 0.42), "sand")
+    for y in (.6, .65): poly(c, [(0, H * y), (W, H * y), (W, H * y + H * .012), (0, H * y + H * .012)], (0.8, 0.62, 0.4), 5)
+    for k in range(6): x = W * (k + .5) / 6; poly(c, [(x - 16, H * .7), (x + 16, H * .7), (x + 16, H * .57), (x - 16, H * .57)], (0.72, 0.54, 0.34), 5)
+
+
+# ---- Sweden's bun king 1771
+_BUN = (0.86, 0.58, 0.28)
+def _semla(c, t, lab):             # cream bun with a sugared lid. label: suspect (mugshot board) | milk (in a bowl) | scared | happy
+    if lab == "suspect":
+        poly(c, [(-185, -330), (185, -330), (185, 10), (-185, 10)], (0.82, 0.82, 0.8), 6)
+        for k in range(6): _line(c, [(-182, -285 + k * 52), (182, -285 + k * 52)], 3, (0.55, 0.55, 0.55))
+        poly(c, [(-105, -62), (105, -62), (105, 0), (-105, 0)], INK, 5); _txt(c, "SUSPECT NO. 1", 0, -18, 42, (1, 1, 1), maxw=190); c.save(); c.translate(0, -58)
+    if lab == "milk":
+        c.save(); c.translate(0, -70)
+    blob(c, [(-112, -70), (-100, -18), (0, -4), (100, -18), (112, -70), (0, -92)], _BUN, 7, .5)
+    for k in range(6): ellipse(c, -92 + k * 37, -92 - (k % 2) * 8, 27, 24, (1, 0.98, 0.93), 5)
+    poly(c, [(-95, -100), (95, -100), (90, -82), (-90, -82)], (1, 0.98, 0.93), 0.1)
+    blob(c, [(-88, -108), (-62, -168), (0, -192), (62, -168), (88, -108), (0, -98)], shade(_BUN, .93), 7, .5); c.set_source_rgba(1, 1, 1, .9)
+    for k in range(16): c.new_path(); c.arc(-60 + (k * 37) % 122, -160 + abs(-60 + (k * 37) % 122) * .35 + (k * 13) % 34, 4.5, 0, 7); c.fill()
+    if lab in ("suspect", "scared", "happy"):
+        for x in (-30, 30): ellipse(c, x, -52, 13, 15, (1, 1, 1), 4); ellipse(c, x + 2, -50, 6, 7, INK, 0, stroke=False)
+        c.set_source_rgb(*INK); c.set_line_width(5); c.set_line_cap(cairo.LINE_CAP_ROUND); c.new_path()
+        if lab == "happy": c.arc(0, -42, 17, .3, 2.84)
+        else: c.arc(0, -14, 13, 3.5, 5.9)
+        c.stroke()
+        if lab == "scared": ellipse(c, 78, -58, 7, 11, (0.55, 0.8, 0.95), 3)
+    if lab == "suspect": c.restore()
+    if lab == "milk":
+        c.restore(); ellipse(c, 0, -88, 178, 24, (0.99, 0.98, 0.95), 6); c.save(); c.rectangle(-112, -200, 224, 108); c.clip(); c.translate(0, -70); blob(c, [(-112, -70), (-100, -18), (0, -4), (100, -18), (112, -70), (0, -92)], _BUN, 7, .5); c.restore()
+        c.new_path(); c.move_to(-180, -88); c.curve_to(-165, 25, 165, 25, 180, -88); c.curve_to(120, -58, -120, -58, -180, -88); c.close_path(); fill_stroke(c, (0.93, 0.95, 0.98), 7)
+        for k in range(5): ellipse(c, -100 + k * 50, -36 + abs(k - 2) * -5, 9, 9, (0.25, 0.4, 0.7), 0, stroke=False)
+        for k in range(3):
+            x = -130 + k * 130; c.set_source_rgba(1, 1, 1, .75); c.set_line_width(8); c.new_path(); c.move_to(x, -270); c.curve_to(x - 22, -300, x + 22, -320 + math.sin(t * 3 + k) * 8, x, -355); c.stroke()
+
+
+def _semla_held(c, t, lab): c.save(); c.translate(0, 45); c.scale(.75, .75); _semla(c, t, None); c.restore()
+
+
+def _semla_many(c, rows):
+    for x, y in rows: c.save(); c.translate(x, y); c.scale(.42, .42); _semla(c, 0, None); c.restore()
+
+
+def _semla_pile(c, t, lab): _semla_many(c, [(-150 + k * 100, -2) for k in range(4)] + [(-100 + k * 100, -68) for k in range(3)] + [(-50 + k * 100, -134) for k in range(2)] + [(0, -200)])
+
+
+def _semla_tower(c, t, lab):       # exactly fourteen buns
+    poly(c, [(-150, -14), (150, -14), (110, 6), (-110, 6)], (0.93, 0.95, 0.98), 6); _semla_many(c, [(-100 + k * 66, -14) for k in range(4)] + [(-100 + k * 66, -80) for k in range(4)] + [(-67 + k * 66, -146) for k in range(3)] + [(-34 + k * 66, -212) for k in range(2)] + [(0, -278)])
+
+
+def _semla_exile(c, t, lab):       # weeping bun in a little rowing boat with a bundle on a stick
+    c.save(); c.translate(-10, -48); c.scale(.9, .9); _semla(c, t, "scared"); c.restore()
+    _line(c, [(95, -60), (150, -215)], 11, _DWOOD); blob(c, [(125, -215), (118, -265), (155, -290), (190, -262), (180, -215)], (0.8, 0.2, 0.2), 6, .5)
+    for x, y in ((140, -245), (165, -262), (160, -232)): ellipse(c, x, y, 6, 6, (1, 1, 1), 0, stroke=False)
+    blob(c, [(-210, -85), (0, -62), (215, -85), (165, 0), (-165, 0)], _WOOD, 8, .25); _line(c, [(-175, -40), (178, -40)], 5, _DWOOD)
+    for k in range(4): x = -210 + k * 135; c.set_source_rgba(1, 1, 1, .85); c.set_line_width(9); c.new_path(); c.arc(x + math.sin(t * 2) * 8, 24, 40, 3.5, 5.9); c.stroke()
+
+
+def _lobster_plate(c, t, lab):     # silver platter with a red lobster and a bowl of caviar
+    ellipse(c, 0, -40, 190, 46, (0.84, 0.86, 0.9), 7); ellipse(c, 0, -46, 160, 34, (0.93, 0.94, 0.97), 4); R = (0.88, 0.24, 0.16)
+    c.save(); c.translate(-45, -55)
+    for k in range(4): _line(c, [(-5 + k * 22, -30), (-18 + k * 24, 18)], 7, R)
+    for s, yy in ((1, 0), (-1, -14)):
+        _line(c, [(-35, -55 + yy), (-85, -115 + yy), (-70, -160 + yy)], 18); _line(c, [(-35, -55 + yy), (-85, -115 + yy), (-70, -160 + yy)], 10, R)
+    for x, y in ((-82, -170), (-40, -160)): blob(c, [(x - 8, y + 10), (x - 38, y - 35), (x - 12, y - 78), (x - 6, y - 42), (x + 12, y - 72), (x + 24, y - 30)], R, 6, .5)
+    blob(c, [(-60, -30), (-40, -75), (30, -72), (45, -35), (20, -5), (-40, -5)], R, 7, .5)
+    for k in range(4): ellipse(c, 60 + k * 22, -38 + k * 5, 22 - k * 2, 30 - k * 4, shade(R, .95 + .05 * (k % 2)), 5)
+    for a in (-1, 0, 1): blob(c, [(132, -20), (160, -35 + a * 22), (172, -18 + a * 24), (145, -8)], R, 5, .5)
+    for x in (-46, -24): ellipse(c, x, -82, 8, 10, (1, 1, 1), 4); ellipse(c, x, -83, 4, 5, INK, 0, stroke=False)
+    for s in (0, 1): c.set_source_rgb(0.6, 0.12, 0.08); c.set_line_width(5); c.new_path(); c.move_to(-30 + s * 14, -80); c.curve_to(-10 + s * 30, -170, 60 + s * 30, -190, 80 + s * 35, -150); c.stroke()
+    c.restore(); c.new_path(); c.move_to(80, -70); c.curve_to(85, 5, 185, 5, 190, -70); c.close_path(); fill_stroke(c, (0.8, 0.9, 0.96), 6); ellipse(c, 135, -72, 55, 16, (0.12, 0.12, 0.16), 5)
+    for k in range(22): ellipse(c, 92 + (k * 17) % 88, -80 + (k * 7) % 16 - (k % 3) * 4, 7, 7, (0.16, 0.16, 0.22), 2); c.set_source_rgba(1, 1, 1, .6); c.new_path(); c.arc(90 + (k * 17) % 88, -83 + (k * 7) % 16 - (k % 3) * 4, 2, 0, 7); c.fill()
+
+
+def _kraut_bowl(c, t, lab):        # sauerkraut heaped in a blue and white bowl
+    rr = random.Random(3); blob(c, [(-100, -85), (-70, -140), (0, -165), (70, -140), (100, -85), (0, -75)], (0.9, 0.88, 0.6), 6, .5)
+    for k in range(26): x, y = rr.uniform(-75, 75), rr.uniform(-140, -95); c.set_source_rgb(*rr.choice([(0.78, 0.76, 0.42), (0.98, 0.96, 0.76), (0.68, 0.7, 0.4)])); c.set_line_width(5); c.new_path(); c.move_to(x - 16, y); c.curve_to(x - 5, y - 14, x + 8, y + 12, x + 18, y - 2); c.stroke()
+    c.new_path(); c.move_to(-120, -92); c.curve_to(-105, 18, 105, 18, 120, -92); c.close_path(); fill_stroke(c, (0.93, 0.95, 0.98), 7); _line(c, [(-100, -58), (100, -58)], 7, (0.25, 0.4, 0.7))
+
+
+def _kippers(c, t, lab):           # two smoked herrings on a plate
+    ellipse(c, 0, -22, 140, 28, (0.93, 0.95, 0.98), 6)
+    for y, s in ((-38, 1), (-66, .9)):
+        c.save(); c.translate(0, y); c.scale(s, s); poly(c, [(75, 0), (122, -26), (112, 0), (122, 26)], (0.66, 0.4, 0.16), 5); blob(c, [(-110, 0), (-60, -26), (30, -24), (85, 0), (30, 22), (-60, 22)], (0.8, 0.52, 0.2), 6, .5); ellipse(c, -82, -5, 6, 6, (1, 1, 1), 3)
+        for k in range(4): _line(c, [(-45 + k * 28, -14), (-37 + k * 28, 12)], 4, (0.55, 0.32, 0.12))
+        c.restore()
+
+
+def _champagne(c, t, lab):         # tall glass of champagne with bubbles
+    poly(c, [(-26, -175), (26, -175), (14, -50), (-14, -50)], (0.97, 0.85, 0.45), 6); poly(c, [(-28, -195), (28, -195), (26, -172), (-26, -172)], (1, 0.99, 0.93), 5); _line(c, [(0, -48), (0, 0)], 8); ellipse(c, 0, 2, 34, 8, (0.9, 0.95, 0.98), 5)
+    for k in range(6): ph = (t * .6 + k / 6) % 1; c.set_source_rgba(1, 1, 1, .9); c.new_path(); c.arc(math.sin(k * 2.3) * 10, -60 - ph * 100, 4, 0, 7); c.fill()
+
+
+def _king_bed(c, t, lab):          # grand bed: the king under a blue and gold blanket, eyes closed, bun crumbs on the cover
+    poly(c, [(-250, 0), (-250, -290), (-222, -290), (-222, 0)], GOLD, 6); blob(c, [(-236, -285), (-262, -315), (-236, -345), (-210, -315)], GOLD, 5, .5); poly(c, [(230, 0), (230, -150), (256, -150), (256, 0)], GOLD, 6)
+    poly(c, [(-225, -20), (-225, -90), (235, -90), (235, -20)], (0.97, 0.95, 0.9), 6); blob(c, [(-215, -90), (-222, -150), (-110, -155), (-100, -90)], (1, 1, 1), 6, .4)
+    ellipse(c, -150, -145, 50, 52, (0.86, 0.84, 0.82), 6)
+    for s in (-1, 1):
+        for k in range(2): ellipse(c, -150 + s * 55, -150 + k * 32, 18, 15, (0.95, 0.94, 0.92), 4)
+    blob(c, [(-202, -155), (-195, -200), (-150, -215), (-105, -200), (-98, -155), (-150, -178)], (0.95, 0.94, 0.92), 5, .5)
+    c.set_source_rgb(*INK); c.set_line_width(5); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for x in (-170, -130): c.new_path(); c.arc(x, -148, 10, .2, 2.94); c.stroke()
+    c.new_path(); c.arc(-150, -122, 12, .4, 2.7); c.stroke()
+    blob(c, [(-110, -15), (-118, -100), (-60, -165), (30, -215), (115, -165), (200, -110), (238, -95), (238, -15)], (0.2, 0.32, 0.6), 7, .45)
+    for x, y in ((-60, -110), (0, -150), (60, -110), (120, -130), (170, -70), (-20, -60), (90, -55)): star(c, x, y, 12, (0.96, 0.78, 0.25), 1)
+
+
+def _tally14(c, t, lab):           # parchment with 14 bun doodles and a big question mark
+    poly(c, [(-150, -330), (150, -330), (150, 0), (-150, 0)], (0.97, 0.91, 0.74), 7); _txt(c, "14 BUNS?", 0, -268, 62, _RED)
+    for k in range(14): c.save(); c.translate(-110 + (k % 5) * 55, -190 + (k // 5) * 66); c.scale(.22, .22); _semla(c, 0, None); c.restore()
+    _txt(c, "?", 92, -20, 110, _RED)
+
+
+def _bg_bakery(c, W, H, rnd, t):   # cosy Swedish bakery: shelves of buns, blue and yellow bunting
+    _vgrad(c, W, 0, H * .68, (0.98, 0.93, 0.82), (0.93, 0.83, 0.68))
+    for y in (.22, .34, .46):
+        for k in range(7): c.save(); c.translate(W * (k + .5) / 7, H * y); s = W / 7 / 260; c.scale(s, s); _semla(c, 0, None); c.restore()
+        poly(c, [(0, H * y), (W, H * y), (W, H * y + H * .014), (0, H * y + H * .014)], _WOOD, 5)
+    for k in range(9): x = W * k / 8; poly(c, [(x - W * .055, H * .015), (x + W * .055, H * .015), (x, H * .07)], (0.1, 0.4, 0.7) if k % 2 else (0.98, 0.8, 0.15), 4)
+    _floor(c, W, H, H * .68, (0.8, 0.62, 0.42), "planks")
+
+
+EXTRA_THINGS.update({"giraffe": _giraffe, "qilin": _qilin, "giraffe_ship": _giraffe_ship, "giraffe_scroll": _giraffe_scroll, "zebra": _zebra, "ink_brush": _ink_brush, "semla": _semla, "semla_held": _semla_held, "semla_pile": _semla_pile,
+    "semla_tower": _semla_tower, "semla_exile": _semla_exile, "lobster_plate": _lobster_plate, "kraut_bowl": _kraut_bowl, "kippers": _kippers, "champagne": _champagne, "king_bed": _king_bed, "tally14": _tally14})
+EXTRA_BGS.update({"zoo": _bg_zoo, "stockholm_bakery": _bg_bakery})
+LOOKS.update({
+    "yongle": dict(outfit="robe", cloth=(0.95, 0.76, 0.2), skin="light", hair="short", haircol="black", head="ming_crown", beard="black", jewel="collar", female=False),
+    "jianwen": dict(outfit="robe", cloth=(0.85, 0.7, 0.4), skin="light", hair="short", haircol="black", head="ming_crown", female=False),
+    "zheng_he": dict(outfit="robe", cloth=(0.72, 0.16, 0.16), skin="light", hair="short", haircol="black", head="ming_hat", female=False, body="broad"),
+    "ming_scholar": dict(outfit="robe", cloth=(0.2, 0.35, 0.55), skin="light", hair="short", haircol="grey", head="ming_hat", beard="grey", female=False),
+    "ming_painter": dict(outfit="robe", cloth=(0.35, 0.5, 0.38), skin="light", hair="bun", haircol="black", beard="black", female=False),
+    "malindi_envoy": dict(outfit="robe", cloth="white", skin="dark", hair="short", haircol="black", head="turban", headcloth="orange", jewel="collar", female=False),
+    "japan_kid": dict(outfit="tunic", cloth=(0.95, 0.55, 0.2), cloth2="navy", skin="light", hair="short", haircol="black", body="child", female=False),
+    "adolf_frederick": dict(outfit="royal_robe", cloth=(0.2, 0.32, 0.6), skin="light", hair="short", haircol="white", head="wig_crown", female=False, body="round"),
+    "oxenstierna": dict(outfit="victorian", cloth=(0.35, 0.18, 0.4), cloth2="white", skin="light", hair="short", haircol="white", head="wig_white", female=False),
+    "servant_1771": dict(outfit="victorian", cloth=(0.95, 0.78, 0.25), cloth2="white", skin="fair", hair="short", haircol="white", head="wig_white", female=False),
+    "baker_se": dict(outfit="peasant", cloth="white", cloth2="navy", skin="light", hair="short", haircol="blonde", head="cap", headcloth="white", beard="blonde", female=False, body="round"),
+})
+
+
+def _h_wig_crown(c, cx, cy, r, lw, cloth):      # white 18th-century wig with a crown on top
+    headwear(c, cx, cy, r, "wig_white", lw); headwear(c, cx, cy - r * .42, r * .8, "crown", lw)
+
+
+EXTRA_HEADS["wig_crown"] = _h_wig_crown

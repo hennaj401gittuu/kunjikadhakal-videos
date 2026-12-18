@@ -71,7 +71,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         tot = sum(weights); cur = st
         for c, wgt in zip(chunks, weights):
             dd = (en - st) * wgt / tot
-            core = re.sub(r"[^A-Za-z0-9$%,' ]", "", c).upper()
+            core = re.sub(r"\.(?!\d)", "", re.sub(r"[^A-Za-z0-9$%,'. ]", "", c)).upper()
             hl = bool(re.search(r"[0-9$%]", c)) or any(re.sub(r"[^a-z]", "", w.lower()) in EMPH for w in c.split())
             txt2 = (r"{\c&H3CD7FF&}" if hl else "") + r"{\fscx80\fscy80\t(0,80,\fscx100\fscy100)}" + core
             ev.append(f"Dialogue: 0,{ass_time(LEAD + cur)},{ass_time(LEAD + cur + dd)},W,,0,0,0,,{{\\pos({W // 2},{y})}}{txt2}")

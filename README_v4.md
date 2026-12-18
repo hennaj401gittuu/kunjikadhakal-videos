@@ -123,3 +123,10 @@ Example: example_doodle_short.py (Roman urine tax, approved by the owner on 5 De
 - Things: patient (label out/smoke/warm/wife/wife_awake; front, y 0.95, s 1.75), clay_pipe (held), broken_pipe, smoke_bellows, rescue_kit, kiss_sign, nicotine, life_ring, giraffe (520 tall; label "scales"; keep x >= 0.4), giraffe_ship, giraffe_scroll, qilin (label dream/labels), zebra, ink_brush (held), semla (label suspect/milk/scared/happy), semla_held, semla_pile, semla_tower (14 buns), semla_exile, lobster_plate, kraut_bowl, kippers, champagne (held), king_bed, tally14.
 - Hard names: spell them phonetically in script.py for the voice (cheelin, Yong-luh, Jung Huh), then after tts_all.py fix the caption spelling with sed in vo/*.json.
 - About 145 words is the limit for 62 s; years and long names are slow to say.
+
+## Added 19 Dec 2026 (The Weirdest Habits of Napoleon)
+- Looks: napoleon_bath (white shirt), napoleon_old (St Helena, green coat), josephine, constant (valet), bourrienne, jl_david (painter), tsar_alexander, french_soldier (now 1800s coat, no Roman skirt), betsy, french_cook, mountain_guide, scientist_1980, auctioneer, shirley.
+- Settings: tuileries (blue Empire room with gold stars), alps (snowy pass, falling snow), neman (wide river between two banks), longwood (damp green-wallpaper room), auction (modern red saleroom).
+- Things: cologne_vial (label), boot_vial, pug (label angry/bite), kangaroo, black_swan, mule, painting (label horse = David's rearing horse, mule = the real crossing), raft_house, chessboard (label flip), cards (label cheat), snuff_box, licorice, gavel, bicorne_hat (label price), hat_boxes (label), ghost_sheet, wallpaper (label mold), radio, green_mist, french_flag. The old "flag" thing is the US flag: use french_flag for France.
+- Captions now keep decimal points in numbers (1.9 no longer shows as 19).
+- Someone "riding" a mule/horse does not work well (they stand on top): show the animal with the person walking beside it, or use painting "mule".

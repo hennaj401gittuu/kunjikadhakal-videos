@@ -5936,3 +5936,277 @@ def _h_wig_crown(c, cx, cy, r, lw, cloth):      # white 18th-century wig with a 
 
 
 EXTRA_HEADS["wig_crown"] = _h_wig_crown
+
+
+# ---- 19 Dec 2026 long video: The Weirdest Habits of Napoleon ----
+_GREENWALL = (0.36, 0.6, 0.42)
+
+
+def _cologne_vial(c, t, lab):      # long narrow eau de Cologne vial (rouleau) with cork and paper label
+    poly(c, [(-34, 0), (34, 0), (34, -300), (-34, -300)], (0.78, 0.92, 0.86), 6)
+    poly(c, [(-30, -10), (30, -10), (30, -150), (-30, -150)], (0.98, 0.86, 0.45), 0)
+    poly(c, [(-34, 0), (34, 0), (34, -300), (-34, -300)], None if False else (0.78, 0.92, 0.86), 0)
+    c.set_source_rgba(0.98, 0.82, 0.35, 0.75); c.rectangle(-30, -170, 60, 165); c.fill()
+    poly(c, [(-34, 0), (34, 0), (34, -300), (-34, -300)], (0.78, 0.92, 0.86), 6); c.set_source_rgba(0.98, 0.82, 0.35, 0.8); c.rectangle(-29, -170, 58, 165); c.fill()
+    poly(c, [(-15, -300), (15, -300), (15, -345), (-15, -345)], (0.6, 0.42, 0.25), 5)
+    poly(c, [(-34, -230), (34, -230), (34, -190), (-34, -190)], (0.98, 0.96, 0.88), 4)
+    _txt(c, lab or "COLOGNE", 0, -200, 30, _RED, maxw=60)
+    _line(c, [(-25, -280), (-25, -240)], 5, (1, 1, 1)); _line(c, [(-25, -180), (-25, -40)], 5, (1, 1, 1))
+
+
+def _boot_vial(c, t, lab):         # tall black riding boot with a cologne vial poking out of a hidden pocket
+    poly(c, [(-70, -470), (60, -470), (60, -120), (150, -90), (160, 0), (-80, 0), (-80, -120)], (0.12, 0.11, 0.12), 6)
+    poly(c, [(-78, -470), (68, -470), (68, -420), (-78, -420)], (0.55, 0.35, 0.2), 6)
+    _line(c, [(30, -460), (30, -60)], 4, (0.3, 0.3, 0.32))
+    c.save(); c.translate(-20, -330); c.rotate(-0.25); c.scale(0.7, 0.7); _cologne_vial(c, t, None); c.restore()
+    for k in range(3): star(c, -60 + k * 40, -600 - 10 * math.sin(t * 3 + k), 12, (1, 0.95, 0.6), 0.9)
+
+
+def _pug(c, t, lab):               # fawn pug with black mask, curly tail; label "angry" bares teeth, "bite" jumps
+    jy = -abs(math.sin(t * 6)) * 40 if lab == "bite" else 0
+    c.save(); c.translate(0, jy)
+    for x in (-70, -30, 50, 85): poly(c, [(x - 13, -70), (x + 13, -70), (x + 11, 0), (x - 11, 0)], (0.86, 0.72, 0.5), 5)
+    blob(c, [(-110, -60), (-115, -150), (20, -170), (110, -140), (110, -60), (0, -45)], (0.9, 0.76, 0.54), 6, .5)
+    c.set_source_rgb(*INK); c.set_line_width(8); c.new_path(); c.arc(-115, -150, 22, 0.5, 5.5); c.stroke()
+    ellipse(c, 115, -175, 78, 70, (0.9, 0.76, 0.54), 6)
+    ellipse(c, 135, -150, 48, 36, (0.22, 0.18, 0.17), 5)
+    for ex in (60, 175): blob(c, [(ex - 18, -230), (ex - 30, -200), (ex, -190), (ex + 14, -225)], (0.25, 0.2, 0.18), 4, .5)
+    for ex in (95, 160): ellipse(c, ex, -195, 15, 15, (1, 1, 1), 4); ellipse(c, ex + 3, -195, 7, 7, INK, 0, stroke=False)
+    if lab in ("angry", "bite"):
+        _line(c, [(78, -222), (110, -210)], 6); _line(c, [(178, -222), (146, -210)], 6)
+        poly(c, [(108, -138), (162, -138), (156, -122), (114, -122)], (1, 1, 1), 3)
+        for k in range(4): poly(c, [(112 + k * 13, -138), (125 + k * 13, -138), (118 + k * 13, -126)], (1, 1, 1), 2)
+    else:
+        ellipse(c, 135, -158, 12, 8, INK, 0, stroke=False)
+    poly(c, [(60, -125), (165, -125), (160, -112), (65, -112)], (0.75, 0.12, 0.15), 3)
+    c.restore()
+
+
+def _kangaroo(c, t, lab):          # standing kangaroo on its big feet and tail, hopping a little
+    hy = -abs(math.sin(t * 4)) * 35; c.save(); c.translate(0, hy); B = (0.78, 0.55, 0.36)
+    _line(c, [(-40, -60), (-200, 0)], 30, INK); _line(c, [(-40, -60), (-200, 0)], 20, B)
+    blob(c, [(-80, -40), (-90, -230), (-20, -330), (50, -260), (60, -60), (0, -10)], B, 6, .5)
+    ellipse(c, 0, -170, 45, 90, (0.93, 0.82, 0.66), 0, stroke=False)
+    poly(c, [(-60, -20), (80, -20), (90, 0), (-60, 0)], shade(B, .8), 5)
+    _line(c, [(30, -230), (80, -200)], 14, INK); _line(c, [(30, -230), (80, -200)], 8, B)
+    blob(c, [(-30, -330), (-10, -400), (60, -410), (95, -370), (40, -340)], B, 6, .5)
+    for ex in (-15, 15): blob(c, [(ex - 10, -390), (ex - 20, -470), (ex + 5, -480), (ex + 15, -395)], B, 5, .5)
+    ellipse(c, 30, -385, 8, 8, INK, 0, stroke=False); ellipse(c, 93, -375, 9, 7, INK, 0, stroke=False)
+    c.restore()
+
+
+def _black_swan(c, t, lab):        # black swan with red beak, floating (base = waterline)
+    bob = math.sin(t * 2) * 6; c.save(); c.translate(0, bob)
+    blob(c, [(-150, -20), (-170, -110), (-60, -130), (80, -100), (120, -40), (0, 0)], (0.13, 0.12, 0.15), 6, .5)
+    for k in range(4): _line(c, [(-140 + k * 40, -100), (-110 + k * 40, -70)], 4, (0.35, 0.33, 0.38))
+    c.set_source_rgb(*INK); c.set_line_width(34); c.new_path(); c.move_to(80, -90); c.curve_to(120, -180, 40, -240, 90, -290); c.stroke()
+    c.set_source_rgb(0.13, 0.12, 0.15); c.set_line_width(24); c.new_path(); c.move_to(80, -90); c.curve_to(120, -180, 40, -240, 90, -290); c.stroke()
+    ellipse(c, 100, -295, 30, 24, (0.13, 0.12, 0.15), 5); poly(c, [(120, -305), (175, -290), (120, -282)], (0.85, 0.15, 0.15), 4)
+    ellipse(c, 105, -302, 6, 6, (1, 1, 1), 0, stroke=False)
+    c.restore(); c.set_source_rgba(1, 1, 1, .6); c.set_line_width(5)
+    for k in range(3): c.new_path(); c.arc(-20, 8, 120 + k * 40, math.pi * 1.05, math.pi * 1.25); c.stroke()
+
+
+def _mule(c, t, lab):              # sturdy brown mule with a saddle, facing right
+    B = (0.55, 0.4, 0.3)
+    for lx in (-110, -60, 70, 120): poly(c, [(lx - 14, -150), (lx + 14, -150), (lx + 12, 0), (lx - 12, 0)], shade(B, .9), 4)
+    blob(c, [(-160, -150), (-150, -260), (130, -265), (170, -160), (120, -130), (-120, -125)], B, 5, 0.5)
+    blob(c, [(110, -230), (170, -330), (230, -330), (280, -260), (250, -230), (170, -210)], B, 5, 0.5)
+    ellipse(c, 265, -250, 32, 26, (0.85, 0.78, 0.7), 4)
+    for ex in (165, 200): blob(c, [(ex - 12, -320), (ex - 20, -430), (ex, -450), (ex + 14, -330)], shade(B, .9), 4, 0.5)
+    ellipse(c, 220, -300, 9, 9, INK, 0, stroke=False)
+    poly(c, [(-80, -265), (60, -265), (70, -180), (-90, -180)], (0.6, 0.15, 0.15), 5)
+    _line(c, [(-160, -230), (-200, -120 + 8 * math.sin(t * 4))], 7, (0.3, 0.22, 0.18))
+
+
+def _painting(c, t, lab):          # gold frame. label "horse" = David's hero on a rearing white horse; "mule" = the real mule in the snow
+    poly(c, [(-260, 0), (260, 0), (260, -560), (-260, -560)], GOLD, 8); poly(c, [(-225, -35), (225, -35), (225, -525), (-225, -525)], (0.55, 0.62, 0.72) if lab == "horse" else (0.8, 0.85, 0.92), 6)
+    c.save(); c.rectangle(-225, -525, 450, 490); c.clip()
+    if lab == "horse":
+        poly(c, [(-225, -200), (-120, -420), (-20, -260), (80, -470), (225, -230), (225, -35), (-225, -35)], (0.4, 0.4, 0.45), 4)
+        c.save(); c.translate(-20, -60); c.rotate(-0.45); c.scale(0.75, 0.75); thing(c, "horse", 0, 0, 1.0, 0, (0.96, 0.95, 0.92)); c.restore()
+        person(c, 40, -260, 0.42, outfit="victorian", cloth="navy", cloth2="white", skin="fair", hair="short", haircol="brown", head="bicorne", emo="proud", pose="point")
+        blob(c, [(-80, -420), (-200, -470), (-160, -380)], (0.85, 0.15, 0.15), 4, .5)
+    else:
+        poly(c, [(-225, -260), (-100, -440), (20, -300), (130, -470), (225, -280), (225, -35), (-225, -35)], (0.95, 0.96, 0.98), 4)
+        thing(c, "mule", -30, -60, 0.55, t)
+        person(c, -40, -150, 0.42, outfit="victorian", cloth=(0.45, 0.45, 0.48), cloth2="white", skin="fair", hair="short", haircol="brown", head="bicorne", emo="neutral", pose="stand")
+        person(c, 150, -60, 0.4, outfit="peasant", cloth=(0.5, 0.35, 0.25), skin="tan", hair="short", haircol="grey", emo="neutral", pose="stand")
+    c.restore()
+
+
+def _raft_house(c, t, lab):        # log raft with a little white pavilion and two eagle flags, floating
+    bob = math.sin(t * 1.5) * 5; c.save(); c.translate(0, bob)
+    for k in range(9): ellipse(c, -360 + k * 90, -20, 48, 28, (0.6, 0.42, 0.26), 5)
+    poly(c, [(-260, -40), (260, -40), (260, -260), (-260, -260)], (0.97, 0.95, 0.9), 6)
+    poly(c, [(-290, -260), (290, -260), (0, -380)], (0.55, 0.4, 0.6), 6)
+    for x in (-150, 150): poly(c, [(x - 45, -40), (x + 45, -40), (x + 45, -190), (x - 45, -190)], (0.45, 0.3, 0.2), 5)
+    _txt(c, "N", -150, -205, 40, GOLD); _txt(c, "A", 150, -205, 40, GOLD)
+    for sx, colr in ((-1, (0.15, 0.25, 0.6)), (1, (0.9, 0.85, 0.2))):
+        _line(c, [(sx * 120, -330), (sx * 120, -470)], 6); poly(c, [(sx * 120, -470), (sx * 120 + sx * 90, -450), (sx * 120, -420)], colr, 4)
+    c.restore()
+
+
+def _chessboard(c, t, lab):        # chessboard in perspective with a few pieces; label "flip" = pieces flying
+    pts = [(-260, 0), (260, 0), (200, -150), (-200, -150)]; poly(c, pts, (0.45, 0.3, 0.18), 6)
+    for i in range(8):
+        for j in range(8):
+            if (i + j) % 2: continue
+            y0, y1 = -j * 150 / 8, -(j + 1) * 150 / 8; w0, w1 = 260 - j * 60 / 8, 260 - (j + 1) * 60 / 8
+            x00, x01 = -w0 + i * 2 * w0 / 8, -w0 + (i + 1) * 2 * w0 / 8; x10, x11 = -w1 + i * 2 * w1 / 8, -w1 + (i + 1) * 2 * w1 / 8
+            poly(c, [(x00, y0), (x01, y0), (x11, y1), (x10, y1)], (0.95, 0.9, 0.78), 0)
+    poly(c, pts, None, 6) if False else None
+    for k, (x, y) in enumerate(((-120, -40), (60, -80), (150, -30), (-40, -110))):
+        yy = y - (abs(math.sin(t * 5 + k)) * 120 if lab == "flip" else 0)
+        cc = (0.96, 0.94, 0.88) if k % 2 else (0.15, 0.14, 0.15)
+        poly(c, [(x - 20, yy), (x + 20, yy), (x + 12, yy - 50), (x - 12, yy - 50)], cc, 4); ellipse(c, x, yy - 62, 16, 16, cc, 4)
+
+
+def _cards(c, t, lab):             # fan of playing cards, one ace sliding out of a sleeve (label "cheat")
+    for k in range(5):
+        c.save(); c.rotate(-0.5 + k * 0.25); poly(c, [(-55, 0), (55, 0), (55, -170), (-55, -170)], (1, 1, 1), 5)
+        _txt(c, ["7", "K", "A", "10", "Q"][k], -30, -130, 40, _RED if k % 2 else INK); c.restore()
+    if lab == "cheat":
+        c.save(); c.translate(160, -40 - abs(math.sin(t * 3)) * 40); c.rotate(0.3); poly(c, [(-55, 0), (55, 0), (55, -170), (-55, -170)], (1, 1, 0.92), 5); _txt(c, "A", 0, -60, 90, _RED); c.restore()
+
+
+def _snuff_box(c, t, lab):         # small gold snuff box, open, brown snuff inside, a pinch puffing up
+    poly(c, [(-110, 0), (110, 0), (110, -70), (-110, -70)], GOLD, 6); poly(c, [(-100, -70), (100, -70), (90, -90), (-90, -90)], (0.45, 0.28, 0.15), 4)
+    poly(c, [(-110, -70), (110, -70), (130, -210), (-90, -210)], GOLD, 6); ellipse(c, 20, -140, 40, 30, (0.95, 0.85, 0.4), 4); _txt(c, "N", 20, -125, 44, _RED)
+    for k in range(5): ph = (t * .7 + k / 5) % 1; c.set_source_rgba(0.5, 0.33, 0.2, 1 - ph); c.new_path(); c.arc(-40 + k * 20, -100 - ph * 120, 8 + ph * 10, 0, 7); c.fill()
+
+
+def _licorice(c, t, lab):          # bundle of black licorice sticks with a twist of brown sugar paper
+    for k in range(6): c.save(); c.rotate(-0.25 + k * 0.1); poly(c, [(-12, 0), (12, 0), (12, -230), (-12, -230)], (0.1, 0.08, 0.08), 4); c.restore()
+    poly(c, [(-90, -60), (-20, -60), (-20, -120), (-90, -120)], (0.85, 0.75, 0.55), 4)
+    blob(c, [(40, 0), (40, -60), (110, -80), (160, -40), (150, 0)], (0.75, 0.5, 0.25), 5, .5)
+    for k in range(6): ellipse(c, 70 + k * 14, -30 - (k % 2) * 15, 5, 5, (0.55, 0.32, 0.15), 0, stroke=False)
+
+
+def _gavel(c, t, lab):             # auction hammer coming down on a block (animated)
+    poly(c, [(-120, 0), (120, 0), (120, -40), (-120, -40)], (0.42, 0.26, 0.15), 6)
+    a = 0.15 + abs(math.sin(t * 3)) * 0.55; c.save(); c.translate(140, -60); c.rotate(a)
+    poly(c, [(-260, -12), (-20, -12), (-20, 12), (-260, 12)], (0.55, 0.36, 0.2), 5); poly(c, [(-330, -55), (-230, -55), (-230, 55), (-330, 55)], (0.48, 0.3, 0.17), 6)
+    c.restore()
+
+
+def _bicorne_hat(c, t, lab):       # big black two-cornered hat (worn sideways), with cockade; label "sideways" adds arrows
+    blob(c, [(-260, 0), (-200, -70), (-60, -150), (60, -150), (200, -70), (260, 0), (0, -40)], (0.1, 0.1, 0.12), 7, .4)
+    _line(c, [(-230, -20), (0, -55), (230, -20)], 6, GOLD)
+    ellipse(c, 70, -95, 30, 30, (0.15, 0.3, 0.75), 5); ellipse(c, 70, -95, 20, 20, (1, 1, 1), 0, stroke=False); ellipse(c, 70, -95, 10, 10, (0.85, 0.15, 0.15), 0, stroke=False)
+    if lab == "price": _txt(c, "1.9 MILLION EUROS", 0, 80, 70, GOLD)
+
+
+def _hat_boxes(c, t, lab):         # stack of round hat boxes, one bicorne on top; label = text on the front box
+    for k in range(4): poly(c, [(-130 + k * 6, -k * 110), (130 - k * 6, -k * 110), (130 - k * 6, -(k + 1) * 110 + 10), (-130 + k * 6, -(k + 1) * 110 + 10)], [(0.6, 0.75, 0.9), (0.95, 0.85, 0.6), (0.85, 0.6, 0.65), (0.7, 0.85, 0.7)][k], 5)
+    if lab: _txt(c, lab, 0, -30, 60, _RED, maxw=230)
+    c.save(); c.translate(0, -440); c.scale(0.55, 0.55); _bicorne_hat(c, t, None); c.restore()
+
+
+def _ghost_sheet(c, t, lab):       # someone under a white sheet pretending to be a ghost
+    sw = math.sin(t * 3) * 12
+    blob(c, [(-120, 0), (-110, -250), (-60, -380), (0, -400), (60, -380), (110, -250), (120 + sw, 0), (60, -30), (0, 10), (-60, -30)], (0.98, 0.98, 0.98), 6, .45)
+    for ex in (-35, 35): ellipse(c, ex, -300, 16, 24, INK, 0, stroke=False)
+    ellipse(c, 0, -240, 22, 28, INK, 0, stroke=False)
+    for sx in (-1, 1): blob(c, [(sx * 110, -230), (sx * 190, -260 + sw), (sx * 200, -220), (sx * 115, -190)], (0.98, 0.98, 0.98), 5, .4)
+
+
+def _wallpaper(c, t, lab):         # scrapbook page with a scrap of green patterned wallpaper; label "mold" adds mould spots + green gas
+    poly(c, [(-220, 0), (220, 0), (220, -380), (-220, -380)], (0.94, 0.9, 0.78), 6)
+    poly(c, [(-150, -60), (160, -80), (150, -320), (-160, -300)], _GREENWALL, 5)
+    for i in range(4):
+        for j in range(3): star(c, -100 + i * 70, -120 - j * 70, 14, (0.95, 0.9, 0.6), 0.9)
+    if lab == "mold":
+        rr = random.Random(5)
+        for _ in range(20): ellipse(c, rr.uniform(-140, 140), rr.uniform(-300, -80), rr.uniform(6, 16), rr.uniform(5, 12), (0.25, 0.3, 0.2), 0, stroke=False)
+        for k in range(4): ph = (t * .4 + k / 4) % 1; c.set_source_rgba(0.5, 0.85, 0.35, 0.5 * (1 - ph)); c.new_path(); c.arc(-90 + k * 60, -320 - ph * 200, 30 + ph * 40, 0, 7); c.fill()
+
+
+def _radio(c, t, lab):             # 1980 transistor radio with sound waves
+    poly(c, [(-170, 0), (170, 0), (170, -200), (-170, -200)], (0.55, 0.35, 0.22), 6); ellipse(c, -70, -100, 65, 65, (0.25, 0.22, 0.2), 5)
+    for k in range(4): ellipse(c, -70, -100, 50 - k * 12, 50 - k * 12, None, 3) if False else None
+    poly(c, [(20, -160), (140, -160), (140, -110), (20, -110)], (0.95, 0.9, 0.7), 4); _txt(c, "BBC", 80, -40, 50, (1, 1, 1))
+    _line(c, [(120, -200), (200, -340)], 6, (0.7, 0.7, 0.72))
+    c.set_source_rgba(*INK, 0.7); c.set_line_width(6)
+    for k in range(3): r = 60 + k * 40 + (t * 40) % 40; c.new_path(); c.arc(170, -120, r, -0.6, 0.6); c.stroke()
+
+
+def _green_mist(c, t, lab):        # drifting greenish poisonous mist
+    for k in range(7): ph = (t * .25 + k / 7) % 1; c.set_source_rgba(0.45, 0.8, 0.3, 0.35 * math.sin(ph * math.pi)); c.new_path(); c.arc(-250 + k * 85, -60 - ph * 260, 60 + ph * 50, 0, 7); c.fill()
+
+
+def _bg_alps(c, W, H, rnd, t):     # snowy Great St Bernard pass: grey sky, white peaks, falling snow
+    _vgrad(c, W, 0, H * .66, (0.55, 0.6, 0.7), (0.85, 0.88, 0.92))
+    for k in range(6):
+        x = W * (k - .3) / 4.5; hh = H * rnd.uniform(.35, .55); poly(c, [(x - W * .2, H * .66), (x, H * .66 - hh), (x + W * .2, H * .66)], (0.55, 0.58, 0.65), 4)
+        poly(c, [(x - W * .06, H * .66 - hh * .7), (x, H * .66 - hh), (x + W * .06, H * .66 - hh * .7), (x, H * .66 - hh * .78)], (0.98, 0.98, 1), 3)
+    _floor(c, W, H, H * .66, (0.93, 0.94, 0.97), "sand")
+    for k in range(70): x = (rnd.uniform(0, W) + t * 30) % W; y = (rnd.uniform(0, H) + t * 90) % H; c.set_source_rgba(1, 1, 1, .85); c.new_path(); c.arc(x, y, rnd.uniform(3, 7), 0, 7); c.fill()
+
+
+def _bg_neman(c, W, H, rnd, t):    # wide river with two green banks, blue sky
+    _vgrad(c, W, 0, H * .45, (0.5, 0.72, 0.92), (0.9, 0.92, 0.85))
+    c.set_source_rgb(0.42, 0.6, 0.35); c.rectangle(0, H * .4, W, H * .1); c.fill()
+    for k in range(10): ellipse(c, W * k / 9, H * .4, W * .05, H * .04, (0.3, 0.5, 0.28), 3)
+    _vgrad(c, W, H * .48, H, (0.35, 0.58, 0.8), (0.22, 0.42, 0.66))
+    c.set_source_rgba(1, 1, 1, .45); c.set_line_width(4)
+    for k in range(18): x = rnd.uniform(0, W); y = rnd.uniform(H * .52, H); c.new_path(); c.move_to(x + math.sin(t + k) * 20, y); c.line_to(x + 60 + math.sin(t + k) * 20, y); c.stroke()
+
+
+def _bg_longwood(c, W, H, rnd, t):  # damp little room at Longwood, St Helena: green patterned wallpaper, damp stains, small window
+    _vgrad(c, W, 0, H * .66, _GREENWALL, shade(_GREENWALL, .8))
+    for i in range(14):
+        for j in range(6): star(c, W * (i + .5 * (j % 2)) / 13, H * (.06 + j * .1), W * .008, (0.85, 0.85, 0.55), 0.55)
+    for k in range(5): c.set_source_rgba(0.2, 0.22, 0.15, .35); c.new_path(); c.arc(rnd.uniform(0, W), rnd.uniform(0, H * .3), rnd.uniform(W * .02, W * .05), 0, 7); c.fill()
+    x0, x1, y0, y1 = W * .62, W * .82, H * .14, H * .4; poly(c, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], (0.6, 0.66, 0.72), 10)
+    _line(c, [((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)], 8, (0.9, 0.88, 0.8)); _line(c, [(x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2)], 8, (0.9, 0.88, 0.8))
+    _floor(c, W, H, H * .66, (0.48, 0.34, 0.22), "planks")
+
+
+def _bg_auction(c, W, H, rnd, t):  # modern auction room: red walls, framed pictures, rows of chairs
+    _vgrad(c, W, 0, H * .66, (0.62, 0.15, 0.18), (0.5, 0.12, 0.15))
+    n = 4 if H > W else 6
+    for k in range(n): x = W * (k + .5) / n; poly(c, [(x - W * .05, H * .12), (x + W * .05, H * .12), (x + W * .05, H * .3), (x - W * .05, H * .3)], GOLD, 5); poly(c, [(x - W * .04, H * .135), (x + W * .04, H * .135), (x + W * .04, H * .285), (x - W * .04, H * .285)], (0.4, 0.45, 0.5), 3)
+    _floor(c, W, H, H * .66, (0.3, 0.3, 0.35), "tiles")
+
+
+def _bg_tuileries(c, W, H, rnd, t):  # Empire-style palace room: blue walls, gold bees, tall windows
+    _vgrad(c, W, 0, H * .66, (0.22, 0.32, 0.58), (0.17, 0.25, 0.48))
+    n = 3 if H > W else 5
+    for k in range(n): x = W * (k + .5) / n; _arch_window(c, x, H * .1, W * .09, H * .38)
+    for i in range(12):
+        for j in range(3): star(c, W * (i + .5) / 12, H * (.08 + j * .17), W * .006, (0.95, 0.8, 0.3), .8)
+    poly(c, [(0, H * .6), (W, H * .6), (W, H * .66), (0, H * .66)], GOLD, 4)
+    _floor(c, W, H, H * .66, (0.6, 0.42, 0.28), "planks")
+
+
+EXTRA_THINGS.update({"cologne_vial": _cologne_vial, "boot_vial": _boot_vial, "pug": _pug, "kangaroo": _kangaroo, "black_swan": _black_swan, "mule": _mule, "painting": _painting, "raft_house": _raft_house,
+    "chessboard": _chessboard, "cards": _cards, "snuff_box": _snuff_box, "licorice": _licorice, "gavel": _gavel, "bicorne_hat": _bicorne_hat, "hat_boxes": _hat_boxes, "ghost_sheet": _ghost_sheet,
+    "wallpaper": _wallpaper, "radio": _radio, "green_mist": _green_mist})
+EXTRA_BGS.update({"alps": _bg_alps, "neman": _bg_neman, "longwood": _bg_longwood, "auction": _bg_auction, "tuileries": _bg_tuileries})
+LOOKS.update({
+    "napoleon_bath": dict(outfit="victorian", cloth="white", cloth2="white", skin="fair", hair="short", haircol="brown", female=False),
+    "napoleon_old": dict(outfit="victorian", cloth=(0.25, 0.4, 0.3), cloth2="white", skin="fair", hair="receding", haircol="brown", head="bicorne", female=False, body="round"),
+    "josephine": dict(outfit="gown", cloth="white", skin="fair", hair="short_curly", haircol="black", head="tiara", jewel="pearls", female=True),
+    "constant": dict(outfit="victorian", cloth=(0.2, 0.45, 0.3), cloth2="white", skin="fair", hair="short", haircol="black", female=False),
+    "bourrienne": dict(outfit="victorian", cloth="black", cloth2="white", skin="fair", hair="receding", haircol="grey", female=False),
+    "jl_david": dict(outfit="victorian", cloth=(0.5, 0.3, 0.2), cloth2="white", skin="fair", hair="short_curly", haircol="grey", female=False),
+    "tsar_alexander": dict(outfit="victorian", cloth="green", cloth2="white", skin="fair", hair="receding", haircol="blonde", jewel="collar", female=False),
+    "french_soldier": dict(outfit="soldier", cloth="navy", cloth2="white", skin="fair", hair="short", haircol="brown", head="bicorne", female=False),
+    "betsy": dict(outfit="gown", cloth=(0.95, 0.7, 0.75), skin="fair", hair="long_wavy", haircol="brown", female=True),
+    "french_cook": dict(outfit="peasant", cloth="white", cloth2="white", skin="fair", hair="short", haircol="black", head="cap", headcloth="white", female=False, body="round"),
+    "mountain_guide": dict(outfit="peasant", cloth=(0.5, 0.35, 0.25), skin="tan", hair="short", haircol="grey", beard="grey", female=False),
+    "scientist_1980": dict(outfit="victorian", cloth=(0.55, 0.45, 0.35), cloth2="white", skin="fair", hair="receding", haircol="grey", female=False),
+    "auctioneer": dict(outfit="victorian", cloth="black", cloth2="white", skin="tan", hair="short", haircol="black", female=False),
+    "shirley": dict(outfit="gown", cloth=(0.5, 0.6, 0.8), skin="fair", hair="bob", haircol="grey", female=True),
+})
+
+
+def _french_flag(c, t, lab):       # French tricolour on a pole, waving
+    _line(c, [(0, 0), (0, -420)], 10, (0.45, 0.3, 0.18)); w = math.sin(t * 3) * 10
+    for k, cc in enumerate(((0.15, 0.25, 0.65), (0.98, 0.98, 0.96), (0.85, 0.15, 0.18))):
+        x0 = 5 + k * 70; poly(c, [(x0, -410 + (w if k else 0) * 0.3 * k), (x0 + 70, -410 + w * 0.3 * (k + 1)), (x0 + 70, -270 + w * 0.3 * (k + 1)), (x0, -270 + w * 0.3 * k)], cc, 5)
+
+
+EXTRA_THINGS["french_flag"] = _french_flag
+LOOKS["french_soldier"] = dict(outfit="victorian", cloth="navy", cloth2="white", skin="fair", hair="short", haircol="brown", head="bicorne", female=False)

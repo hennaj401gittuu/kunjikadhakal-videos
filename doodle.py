@@ -6210,3 +6210,165 @@ def _french_flag(c, t, lab):       # French tricolour on a pole, waving
 
 EXTRA_THINGS["french_flag"] = _french_flag
 LOOKS["french_soldier"] = dict(outfit="victorian", cloth="navy", cloth2="white", skin="fair", hair="short", haircol="brown", head="bicorne", female=False)
+
+
+# ---- 19 Dec 2026 Shorts: dancing plague of 1518 ----
+def _red_shoes(c, t, lab):         # pair of red medieval shoes with small oil crosses on top
+    for dx in (-70, 75):
+        blob(c, [(dx - 85, -5), (dx - 90, -55), (dx - 50, -85), (dx + 20, -80), (dx + 80, -40), (dx + 95, -8)], (0.85, 0.12, 0.15), 5, 0.4)
+        c.set_source_rgb(0.98, 0.9, 0.55); c.set_line_width(5); c.new_path()
+        c.move_to(dx - 20, -70); c.line_to(dx - 20, -40); c.move_to(dx - 34, -56); c.line_to(dx - 6, -56); c.stroke()
+    if lab: _line(c, [(-180, 5), (180, 5)], 6)
+
+
+def _dance_stage(c, t, lab):       # wooden platform with steps and a little banner
+    poly(c, [(-260, 0), (-260, -120), (260, -120), (260, 0)], (0.62, 0.42, 0.24), 5)
+    for k in range(5): _line(c, [(-260 + k * 130, -120), (-260 + k * 130, 0)], 4)
+    poly(c, [(-280, -120), (280, -120), (280, -145), (-280, -145)], (0.75, 0.52, 0.3), 5)
+    for k, cc in enumerate(((0.85, 0.2, 0.2), (0.95, 0.8, 0.2), (0.2, 0.45, 0.8), (0.3, 0.65, 0.3))):
+        x0 = -240 + k * 130; poly(c, [(x0, -145), (x0 + 100, -145), (x0 + 50, -95)], cc, 4)
+
+
+def _chronicle(c, t, lab):         # open old chronicle with a big number written on the page
+    poly(c, [(-220, 0), (-220, -300), (0, -280), (220, -300), (220, 0), (0, 20)], (0.96, 0.9, 0.74), 5)
+    _line(c, [(0, -280), (0, 20)], 4)
+    c.set_source_rgb(0.25, 0.18, 0.12); c.set_line_width(4)
+    for k in range(6):
+        y = -245 + k * 38; c.new_path(); c.move_to(-195, y); c.line_to(-25, y + 3); c.stroke()
+    c.select_font_face("Serif", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(90)
+    txt = lab or "400"; e = c.text_extents(txt); c.set_source_rgb(0.7, 0.1, 0.1); c.move_to(110 - e.width / 2, -110); c.show_text(txt)
+
+
+EXTRA_THINGS.update({"red_shoes": _red_shoes, "dance_stage": _dance_stage, "chronicle": _chronicle})
+LOOKS.update({
+    "troffea": dict(outfit="gown", cloth=(0.75, 0.25, 0.2), cloth2="cream", skin="fair", hair="long", haircol="brown", head="headscarf", headcloth="white", female=True),
+    "troffea_husband": dict(outfit="peasant", cloth=(0.35, 0.45, 0.6), skin="fair", hair="short", haircol="brown", beard="brown", female=False),
+    "dancer_1518": dict(outfit="peasant", cloth=(0.3, 0.55, 0.35), skin="fair", hair="short_curly", haircol="blonde", female=False),
+    "dancer_1518b": dict(outfit="gown", cloth=(0.85, 0.7, 0.3), cloth2="white", skin="fair", hair="braids", haircol="red", female=True),
+    "town_doctor": dict(outfit="robe", cloth="black", cloth2="red", skin="fair", hair="short", haircol="grey", head="cap", headcloth="black", beard="grey", female=False),
+    "councillor_1518": dict(outfit="robe", cloth=(0.55, 0.15, 0.2), skin="fair", hair="receding", haircol="grey", head="cap", headcloth="black", jewel="collar", female=False),
+    "minstrel": dict(outfit="tunic", cloth=(0.9, 0.55, 0.15), cloth2="green", skin="fair", hair="short", haircol="black", head="cap", headcloth="green", female=False),
+})
+
+
+# ---- 19 Dec 2026 Shorts: dinner inside the Crystal Palace Iguanodon ----
+def _iguanodon(c, t, lab):         # Crystal Palace style Iguanodon, facing right. label: "" (horn on nose), "thumb" (no horn, thumb spikes),
+    lab = lab or ""                 # "mould" (open-top half shell: draw as a FRONT thing so diners stand behind it), "stone" (grey statue)
+    g = (0.55, 0.6, 0.6) if lab == "stone" else (0.35, 0.6, 0.3); gd = shade(g, 0.75)
+    for lx, ph in ((-170, 0), (150, 1.5)):              # far legs
+        limb(c, [(lx + 20, -200), (lx + 10, -110), (lx + 25, -5)], [60, 50, 42], gd)
+    blob(c, [(-230, -250), (-420, -200), (-620, -120), (-650, -105), (-560, -150), (-300, -150)], g, 5, 0.4)   # tail
+    if lab == "mould":
+        blob(c, [(-310, -250), (-300, -150), (-150, -95), (150, -95), (300, -150), (320, -250)], g, 5, 0.3)
+        poly(c, [(-310, -250), (320, -250), (320, -262), (-310, -262)], (0.5, 0.36, 0.22), 4)
+    else:
+        blob(c, [(-310, -230), (-200, -370), (100, -380), (300, -300), (300, -150), (0, -95), (-250, -130)], g, 5, 0.45)
+        for k in range(7): ellipse(c, -200 + k * 60, -365 + abs(k - 3) * 6, 14, 10, gd, 3)
+    blob(c, [(250, -250), (330, -340), (400, -380), (470, -370), (500, -335), (440, -300), (350, -230)], g, 5, 0.4)   # neck + head
+    ellipse(c, 440, -355, 9, 9, (1, 1, 1), 3); ellipse(c, 442, -355, 4, 4, INK, 0, stroke=False)
+    _line(c, [(470, -322), (500, -328)], 4)
+    if lab in ("", "stone", "mould"): poly(c, [(470, -372), (488, -430), (500, -368)], (0.95, 0.9, 0.75), 4)          # the famous nose horn
+    for lx in (-140, 180):                              # near legs
+        limb(c, [(lx, -190), (lx - 15, -100), (lx + 5, 0)], [72, 60, 50], g)
+        blob(c, [(lx - 40, 0), (lx - 35, -22), (lx + 45, -22), (lx + 55, 0)], gd, 4, 0.3)
+    if lab == "thumb":
+        for sx in (150, 205): poly(c, [(sx, -120), (sx + 18, -190), (sx + 30, -118)], (0.95, 0.9, 0.75), 4)
+
+
+def _thumb_spike(c, t, lab):       # big Iguanodon hand with the conical thumb spike (insert)
+    blob(c, [(-150, 0), (-170, -150), (-90, -230), (60, -230), (150, -150), (130, 0)], (0.35, 0.6, 0.3), 5, 0.4)
+    for k in range(3): blob(c, [(-60 + k * 60, -225), (-70 + k * 60, -300), (-30 + k * 60, -310), (-20 + k * 60, -228)], (0.35, 0.6, 0.3), 4, 0.4)
+    poly(c, [(-160, -160), (-290, -420), (-110, -215)], (0.96, 0.92, 0.78), 6)
+    if lab: _line(c, [(-300, -440), (-230, -330)], 0)
+
+
+def _ptero_invite(c, t, lab):      # hand-drawn invitation card: a pterodactyl whose spread wing carries the text
+    poly(c, [(-260, 0), (-260, -360), (260, -360), (260, 0)], (0.97, 0.93, 0.82), 5)
+    f = math.sin(t * 3) * 6
+    blob(c, [(-230, -150 + f), (-120, -300), (0, -220), (120, -300), (230, -150 + f), (60, -170), (0, -140), (-60, -170)], (0.6, 0.45, 0.35), 4, 0.3)
+    blob(c, [(-20, -220), (20, -260), (70, -250), (25, -215)], (0.6, 0.45, 0.35), 4, 0.3)
+    c.select_font_face("Serif", cairo.FONT_SLANT_ITALIC, cairo.FONT_WEIGHT_BOLD); c.set_font_size(30); c.set_source_rgb(0.2, 0.12, 0.08)
+    for k, s_ in enumerate(["Dinner in the", "Iguanodon"]):
+        e = c.text_extents(s_); c.move_to(-e.width / 2, -95 + k * 38); c.show_text(s_)
+    c.set_font_size(22); s_ = "31 Dec 1853 - 5 o'clock"; e = c.text_extents(s_); c.move_to(-e.width / 2, -25); c.show_text(s_)
+
+
+def _menu_card(c, t, lab):         # Victorian bill of fare
+    poly(c, [(-190, 0), (-190, -440), (190, -440), (190, 0)], (0.98, 0.95, 0.86), 5)
+    _line(c, [(-170, -20), (-170, -420), (170, -420), (170, -20), (-170, -20)], 2)
+    c.select_font_face("Serif", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_source_rgb(0.5, 0.1, 0.1); c.set_font_size(34)
+    e = c.text_extents("BILL OF FARE"); c.move_to(-e.width / 2, -380); c.show_text("BILL OF FARE")
+    c.set_source_rgb(0.2, 0.15, 0.1); c.set_font_size(26)
+    for k, s_ in enumerate(["Mock Turtle Soup", "Fish", "Removes", "Entrees", "Game", "Sweets", "Dessert", "Wines"]):
+        e = c.text_extents(s_); c.move_to(-e.width / 2, -330 + k * 38); c.show_text(s_)
+
+
+EXTRA_THINGS.update({"iguanodon": _iguanodon, "thumb_spike": _thumb_spike, "ptero_invite": _ptero_invite, "menu_card": _menu_card})
+LOOKS.update({
+    "hawkins": dict(outfit="victorian", cloth=(0.3, 0.3, 0.45), cloth2="white", skin="fair", hair="short", haircol="brown", beard="brown", female=False),
+    "richard_owen": dict(outfit="victorian", cloth="black", cloth2="white", skin="fair", hair="receding", haircol="grey", female=False),
+    "guest_1853": dict(outfit="victorian", cloth="black", cloth2="white", skin="fair", hair="short", haircol="black", head="tophat", female=False),
+    "guest_1853b": dict(outfit="victorian", cloth=(0.35, 0.25, 0.2), cloth2="white", skin="fair", hair="short_curly", haircol="brown", beard="brown", female=False),
+    "miner_1878": dict(outfit="peasant", cloth=(0.35, 0.33, 0.3), skin="fair", hair="short", haircol="black", head="cap", headcloth="grey", female=False),
+})
+
+
+# ---- 19 Dec 2026 Shorts: Caligula's seashells ----
+def _one_shell(c, x, y, r, cc, rot=0.0):
+    c.save(); c.translate(x, y); c.rotate(rot)
+    blob(c, [(-r, 0), (-r * 0.9, -r * 0.7), (0, -r * 1.05), (r * 0.9, -r * 0.7), (r, 0), (0, r * 0.25)], cc, 4, 0.35)
+    c.set_source_rgb(*shade(cc, 0.7)); c.set_line_width(3)
+    for k in range(-2, 3): c.new_path(); c.move_to(0, r * 0.15); c.line_to(k * r * 0.42, -r * 0.9); c.stroke()
+    c.restore()
+
+
+SHELL_COLS = [(0.98, 0.78, 0.7), (0.96, 0.9, 0.75), (0.95, 0.65, 0.5), (0.9, 0.85, 0.95), (0.99, 0.95, 0.88)]
+
+
+def _seashells(c, t, lab):         # little heap of pink/cream scallop shells
+    rnd = random.Random(7)
+    for k in range(int(lab) if lab and lab.isdigit() else 14):
+        _one_shell(c, rnd.uniform(-170, 170) * (1 - k / 30), -20 - rnd.uniform(0, 90) * (k / 14), rnd.uniform(28, 44), SHELL_COLS[k % 5], rnd.uniform(-0.6, 0.6))
+
+
+def _big_shell(c, t, lab):         # one big scallop shell (insert)
+    _one_shell(c, 0, -60, 170, (0.98, 0.78, 0.7), 0.05 * math.sin(t * 2))
+
+
+def _helmet_shells(c, t, lab):     # Roman legionary helmet upside down, overflowing with shells
+    blob(c, [(-150, -150), (-140, -40), (-80, 0), (80, 0), (140, -40), (150, -150)], (0.75, 0.6, 0.3), 5, 0.4)
+    poly(c, [(-170, -150), (170, -150), (170, -170), (-170, -170)], (0.6, 0.45, 0.2), 4)
+    for sx in (-1, 1): blob(c, [(sx * 140, -120), (sx * 215, -110), (sx * 205, -20), (sx * 150, -40)], (0.7, 0.55, 0.28), 4, 0.3)   # cheek guards
+    blob(c, [(-60, -10), (-120, 60), (0, 95), (120, 60), (60, -10)], (0.85, 0.15, 0.15), 4, 0.4)                                    # red crest
+    rnd = random.Random(3)
+    for k in range(9): _one_shell(c, -120 + k * 30, -175 - rnd.uniform(0, 50), rnd.uniform(28, 38), SHELL_COLS[k % 5], rnd.uniform(-0.5, 0.5))
+
+
+def _ballista(c, t, lab):          # Roman bolt-thrower on a wooden stand, aimed right (at the sea)
+    wood = (0.6, 0.4, 0.22)
+    poly(c, [(-120, 0), (-60, -170), (-40, -170), (-90, 0)], wood, 5); poly(c, [(120, 0), (60, -170), (40, -170), (90, 0)], wood, 5)
+    poly(c, [(-200, -160), (220, -200), (222, -230), (-198, -190)], wood, 5)
+    for sx in (40, 120):
+        poly(c, [(sx - 15, -260), (sx + 15, -260), (sx + 15, -130), (sx - 15, -130)], (0.45, 0.3, 0.18), 4)
+    _line(c, [(30, -255), (-170, -200), (130, -255)], 4, (0.9, 0.85, 0.7))
+    _line(c, [(-120, -210), (260, -245)], 8, (0.4, 0.28, 0.16)); poly(c, [(260, -258), (300, -247), (260, -233)], (0.6, 0.6, 0.62), 4)
+
+
+def _lighthouse(c, t, lab):        # tall stone lighthouse tower with a fire on top
+    for k in range(3):
+        w0, w1, y0 = 170 - k * 40, 140 - k * 40, -k * 230
+        poly(c, [(-w0, y0), (-w1, y0 - 230), (w1, y0 - 230), (w0, y0)], (0.88, 0.82, 0.7) if k % 2 == 0 else (0.82, 0.75, 0.62), 5)
+        _arch = (0.25, 0.2, 0.18); poly(c, [(-18, y0 - 150), (-18, y0 - 200), (18, y0 - 200), (18, y0 - 150)], _arch, 3)
+    poly(c, [(-70, -690), (70, -690), (70, -720), (-70, -720)], (0.6, 0.5, 0.4), 4)
+    f = 1 + 0.12 * math.sin(t * 9)
+    blob(c, [(-60, -720), (-40, -800 * f + 0), (0, -760 - 120 * f), (40, -810 * f), (60, -720)], (0.98, 0.55, 0.12), 4, 0.4)
+    blob(c, [(-30, -722), (0, -790 * f), (30, -722)], (1, 0.9, 0.3), 0, 0.4)
+
+
+EXTRA_THINGS.update({"seashells": _seashells, "big_shell": _big_shell, "helmet_shells": _helmet_shells, "ballista": _ballista, "lighthouse": _lighthouse})
+LOOKS.update({
+    "caligula": dict(outfit="toga", cloth="white", cloth2=(0.5, 0.15, 0.45), skin="fair", hair="short", haircol="brown", head="laurel", female=False),
+    "legionary": dict(outfit="soldier", cloth=(0.75, 0.15, 0.15), skin="tan", hair="short", haircol="black", head="helmet", female=False),
+    "legionary_2": dict(outfit="soldier", cloth=(0.75, 0.15, 0.15), skin="fair", hair="short", haircol="brown", head="helmet", female=False),
+    "legionary_nohelm": dict(outfit="soldier", cloth=(0.75, 0.15, 0.15), skin="olive", hair="short_curly", haircol="black", female=False),
+})

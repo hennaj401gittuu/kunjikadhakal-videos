@@ -130,3 +130,8 @@ Example: example_doodle_short.py (Roman urine tax, approved by the owner on 5 De
 - Things: cologne_vial (label), boot_vial, pug (label angry/bite), kangaroo, black_swan, mule, painting (label horse = David's rearing horse, mule = the real crossing), raft_house, chessboard (label flip), cards (label cheat), snuff_box, licorice, gavel, bicorne_hat (label price), hat_boxes (label), ghost_sheet, wallpaper (label mold), radio, green_mist, french_flag. The old "flag" thing is the US flag: use french_flag for France.
 - Captions now keep decimal points in numbers (1.9 no longer shows as 19).
 - Someone "riding" a mule/horse does not work well (they stand on top): show the animal with the person walking beside it, or use painting "mule".
+
+## Added 19 Dec 2026 Shorts (dancing plague 1518, dinner in the Iguanodon, Caligula's seashells)
+- Looks: troffea, troffea_husband, dancer_1518, dancer_1518b, town_doctor, councillor_1518, minstrel, hawkins, richard_owen, guest_1853, guest_1853b, miner_1878, caligula, legionary, legionary_2, legionary_nohelm.
+- Things: red_shoes, dance_stage (front), chronicle (label = number on the page), iguanodon (label "" horn on nose, "thumb", "stone" grey statue, "mould" = open-top shell: FRONT thing, people behind it at y about 0.07 above the mould's y with s 0.62 so faces stay above the captions; use shot "wide"), thumb_spike, ptero_invite, menu_card, seashells (label = count), big_shell, helmet_shells, ballista, lighthouse.
+- Dancing: action "jump" + pose "cheer"/"wave"/"both_out" reads as frantic dancing. "patient" label "out" works as anyone collapsed on the ground.

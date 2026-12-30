@@ -135,3 +135,9 @@ Example: example_doodle_short.py (Roman urine tax, approved by the owner on 5 De
 - Looks: troffea, troffea_husband, dancer_1518, dancer_1518b, town_doctor, councillor_1518, minstrel, hawkins, richard_owen, guest_1853, guest_1853b, miner_1878, caligula, legionary, legionary_2, legionary_nohelm.
 - Things: red_shoes, dance_stage (front), chronicle (label = number on the page), iguanodon (label "" horn on nose, "thumb", "stone" grey statue, "mould" = open-top shell: FRONT thing, people behind it at y about 0.07 above the mould's y with s 0.62 so faces stay above the captions; use shot "wide"), thumb_spike, ptero_invite, menu_card, seashells (label = count), big_shell, helmet_shells, ballista, lighthouse.
 - Dancing: action "jump" + pose "cheer"/"wave"/"both_out" reads as frantic dancing. "patient" label "out" works as anyone collapsed on the ground.
+
+## Added 31 Dec 2026 (The Weirdest Habits of Peter the Great)
+- Looks: peter_tsar (green coat), peter_worker (red shirt + cap, Grand Embassy disguise), peter_old, witsen, evelyn, strickland, wren, swede_soldier, russian_noble, russian_lady, russian_bishop, messenger, bourgeois (French giant), ruysch, workman_ru.
+- Settings: shipyard (Dutch yard with ship ribs + windmill), kunstkamera (cabinet of curiosities), neva (river behind a grassy bank: people stand on land; "neman" puts them in the water).
+- Things: wheelbarrow (label broken), peter_cabin (log cabin painted as brick; label "stone" = inside its stone pavilion), eagle_cup (Great Eagle penalty cup), specimen_jar (label "" two-headed sheep, rooster, tooth), window label "broken", painting label landscape/torn/ship (generic, not Napoleon).
+- Avoid "paper_scraps" outside pirate stories (it shows text), "tudor_garden" outside Tudor plague stories (red crosses); use georgian_garden.

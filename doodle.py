@@ -1761,6 +1761,12 @@ def thing(c, kind, x, y, s=1.0, t=0.0, colr=None):
         poly(c, [(-100, -30), (100, -30), (100, -300), (-100, -300)], (0.95, 0.94, 0.9), lw)
         for (x0, y0) in ((-90, -290), (5, -290), (-90, -160), (5, -160)): poly(c, [(x0, y0), (x0 + 85, y0), (x0 + 85, y0 + 120), (x0, y0 + 120)], glass, 3)
         poly(c, [(-115, -30), (115, -30), (115, -10), (-115, -10)], (0.85, 0.82, 0.75), 4)
+        if colr == "broken":         # smashed panes: white crack lines + glass shards on the sill
+            c.set_source_rgb(0.95, 0.97, 1); c.set_line_width(4)
+            for (cx_, cy_) in ((-48, -230), (48, -100), (-48, -100), (48, -230)):
+                for a in range(6):
+                    c.new_path(); c.move_to(cx_, cy_); c.line_to(cx_ + 46 * math.cos(a * 1.05 + 0.3), cy_ + 58 * math.sin(a * 1.05 + 0.3)); c.stroke()
+            for k in range(5): poly(c, [(-80 + k * 38, -10), (-70 + k * 38, -40), (-58 + k * 38, -10)], (0.75, 0.85, 0.95), 3)
     elif kind == "alarm_clock":      # twin-bell wind-up alarm clock, ringing
         sh_ = math.sin(t * 40) * 6
         c.save(); c.translate(sh_, 0)
@@ -6022,7 +6028,16 @@ def _mule(c, t, lab):              # sturdy brown mule with a saddle, facing rig
 def _painting(c, t, lab):          # gold frame. label "horse" = David's hero on a rearing white horse; "mule" = the real mule in the snow
     poly(c, [(-260, 0), (260, 0), (260, -560), (-260, -560)], GOLD, 8); poly(c, [(-225, -35), (225, -35), (225, -525), (-225, -525)], (0.55, 0.62, 0.72) if lab == "horse" else (0.8, 0.85, 0.92), 6)
     c.save(); c.rectangle(-225, -525, 450, 490); c.clip()
-    if lab == "horse":
+    if lab in ("landscape", "torn", "ship"):   # plain green landscape (or a ship at sea); "torn" adds a big rip
+        if lab == "ship":
+            poly(c, [(-225, -200), (225, -200), (225, -35), (-225, -35)], (0.3, 0.5, 0.75), 4); thing(c, "small_ship", 0, -150, 0.9, t)
+        else:
+            poly(c, [(-225, -230), (-80, -330), (60, -250), (225, -340), (225, -35), (-225, -35)], (0.45, 0.65, 0.35), 4)
+            ellipse(c, 120, -420, 45, 45, (1, 0.85, 0.35), 4)
+        if lab == "torn":
+            blob(c, [(-40, -525), (10, -400), (-30, -300), (30, -180), (0, -35), (70, -35), (90, -200), (50, -310), (90, -420), (40, -525)], (0.35, 0.25, 0.18), 5, 0.2)
+            _line(c, [(-225, -300), (-120, -280), (-60, -320)], 5)
+    elif lab == "horse":
         poly(c, [(-225, -200), (-120, -420), (-20, -260), (80, -470), (225, -230), (225, -35), (-225, -35)], (0.4, 0.4, 0.45), 4)
         c.save(); c.translate(-20, -60); c.rotate(-0.45); c.scale(0.75, 0.75); thing(c, "horse", 0, 0, 1.0, 0, (0.96, 0.95, 0.92)); c.restore()
         person(c, 40, -260, 0.42, outfit="victorian", cloth="navy", cloth2="white", skin="fair", hair="short", haircol="brown", head="bicorne", emo="proud", pose="point")
@@ -6371,4 +6386,131 @@ LOOKS.update({
     "legionary": dict(outfit="soldier", cloth=(0.75, 0.15, 0.15), skin="tan", hair="short", haircol="black", head="helmet", female=False),
     "legionary_2": dict(outfit="soldier", cloth=(0.75, 0.15, 0.15), skin="fair", hair="short", haircol="brown", head="helmet", female=False),
     "legionary_nohelm": dict(outfit="soldier", cloth=(0.75, 0.15, 0.15), skin="olive", hair="short_curly", haircol="black", female=False),
+})
+
+# ---- 31 Dec 2026 long: The Weirdest Habits of Peter the Great ----
+def _wheelbarrow(c, t, lab):        # wooden wheelbarrow, wheel on the right; label "broken" = cracked, wheel off
+    wood = (0.62, 0.42, 0.24); broke = lab == "broken"
+    rot = 0.25 if broke else 0.0
+    c.save(); c.rotate(rot)
+    poly(c, [(-170, -150), (120, -150), (90, -40), (-140, -40)], wood, 5)
+    for k in range(3): _line(c, [(-150 + k * 5, -115 + k * 30), (110 - k * 8, -115 + k * 30)], 3, shade(wood, .7))
+    _line(c, [(-140, -60), (-300, -110)], 10, shade(wood, .8)); _line(c, [(-100, -45), (-270, -80)], 10, shade(wood, .8))
+    _line(c, [(-120, -40), (-130, 0)], 9, shade(wood, .8))
+    if broke: _line(c, [(-40, -150), (-10, -100), (-50, -70), (-20, -40)], 5)
+    c.restore()
+    wx, wy = (150, -20) if broke else (130, -45)
+    ellipse(c, wx, wy, 45, 45, (0.4, 0.28, 0.16), 5)
+    ellipse(c, wx, wy, 10, 10, (0.2, 0.2, 0.2), 3)
+    for a in range(6): _line(c, [(wx, wy), (wx + 40 * math.cos(a + t * (0 if broke else 3)), wy + 40 * math.sin(a + t * (0 if broke else 3)))], 3)
+
+
+def _peter_cabin(c, t, lab):        # small log cabin painted like brick (red lines on white), Dutch-style steep roof; label "stone" = inside a stone pavilion
+    if lab == "stone":
+        poly(c, [(-420, 0), (-420, -520), (420, -520), (420, 0)], (0.78, 0.76, 0.72), 6)
+        for j in range(1, 9): _line(c, [(-418, -j * 58), (418, -j * 58)], 3, (0.6, 0.58, 0.55))
+        poly(c, [(-460, -520), (0, -640), (460, -520)], (0.55, 0.55, 0.6), 6)
+        poly(c, [(-330, -20), (-330, -470), (330, -470), (330, -20)], (0.82, 0.9, 0.95), 5)
+        c.save(); c.translate(0, -22); c.scale(0.95, 0.95); _peter_cabin(c, t, None); c.restore()
+        c.set_source_rgba(1, 1, 1, .25); c.rectangle(-320, -460, 60, 430); c.fill()
+        return
+    w = 260
+    poly(c, [(-w, 0), (-w, -230), (w, -230), (w, 0)], (0.96, 0.93, 0.88), 5)
+    c.set_source_rgb(0.8, 0.2, 0.15); c.set_line_width(4)
+    for j in range(1, 8):
+        y = -j * 28; c.new_path(); c.move_to(-w + 3, y); c.line_to(w - 3, y); c.stroke()
+        for i in range(-5, 6):
+            x = i * 48 + (24 if j % 2 else 0)
+            if -w < x < w: c.new_path(); c.move_to(x, y); c.line_to(x, y + 28); c.stroke()
+    poly(c, [(-w - 40, -230), (0, -430), (w + 40, -230)], (0.45, 0.3, 0.2), 5)
+    poly(c, [(-30, 0), (-30, -130), (30, -130), (30, 0)], (0.5, 0.33, 0.2), 4)
+    for sx in (-1, 1):
+        poly(c, [(sx * 150 - 45, -110), (sx * 150 + 45, -110), (sx * 150 + 45, -180), (sx * 150 - 45, -180)], (0.55, 0.7, 0.82), 4)
+        _line(c, [(sx * 150, -110), (sx * 150, -180)], 3)
+
+
+def _eagle_cup(c, t, lab):          # huge gold goblet with an eagle on the lid (the "Great Eagle" penalty cup)
+    poly(c, [(-130, -420), (130, -420), (95, -190), (-95, -190)], GOLD, 6)
+    poly(c, [(-20, -190), (20, -190), (25, -60), (-25, -60)], shade(GOLD, .85), 5)
+    blob(c, [(-110, 0), (-90, -70), (90, -70), (110, 0)], shade(GOLD, .8), 5, 0.3)
+    c.set_source_rgba(0.6, 0.15, 0.2, .9); c.new_path(); c.arc(0, -420, 120, 3.14, 6.28); c.fill()
+    blob(c, [(-70, -425), (-30, -470), (30, -470), (70, -425)], shade(GOLD, .9), 4, 0.4)
+    for sx in (-1, 1): blob(c, [(0, -470), (sx * 60, -560), (sx * 110, -520), (sx * 40, -480)], (0.35, 0.3, 0.25), 4, 0.4)
+    ellipse(c, 0, -500, 24, 28, (0.35, 0.3, 0.25), 4); poly(c, [(18, -505), (45, -495), (18, -488)], (0.95, 0.75, 0.2), 3)
+
+
+def _specimen_jar(c, t, lab):       # tall glass jar of greenish alcohol with something odd floating; label sheep = two-headed sheep, rooster, tooth
+    poly(c, [(-95, 0), (-95, -330), (95, -330), (95, 0)], (0.72, 0.86, 0.62), 5)
+    poly(c, [(-105, -330), (105, -330), (105, -370), (-105, -370)], (0.55, 0.4, 0.28), 5)
+    bob = 8 * math.sin(t * 1.5)
+    if lab == "rooster":
+        ellipse(c, 0, -150 + bob, 55, 45, (0.95, 0.9, 0.8), 4); ellipse(c, 40, -210 + bob, 22, 22, (0.95, 0.9, 0.8), 4)
+        poly(c, [(35, -232 + bob), (45, -255 + bob), (55, -230 + bob)], (0.85, 0.15, 0.15), 3)
+        for k in range(4): _line(c, [(-30 + k * 20, -110 + bob), (-35 + k * 22, -50 + bob)], 4, (0.9, 0.6, 0.2))
+    elif lab == "tooth":
+        blob(c, [(-45, -210 + bob), (45, -210 + bob), (35, -140 + bob), (15, -100 + bob), (0, -140 + bob), (-15, -100 + bob), (-35, -140 + bob)], (0.98, 0.97, 0.92), 4, 0.4)
+    else:   # two-headed sheep (cute, woolly)
+        for k in range(7): ellipse(c, -40 + (k % 4) * 27, -140 - (k // 4) * 30 + bob, 28, 26, (0.97, 0.97, 0.95), 3)
+        for sx in (-1, 1): ellipse(c, sx * 55, -215 + bob, 22, 26, (0.3, 0.28, 0.28), 3); ellipse(c, sx * 58, -220 + bob, 4, 4, (1, 1, 1), 0)
+    c.set_source_rgba(1, 1, 1, .35); c.rectangle(-80, -320, 18, 300); c.fill()
+
+
+def _bg_shipyard(c, W, H, rnd, t):  # Dutch shipyard: grey-blue sky, windmill, a ship's ribs on the slipway, timber
+    _vgrad(c, W, 0, H * .62, (0.55, 0.7, 0.88), (0.88, 0.9, 0.88))
+    mx = W * .85; poly(c, [(mx - W * .03, H * .62), (mx - W * .02, H * .3), (mx + W * .02, H * .3), (mx + W * .03, H * .62)], (0.55, 0.42, 0.3), 4)
+    for k in range(4):
+        a = t * .6 + k * 1.57; _line(c, [(mx, H * .3), (mx + math.cos(a) * W * .08, H * .3 + math.sin(a) * W * .08)], 10, (0.9, 0.88, 0.8))
+    cx, cy = W * .38, H * .62
+    poly(c, [(cx - W * .3, cy - H * .04), (cx + W * .3, cy - H * .04), (cx + W * .3, cy), (cx - W * .3, cy)], (0.5, 0.36, 0.22), 4)
+    for k in range(9):
+        x = cx - W * .26 + k * W * .065; hh = H * (.22 - abs(k - 4) * .02)
+        c.set_source_rgb(0.45, 0.3, 0.18); c.set_line_width(14); c.new_path(); c.move_to(x - W * .02, cy - H * .04 - hh); c.curve_to(x - W * .02, cy - H * .04, x + W * .02, cy - H * .04, x + W * .02, cy - H * .04 - hh); c.stroke()
+    _floor(c, W, H, H * .62, (0.62, 0.48, 0.3), "planks")
+
+
+def _bg_kunstkamera(c, W, H, rnd, t):   # 1700s cabinet of curiosities: green walls, shelves of jars, arched window
+    _vgrad(c, W, 0, H * .66, (0.42, 0.55, 0.45), (0.33, 0.45, 0.36))
+    n = 3 if H > W else 5
+    for k in range(n):
+        x0 = W * (k + .1) / n; x1 = W * (k + .9) / n
+        if k == n // 2: _arch_window(c, (x0 + x1) / 2, H * .1, W * .07, H * .38); continue
+        poly(c, [(x0, H * .08), (x1, H * .08), (x1, H * .6), (x0, H * .6)], (0.45, 0.3, 0.18), 5)
+        for j in range(3):
+            y = H * (.25 + j * .17); _line(c, [(x0, y), (x1, y)], 8, (0.3, 0.2, 0.12))
+            for i in range(3):
+                jx = x0 + (x1 - x0) * (i + .5) / 3
+                poly(c, [(jx - W * .018, y - 4), (jx - W * .018, y - H * .1), (jx + W * .018, y - H * .1), (jx + W * .018, y - 4)], (0.7, 0.85, 0.6), 3)
+    _floor(c, W, H, H * .66, (0.55, 0.38, 0.25), "planks")
+
+
+EXTRA_THINGS.update({"wheelbarrow": _wheelbarrow, "peter_cabin": _peter_cabin, "eagle_cup": _eagle_cup, "specimen_jar": _specimen_jar})
+def _bg_neva(c, W, H, rnd, t):     # Neva riverbank: sky, far green bank, river band, muddy-grass bank in front
+    _vgrad(c, W, 0, H * .36, (0.5, 0.72, 0.92), (0.88, 0.9, 0.86))
+    c.set_source_rgb(0.42, 0.6, 0.35); c.rectangle(0, H * .33, W, H * .06); c.fill()
+    for k in range(12): ellipse(c, W * k / 11, H * .34, W * .045, H * .035, (0.3, 0.5, 0.28), 3)
+    _vgrad(c, W, H * .38, H * .56, (0.4, 0.62, 0.82), (0.3, 0.5, 0.72))
+    c.set_source_rgba(1, 1, 1, .45); c.set_line_width(4)
+    for k in range(10): x = rnd.uniform(0, W); y = rnd.uniform(H * .41, H * .54); c.new_path(); c.move_to(x + math.sin(t + k) * 20, y); c.line_to(x + 60 + math.sin(t + k) * 20, y); c.stroke()
+    _vgrad(c, W, H * .56, H, (0.5, 0.62, 0.32), (0.42, 0.5, 0.26))
+    c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(0, H * .56); c.line_to(W, H * .56); c.stroke()
+    for k in range(40): x = rnd.uniform(0, W); y = rnd.uniform(H * .6, H); _line(c, [(x, y), (x + 6, y - 16)], 3, (0.3, 0.42, 0.2))
+
+
+EXTRA_BGS.update({"shipyard": _bg_shipyard, "kunstkamera": _bg_kunstkamera, "neva": _bg_neva})
+LOOKS.update({
+    "peter_tsar": dict(outfit="victorian", cloth=(0.15, 0.4, 0.25), cloth2="white", skin="fair", hair="short_curly", haircol="brown", female=False),
+    "peter_worker": dict(outfit="peasant", cloth=(0.75, 0.2, 0.18), cloth2="brown", skin="fair", hair="short_curly", haircol="brown", head="cap", headcloth=(0.3, 0.3, 0.35), female=False),
+    "peter_old": dict(outfit="victorian", cloth=(0.15, 0.4, 0.25), cloth2="white", skin="fair", hair="short_curly", haircol=(0.35, 0.33, 0.32), female=False),
+    "witsen": dict(outfit="victorian", cloth="black", cloth2="white", skin="light", hair="periwig", haircol="brown", female=False),
+    "evelyn": dict(outfit="victorian", cloth=(0.35, 0.25, 0.2), cloth2="white", skin="light", hair="periwig", haircol="grey", female=False),
+    "strickland": dict(outfit="peasant", cloth=(0.45, 0.5, 0.35), cloth2="brown", skin="light", hair="short", haircol="brown", female=False),
+    "wren": dict(outfit="victorian", cloth="navy", cloth2="white", skin="light", hair="periwig", haircol="white", female=False),
+    "swede_soldier": dict(outfit="soldier", cloth=(0.2, 0.3, 0.65), skin="fair", hair="short", haircol="blonde", head="cocked_hat", female=False),
+    "russian_noble": dict(outfit="victorian", cloth="maroon", cloth2="white", skin="fair", hair="periwig", haircol="brown", female=False),
+    "russian_lady": dict(outfit="gown", cloth=(0.55, 0.75, 0.9), cloth2="cream", skin="light", hair="bun", haircol="brown", jewel="pearls", female=True),
+    "russian_bishop": dict(outfit="robe", cloth="black", skin="fair", hair="long", haircol="grey", beard="grey", female=False),
+    "messenger": dict(outfit="tunic", cloth=(0.8, 0.5, 0.15), cloth2="brown", skin="fair", hair="short", haircol="black", head="cap", headcloth=(0.2, 0.3, 0.6), female=False),
+    "bourgeois": dict(outfit="victorian", cloth=(0.6, 0.35, 0.2), cloth2="white", skin="fair", hair="short", haircol="black", female=False),
+    "ruysch": dict(outfit="robe", cloth="black", skin="light", hair="periwig", haircol="white", female=False),
+    "workman_ru": dict(outfit="peasant", cloth=(0.6, 0.55, 0.45), cloth2="brown", skin="fair", hair="short", haircol="blonde", beard="blonde", female=False),
 })

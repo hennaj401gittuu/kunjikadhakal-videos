@@ -141,3 +141,8 @@ Example: example_doodle_short.py (Roman urine tax, approved by the owner on 5 De
 - Settings: shipyard (Dutch yard with ship ribs + windmill), kunstkamera (cabinet of curiosities), neva (river behind a grassy bank: people stand on land; "neman" puts them in the water).
 - Things: wheelbarrow (label broken), peter_cabin (log cabin painted as brick; label "stone" = inside its stone pavilion), eagle_cup (Great Eagle penalty cup), specimen_jar (label "" two-headed sheep, rooster, tooth), window label "broken", painting label landscape/torn/ship (generic, not Napoleon).
 - Avoid "paper_scraps" outside pirate stories (it shows text), "tudor_garden" outside Tudor plague stories (red crosses); use georgian_garden.
+
+## Added 31 Dec 2026 Shorts (Empress Anna's Ice Palace, Egyptian sick notes, Uxbridge's leg)
+- Looks: empress_anna, golitsyn (jester), avdotya, avdotya_plain, ru_guard, ru_worker, egypt_scribe, egypt_worker, egypt_worker2, egypt_foreman, uxbridge (no hat), uxbridge_old, wellington (cocked_hat; "bicorne" has a French cockade), monsieur_paris, madame_paris, king_prussia, army_surgeon. Head: jester.
+- Settings: ice_palace (winter night, ice palace, snow), ice_room (inside: ice-block walls), valley_kings (cliffs + tomb door), egypt_village (Deir el-Medina mud-brick street).
+- Things: ice_bed, ice_elephant (sprays water), cage_top (front, on an elephant's back: elephant y 0.8 s 1.25 -> cage y 0.555, people y 0.55 s 0.55), ice_fireplace, ice_cupboard, ice_block, sheepskin, pearl_necklace, reindeer, goat, ostracon (label "case" = museum case), scorpion, sore_eye, willow, wood_chair, furnace. "gravestone" takes a label (e.g. "THE LEG").

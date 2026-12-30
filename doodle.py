@@ -6514,3 +6514,278 @@ LOOKS.update({
     "ruysch": dict(outfit="robe", cloth="black", skin="light", hair="periwig", haircol="white", female=False),
     "workman_ru": dict(outfit="peasant", cloth=(0.6, 0.55, 0.45), cloth2="brown", skin="fair", hair="short", haircol="blonde", beard="blonde", female=False),
 })
+
+
+# ---- 31 Dec 2026 Shorts: Empress Anna's Ice Palace (1740) ----
+ICE = (0.72, 0.88, 0.97); ICE2 = (0.55, 0.76, 0.92)
+
+
+def _ice_shine(c, x0, y0, x1, y1):
+    c.set_source_rgba(1, 1, 1, 0.55); c.set_line_width(7); c.new_path(); c.move_to(x0, y0); c.line_to(x1, y1); c.stroke()
+
+
+def _ice_palace_bld(c, W, H, base, w, h):      # the ice palace facade: blocks, windows, balustrade, statues
+    x0 = W / 2 - w / 2
+    poly(c, [(x0, base), (x0 + w, base), (x0 + w, base - h), (x0, base - h)], ICE, 6)
+    for j in range(1, 6):
+        y = base - h * j / 6; c.set_source_rgba(0.4, 0.6, 0.8, .6); c.set_line_width(3); c.new_path(); c.move_to(x0, y); c.line_to(x0 + w, y); c.stroke()
+    poly(c, [(x0 - w * .04, base - h), (x0 + w * 1.04, base - h), (x0 + w * 1.04, base - h * 1.07), (x0 - w * .04, base - h * 1.07)], ICE2, 5)
+    for k in range(9): ellipse(c, x0 + w * (k + .5) / 9, base - h * 1.12, w * .018, h * .05, ICE, 3)
+    for k in range(5):
+        wx = x0 + w * (k + .5) / 5
+        poly(c, [(wx - w * .045, base - h * .2), (wx + w * .045, base - h * .2), (wx + w * .045, base - h * .62), (wx - w * .045, base - h * .62)], (0.35, 0.55, 0.78), 4)
+        if k == 2: poly(c, [(wx - w * .06, base), (wx + w * .06, base), (wx + w * .06, base - h * .45), (wx - w * .06, base - h * .45)], (0.3, 0.5, 0.72), 5)
+    _ice_shine(c, x0 + w * .05, base - h * .9, x0 + w * .2, base - h * .7)
+    _ice_shine(c, x0 + w * .7, base - h * .8, x0 + w * .85, base - h * .6)
+
+
+def _bg_ice_palace(c, W, H, rnd, t):       # winter night: dark blue sky, stars, ice palace, frozen Neva, snowy ground
+    _vgrad(c, W, 0, H * .6, (0.12, 0.18, 0.38), (0.38, 0.5, 0.72))
+    for k in range(40): ellipse(c, rnd.uniform(0, W), rnd.uniform(0, H * .3), 3, 3, (1, 1, 0.9), 0, stroke=False)
+    poly(c, [(0, H * .48), (W * .1, H * .44), (W * .9, H * .44), (W, H * .48), (W, H * .6), (0, H * .6)], (0.6, 0.72, 0.85), 4)
+    _ice_palace_bld(c, W, H, H * .58, W * (0.8 if H > W else 0.5), H * (0.2 if H > W else 0.36))
+    _vgrad(c, W, H * .58, H, (0.9, 0.94, 1.0), (0.78, 0.86, 0.95))
+    c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(0, H * .58); c.line_to(W, H * .58); c.stroke()
+    c.set_source_rgba(1, 1, 1, .85)
+    for k in range(60):
+        x = (rnd.uniform(0, W) + t * 25) % W; y = (rnd.uniform(0, H) + t * rnd.uniform(40, 90)) % H
+        c.new_path(); c.arc(x, y, rnd.uniform(3, 7), 0, 6.3); c.fill()
+
+
+def _bg_ice_room(c, W, H, rnd, t):         # inside the ice palace: translucent blue block walls, ice floor
+    _vgrad(c, W, 0, H * .66, (0.62, 0.8, 0.94), (0.5, 0.7, 0.88))
+    bw, bh = W / 6, H * .07
+    for j in range(10):
+        y = j * bh
+        if y > H * .66: break
+        off = (j % 2) * bw / 2
+        for k in range(-1, 8):
+            x = k * bw + off; c.set_source_rgba(0.35, 0.55, 0.78, .55); c.set_line_width(3); c.rectangle(x, y, bw, bh); c.stroke()
+    _arch_window(c, W * .5, H * .1, W * .12, H * .3, glass=(0.82, 0.92, 1.0))
+    for k in range(5): _ice_shine(c, W * (.08 + k * .2), H * .15, W * (.14 + k * .2), H * .05)
+    _vgrad(c, W, H * .66, H, (0.8, 0.9, 0.98), (0.68, 0.82, 0.94))
+    c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(0, H * .66); c.line_to(W, H * .66); c.stroke()
+    for k in range(8): _ice_shine(c, rnd.uniform(0, W), rnd.uniform(H * .7, H), rnd.uniform(0, W), rnd.uniform(H * .7, H))
+
+
+def _ice_bed(c, t, lab):                   # bed carved from ice, ice pillows, ice curtains
+    poly(c, [(-260, 0), (-240, 0), (-240, -120), (-260, -120)], ICE2, 5); poly(c, [(240, 0), (260, 0), (260, -120), (240, -120)], ICE2, 5)
+    poly(c, [(-280, -110), (280, -110), (280, -190), (-280, -190)], ICE, 6)
+    poly(c, [(-280, -190), (-250, -190), (-250, -480), (-280, -480)], ICE2, 5)
+    blob(c, [(-250, -470), (-120, -500), (0, -470), (-60, -300), (-200, -260), (-250, -300)], (0.8, 0.92, 1.0), 4, .4)
+    for px in (-170, -60): poly(c, [(px - 50, -190), (px + 50, -190), (px + 45, -235), (px - 45, -235)], (0.86, 0.95, 1.0), 4)
+    _ice_shine(c, -200, -170, -120, -130); _ice_shine(c, 100, -175, 200, -130)
+
+
+def _ice_elephant(c, t, lab):              # life-size elephant of ice, water spraying from its trunk
+    for lx in (-110, -50, 50, 110): poly(c, [(lx - 30, -150), (lx + 30, -150), (lx + 28, 0), (lx - 28, 0)], ICE2, 5)
+    blob(c, [(-190, -180), (-160, -320), (0, -370), (150, -320), (180, -190), (110, -120), (-120, -120)], ICE, 6, 0.45)
+    limb(c, [(250, -290), (320, -260), (350, -330), (370, -420)], [80, 62, 46, 36], ICE)
+    ellipse(c, 205, -320, 95, 90, ICE, 6); blob(c, [(130, -390), (60, -370), (50, -260), (110, -210), (165, -260)], ICE2, 6)
+    ellipse(c, 232, -345, 10, 12, (0.2, 0.35, 0.55), 0, stroke=False)
+    _ice_shine(c, -120, -320, -40, -350); _ice_shine(c, 180, -380, 230, -390)
+    c.set_source_rgba(0.6, 0.85, 1.0, .9)
+    for k in range(14):
+        ph = (t * 1.3 + k / 14) % 1; a = -1.3 + k * .07
+        x = 370 + math.cos(a) * 260 * ph; y = -430 - math.sin(-a) * 260 * ph + 500 * ph * ph
+        c.new_path(); c.arc(x, y, 10 - 5 * ph, 0, 6.3); c.fill()
+    if lab == "cage":                      # cage on its back with the couple inside
+        poly(c, [(-130, -360), (110, -360), (110, -560), (-130, -560)], None, 0) if False else None
+        c.set_source_rgb(*INK); c.set_line_width(7)
+        for k in range(7): x = -130 + k * 40; c.new_path(); c.move_to(x, -365); c.line_to(x, -560); c.stroke()
+        c.new_path(); c.move_to(-140, -560); c.line_to(120, -560); c.move_to(-140, -365); c.line_to(120, -365); c.stroke()
+
+
+def _cage_top(c, t, lab):                  # cage strapped on an elephant: draw at the elephant's back
+    c.set_source_rgb(0.55, 0.38, 0.2); c.set_line_width(9)
+    for k in range(7): x = -150 + k * 50; c.new_path(); c.move_to(x, 0); c.line_to(x, -260); c.stroke()
+    c.set_line_width(12); c.new_path(); c.move_to(-165, 0); c.line_to(165, 0); c.move_to(-165, -260); c.line_to(165, -260); c.stroke()
+    poly(c, [(-180, -260), (180, -260), (0, -330)], (0.8, 0.2, 0.2), 5)
+
+
+def _ice_fireplace(c, t, lab):             # fireplace of ice with ice logs
+    poly(c, [(-200, 0), (200, 0), (200, -320), (-200, -320)], ICE, 6)
+    poly(c, [(-220, -320), (220, -320), (220, -360), (-220, -360)], ICE2, 5)
+    poly(c, [(-130, 0), (130, 0), (130, -210), (-130, -210)], (0.35, 0.55, 0.78), 5)
+    for k, (lx, ly) in enumerate(((-60, -25), (60, -25), (0, -70))):
+        ellipse(c, lx, ly, 70, 22, (0.82, 0.94, 1.0), 4); ellipse(c, lx + 62, ly, 12, 18, (0.65, 0.85, 0.98), 3)
+    _ice_shine(c, -170, -290, -110, -250)
+
+
+def _ice_cupboard(c, t, lab):              # ice cupboard with ice glasses and plates
+    poly(c, [(-180, 0), (180, 0), (180, -420), (-180, -420)], ICE, 6)
+    for j in range(3):
+        y = -110 - j * 110; _line(c, [(-170, y), (170, y)], 6, ICE2)
+        for k in range(4):
+            x = -120 + k * 80
+            if j == 1: ellipse(c, x, y - 40, 32, 32, (0.88, 0.96, 1.0), 4)
+            else: poly(c, [(x - 18, y - 80), (x + 18, y - 80), (x + 6, y - 35), (x + 6, y), (x - 6, y), (x - 6, y - 35)], (0.88, 0.96, 1.0), 3)
+    _ice_shine(c, -150, -400, -100, -330)
+
+
+def _ice_block(c, t, lab):                 # one big block of river ice
+    poly(c, [(-120, 0), (120, 0), (140, -150), (-100, -160)], ICE, 6); poly(c, [(-100, -160), (140, -150), (110, -190), (-130, -195)], (0.85, 0.95, 1.0), 5)
+    _ice_shine(c, -80, -120, -20, -60)
+
+
+def _sheepskin(c, t, lab):                 # warm sheepskin coat
+    blob(c, [(-150, 0), (-170, -260), (-90, -380), (0, -350), (90, -380), (170, -260), (150, 0)], (0.85, 0.72, 0.52), 6, .4)
+    for k in range(14): ellipse(c, -120 + (k % 5) * 60, -60 - (k // 5) * 90, 26, 20, (0.95, 0.9, 0.8), 3)
+    _line(c, [(0, -350), (0, 0)], 6)
+
+
+def _pearl_necklace(c, t, lab):            # string of pearls
+    for k in range(17):
+        a = math.pi * (0.1 + 0.8 * k / 16); ellipse(c, math.cos(a) * 140, -math.sin(a) * -120 - 140, 18, 18, (0.97, 0.95, 0.9), 3)
+    c.set_source_rgba(1, 1, 1, .8); c.new_path(); c.arc(-60, -60, 6, 0, 6.3); c.fill()
+
+
+def _reindeer(c, t, lab):                  # reindeer pulling a sledge
+    for lx in (-80, -40, 50, 90): poly(c, [(lx - 10, -140), (lx + 10, -140), (lx + 9, 0), (lx - 9, 0)], (0.5, 0.36, 0.24), 4)
+    ellipse(c, 0, -170, 120, 55, (0.6, 0.45, 0.3), 5)
+    limb(c, [(100, -190), (140, -260)], [40, 34], (0.6, 0.45, 0.3)); ellipse(c, 165, -275, 45, 30, (0.6, 0.45, 0.3), 5)
+    ellipse(c, 182, -285, 6, 6, INK, 0, stroke=False)
+    for sx in (-1, 1): _line(c, [(140, -300), (120 + sx * 30, -380), (100 + sx * 60, -420)], 8, (0.45, 0.32, 0.2)); _line(c, [(125 + sx * 20, -350), (160 + sx * 30, -380)], 6, (0.45, 0.32, 0.2))
+    poly(c, [(-330, -20), (-130, -20), (-110, -80), (-330, -80)], (0.7, 0.2, 0.2), 5); _line(c, [(-110, -60), (-60, -150)], 4)
+
+
+def _goat(c, t, lab):
+    for lx in (-60, -30, 40, 70): poly(c, [(lx - 8, -100), (lx + 8, -100), (lx + 7, 0), (lx - 7, 0)], (0.85, 0.82, 0.76), 4)
+    ellipse(c, 0, -125, 95, 45, (0.93, 0.9, 0.84), 5); ellipse(c, 105, -175, 38, 30, (0.93, 0.9, 0.84), 5)
+    _line(c, [(95, -200), (70, -240), (45, -240)], 7, (0.55, 0.45, 0.35)); ellipse(c, 118, -180, 5, 5, INK, 0, stroke=False)
+    poly(c, [(110, -150), (120, -120), (100, -125)], (0.85, 0.82, 0.76), 3)
+
+
+def _h_jester(c, cx, cy, r, lw, cloth):     # jester's cap with two bells
+    for sx, cc in ((-1, (0.85, 0.2, 0.2)), (1, (0.95, 0.78, 0.15))):
+        blob(c, [(cx, cy - r * 1.0), (cx + sx * r * 0.9, cy - r * 0.6), (cx + sx * r * 1.6, cy - r * 1.6), (cx + sx * r * 0.6, cy - r * 1.4)], cc, lw, .4)
+        ellipse(c, cx + sx * r * 1.62, cy - r * 1.62, r * .16, r * .16, (0.98, 0.85, 0.2), lw * .6)
+    poly(c, [(cx - r * 1.0, cy - r * 0.45), (cx + r * 1.0, cy - r * 0.45), (cx + r * 0.9, cy - r * 0.8), (cx - r * 0.9, cy - r * 0.8)], (0.25, 0.45, 0.8), lw)
+
+
+EXTRA_HEADS["jester"] = _h_jester
+EXTRA_BGS.update({"ice_palace": _bg_ice_palace, "ice_room": _bg_ice_room})
+EXTRA_THINGS.update({"ice_bed": _ice_bed, "ice_elephant": _ice_elephant, "cage_top": _cage_top, "ice_fireplace": _ice_fireplace,
+                     "ice_cupboard": _ice_cupboard, "ice_block": _ice_block, "sheepskin": _sheepskin, "pearl_necklace": _pearl_necklace,
+                     "reindeer": _reindeer, "goat": _goat})
+LOOKS.update({
+    "empress_anna": dict(outfit="gown", cloth=(0.55, 0.12, 0.2), cloth2="gold", skin="light", hair="bun", haircol="black", head="crown", jewel="pearls", female=True),
+    "golitsyn": dict(outfit="tunic", cloth=(0.85, 0.2, 0.2), cloth2=(0.95, 0.78, 0.15), skin="fair", hair="short", haircol="grey", head="jester", female=False),
+    "avdotya": dict(outfit="peasant", cloth=(0.3, 0.5, 0.75), cloth2="cream", skin="tan", hair="braids", haircol="black", jewel="pearls", female=True),
+    "avdotya_plain": dict(outfit="peasant", cloth=(0.3, 0.5, 0.75), cloth2="cream", skin="tan", hair="braids", haircol="black", female=True),
+    "ru_guard": dict(outfit="victorian", cloth=(0.15, 0.4, 0.25), cloth2="white", skin="fair", hair="short", haircol="brown", head="cocked_hat", female=False),
+    "ru_worker": dict(outfit="peasant", cloth=(0.5, 0.35, 0.25), cloth2="brown", skin="fair", hair="short", haircol="blonde", beard="blonde", head="cap", headcloth=(0.3, 0.3, 0.35), female=False),
+})
+
+
+# ---- 31 Dec 2026 Shorts: Deir el-Medina absence register (EA 5634) ----
+def _ostracon(c, t, lab):                  # limestone flake with hieratic columns; red notes above black dates; label "case" = in a museum case
+    blob(c, [(-230, -20), (-250, -250), (-170, -400), (40, -430), (220, -360), (250, -120), (190, 0)], (0.93, 0.88, 0.76), 6, .35)
+    rr = random.Random(5)
+    for col_ in range(6):
+        x = -170 + col_ * 65
+        for k in range(9):
+            y = -360 + k * 36
+            if y > -50: break
+            red = k % 3 == 0
+            c.set_source_rgb(*((0.78, 0.15, 0.1) if red else (0.15, 0.12, 0.1))); c.set_line_width(5)
+            c.new_path(); c.move_to(x + rr.uniform(-6, 6), y); c.curve_to(x + 20, y - 10, x + 25, y + 10, x + 40 + rr.uniform(-8, 8), y + 4); c.stroke()
+    if lab == "case":
+        c.set_source_rgba(0.75, 0.9, 1.0, .25); c.rectangle(-300, -480, 600, 480); c.fill()
+        c.set_source_rgb(*INK); c.set_line_width(6); c.rectangle(-300, -480, 600, 480); c.stroke()
+        poly(c, [(-330, 0), (330, 0), (330, 60), (-330, 60)], (0.35, 0.25, 0.2), 5)
+        _line(c, [(-260, -450), (-200, -380)], 8, (1, 1, 1))
+
+
+def _scorpion(c, t, lab):                  # cartoon scorpion with a curled tail
+    col_ = (0.75, 0.45, 0.15)
+    for sx in (-1, 1):
+        for k in range(3): _line(c, [(sx * 40, -30 - k * 18), (sx * 90, -10 - k * 22), (sx * 110, 0 - k * 10)], 7, shade(col_, .8))
+        limb(c, [(sx * 30, -80), (sx * 90, -120), (sx * 130, -150)], [22, 18, 16], col_)
+        blob(c, [(sx * 120, -150), (sx * 170, -190), (sx * 175, -150), (sx * 150, -135)], col_, 4, .4)
+    ellipse(c, 0, -50, 50, 70, col_, 5)
+    wig = math.sin(t * 5) * 8
+    limb(c, [(0, 10), (10, 60), (70, 75), (120, 20), (125 + wig, -70)], [34, 30, 26, 22, 18], col_)
+    poly(c, [(115 + wig, -70), (128 + wig, -115), (140 + wig, -68)], (0.3, 0.15, 0.08), 4)
+    for sx in (-14, 14): ellipse(c, sx, -95, 7, 7, INK, 0, stroke=False)
+
+
+def _sore_eye(c, t, lab):                  # big red, watering eye
+    blob(c, [(-220, -150), (-100, -250), (100, -250), (220, -150), (100, -50), (-100, -50)], (0.98, 0.85, 0.82), 6, .45)
+    for k in range(6):
+        a = k * 1.05; c.set_source_rgb(0.85, 0.2, 0.2); c.set_line_width(4); c.new_path(); c.move_to(math.cos(a) * 190, -150 + math.sin(a) * 70); c.line_to(math.cos(a) * 110, -150 + math.sin(a) * 50); c.stroke()
+    ellipse(c, 0, -150, 75, 75, (0.45, 0.3, 0.15), 5); ellipse(c, 0, -150, 35, 35, INK, 0, stroke=False); ellipse(c, -20, -170, 12, 12, (1, 1, 1), 0, stroke=False)
+    ph = (t * .8) % 1; blob(c, [(200, -130 + ph * 160), (215, -100 + ph * 160), (200, -85 + ph * 160), (185, -100 + ph * 160)], (0.6, 0.85, 1.0), 3, .5)
+
+
+def _bg_valley_kings(c, W, H, rnd, t):     # Valley of the Kings: hot sky, golden cliffs, tomb doorway cut in the rock
+    _vgrad(c, W, 0, H * .5, (0.98, 0.78, 0.45), (1.0, 0.9, 0.7))
+    blob(c, [(-50, H * .62), (-30, H * .3), (W * .2, H * .22), (W * .4, H * .3), (W * .6, H * .2), (W * .85, H * .28), (W + 50, H * .25), (W + 50, H * .62)], (0.85, 0.62, 0.35), 6, .35)
+    for k in range(8): _line(c, [(W * k / 7, H * .3), (W * k / 7 + 30, H * .55)], 4, (0.7, 0.48, 0.25))
+    poly(c, [(W * .42, H * .62), (W * .58, H * .62), (W * .58, H * .44), (W * .42, H * .44)], (0.2, 0.13, 0.08), 6)
+    poly(c, [(W * .4, H * .44), (W * .6, H * .44), (W * .6, H * .41), (W * .4, H * .41)], (0.8, 0.58, 0.32), 5)
+    _vgrad(c, W, H * .62, H, (0.92, 0.78, 0.52), (0.85, 0.7, 0.45))
+    c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(0, H * .62); c.line_to(W, H * .62); c.stroke()
+    for k in range(25): ellipse(c, rnd.uniform(0, W), rnd.uniform(H * .66, H), rnd.uniform(8, 20), rnd.uniform(5, 10), (0.78, 0.62, 0.4), 3)
+
+
+def _bg_egypt_village(c, W, H, rnd, t):    # Deir el-Medina: walled village street of mud-brick houses
+    _vgrad(c, W, 0, H * .45, (0.55, 0.78, 0.95), (0.95, 0.88, 0.7))
+    blob(c, [(-50, H * .4), (W * .3, H * .3), (W * .7, H * .33), (W + 50, H * .28), (W + 50, H * .45), (-50, H * .45)], (0.85, 0.62, 0.35), 5, .4)
+    n = 3 if H > W else 5
+    for k in range(n):
+        x0 = W * k / n + 6; x1 = W * (k + 1) / n - 6; top = H * (.36 + (k % 2) * .03)
+        poly(c, [(x0, H * .62), (x1, H * .62), (x1, top), (x0, top)], (0.88, 0.75, 0.55) if k % 2 else (0.92, 0.82, 0.62), 5)
+        poly(c, [((x0 + x1) / 2 - W * .04, H * .62), ((x0 + x1) / 2 + W * .04, H * .62), ((x0 + x1) / 2 + W * .04, H * .5), ((x0 + x1) / 2 - W * .04, H * .5)], (0.45, 0.3, 0.18), 5)
+        poly(c, [(x0 + W * .03, top + H * .04), (x0 + W * .08, top + H * .04), (x0 + W * .08, top + H * .07), (x0 + W * .03, top + H * .07)], (0.3, 0.2, 0.12), 4)
+    _vgrad(c, W, H * .62, H, (0.9, 0.78, 0.55), (0.82, 0.68, 0.45))
+    c.set_source_rgb(*INK); c.set_line_width(5); c.new_path(); c.move_to(0, H * .62); c.line_to(W, H * .62); c.stroke()
+
+
+EXTRA_THINGS.update({"ostracon": _ostracon, "scorpion": _scorpion, "sore_eye": _sore_eye})
+EXTRA_BGS.update({"valley_kings": _bg_valley_kings, "egypt_village": _bg_egypt_village})
+LOOKS.update({
+    "egypt_scribe": dict(outfit="egypt_kilt", cloth="white", skin="brown", hair="egypt_bob", haircol="black", female=False),
+    "egypt_worker": dict(outfit="egypt_kilt", cloth=(0.92, 0.88, 0.78), skin="brown", hair="short", haircol="black", female=False),
+    "egypt_worker2": dict(outfit="egypt_kilt", cloth=(0.92, 0.88, 0.78), skin="tan", hair="short_curly", haircol="black", female=False),
+    "egypt_foreman": dict(outfit="egypt_kilt", cloth="white", skin="brown", hair="egypt_bob", haircol="black", jewel="collar", female=False),
+})
+
+
+# ---- 31 Dec 2026 Shorts: Lord Uxbridge's leg (Waterloo 1815) ----
+def _willow(c, t, lab):                    # weeping willow tree
+    poly(c, [(-35, 0), (35, 0), (25, -330), (-25, -330)], (0.45, 0.32, 0.2), 5)
+    blob(c, [(-260, -120), (-280, -380), (-120, -560), (120, -560), (280, -380), (260, -120), (150, -220), (0, -180), (-150, -220)], (0.45, 0.65, 0.3), 6, .4)
+    for k in range(14):
+        x = -230 + k * 35; sw = math.sin(t * 1.5 + k) * 6
+        _line(c, [(x, -400 + abs(k - 7) * 15), (x + sw, -150 + abs(k - 7) * 8)], 5, (0.32, 0.5, 0.22))
+
+
+def _wood_chair(c, t, lab):                # plain wooden chair
+    wd = (0.55, 0.36, 0.2)
+    for lx in (-80, 80): poly(c, [(lx - 10, 0), (lx + 10, 0), (lx + 10, -170), (lx - 10, -170)], wd, 4)
+    poly(c, [(-100, -170), (100, -170), (100, -200), (-100, -200)], wd, 5)
+    for lx in (-80, 80): poly(c, [(lx - 10, -200), (lx + 10, -200), (lx + 10, -420), (lx - 10, -420)], wd, 4)
+    for y in (-300, -400): poly(c, [(-90, y), (90, y), (90, y + 25), (-90, y + 25)], wd, 4)
+
+
+def _furnace(c, t, lab):                   # cast-iron heating furnace with fire inside
+    poly(c, [(-170, 0), (170, 0), (170, -380), (-170, -380)], (0.25, 0.25, 0.28), 6)
+    poly(c, [(-40, -380), (40, -380), (40, -560), (-40, -560)], (0.3, 0.3, 0.33), 5)
+    poly(c, [(-110, -60), (110, -60), (110, -250), (-110, -250)], (0.12, 0.08, 0.06), 5)
+    for k in range(5):
+        fx_ = -80 + k * 40; h = 90 + 40 * math.sin(t * 6 + k)
+        blob(c, [(fx_ - 25, -70), (fx_, -70 - h), (fx_ + 25, -70)], (1.0, 0.55 + 0.1 * (k % 2), 0.1), 3, .5)
+    for k in range(4): ellipse(c, -120 + k * 80, -320, 18, 18, (0.45, 0.45, 0.5), 3)
+
+
+EXTRA_THINGS.update({"willow": _willow, "wood_chair": _wood_chair, "furnace": _furnace})
+LOOKS.update({
+    "uxbridge": dict(outfit="victorian", cloth=(0.15, 0.2, 0.5), cloth2="gold", skin="light", hair="short_curly", haircol="brown", female=False),
+    "uxbridge_old": dict(outfit="victorian", cloth="navy", cloth2="white", skin="light", hair="short", haircol="white", female=False),
+    "wellington": dict(outfit="victorian", cloth=(0.12, 0.12, 0.16), cloth2="white", skin="light", hair="short", haircol="grey", head="cocked_hat", female=False),
+    "monsieur_paris": dict(outfit="victorian", cloth=(0.5, 0.35, 0.2), cloth2="white", skin="light", hair="receding", haircol="black", female=False),
+    "madame_paris": dict(outfit="gown", cloth=(0.25, 0.25, 0.3), cloth2="white", skin="light", hair="bun", haircol="grey", female=True),
+    "king_prussia": dict(outfit="victorian", cloth=(0.15, 0.15, 0.3), cloth2="gold", skin="light", hair="short", haircol="brown", head="crown", female=False),
+    "army_surgeon": dict(outfit="victorian", cloth=(0.3, 0.3, 0.3), cloth2="white", skin="light", hair="short", haircol="brown", female=False),
+})

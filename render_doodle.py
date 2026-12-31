@@ -28,6 +28,7 @@ FONTS = os.path.expanduser("~/.fonts")
 
 
 def seg_dur(i):
+    if not os.path.exists(f"vo/{i:03d}.wav.json"): return 2.5   # not voiced yet (render can start while TTS runs)
     m = json.load(open(f"vo/{i:03d}.wav.json"))
     if not m["dur"]: return 2.5
     return round(max(1.6, LEAD + m["dur"]), 3)

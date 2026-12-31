@@ -151,3 +151,9 @@ Example: example_doodle_short.py (Roman urine tax, approved by the owner on 5 De
 - Looks: elizabeth (white painted face, red curls, crown, lace ruff + pearls), elizabeth_plain, elizabeth_young, elizabeth_wigless (grey hair, no wig/makeup), elizabeth_old, melville, aylmer (bishop), fenotus (doctor), oxford, essex, essex_muddy, cecil, dudley, egerton, hentzner, lady_in_waiting, lady_in_waiting_2, mary_scots, jonson, aubrey. Skin "white" (painted face). Jewel "ruff" / "ruff_pearls" (Elizabethan lace ruff).
 - Things: virginals (keyboard with music notes), holly_bush (actor dressed as a bush), mermaid (lake float with Triton), cushions, portrait_queen (label "young" = Mask of Youth, "old" = wrinkled grey queen).
 - "calendar" shows Roman names: for "N years" use sign label "7 YEARS". A look's own head overrides a per-person "head".
+
+## Added 1 Jan 2027 Shorts (Darwin's rhea, Coolidge's raccoon, Great Wall sticky rice)
+- Looks: darwin_young, cambridge_student, cambridge_student_2, martens, beagle_sailor, coolidge, grace_coolidge, ms_farmer, ming_worker, ming_worker_2, rice_farmer, zhang (modern scientist), restorer.
+- Settings: white_house (north front, lawn), coolidge_room (1920s room with fireplace), great_wall (wall over green hills), lab_modern.
+- Things: rhea (label "parts" = rescued head/legs/wing on a plate, "stuffed" = museum specimen with plaque), owl (label "plate" = roasted), puma, raccoon (label crate/plate/bath/bulb/leash/collar ("REBECCA")/crown/lap), lightbulb (label loose), houseplant (label spilled), rac_meal, rice_pot, rice_bowl, mortar_tub, stone_bridge, crystals, brick_weed (insert y ~1.14 so the weed sits below the captions), bulldozer, ming_tomb.
+- Food on a dining_table (front, y 0.93, s 1.3) reads best at y 0.8, s 1.0-1.2. Don't give a standing person "y" 0.86 with a front pot: they get huge; leave y out and put the pot at y 0.97, s 1.6.

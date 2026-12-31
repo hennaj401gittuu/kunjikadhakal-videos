@@ -146,3 +146,8 @@ Example: example_doodle_short.py (Roman urine tax, approved by the owner on 5 De
 - Looks: empress_anna, golitsyn (jester), avdotya, avdotya_plain, ru_guard, ru_worker, egypt_scribe, egypt_worker, egypt_worker2, egypt_foreman, uxbridge (no hat), uxbridge_old, wellington (cocked_hat; "bicorne" has a French cockade), monsieur_paris, madame_paris, king_prussia, army_surgeon. Head: jester.
 - Settings: ice_palace (winter night, ice palace, snow), ice_room (inside: ice-block walls), valley_kings (cliffs + tomb door), egypt_village (Deir el-Medina mud-brick street).
 - Things: ice_bed, ice_elephant (sprays water), cage_top (front, on an elephant's back: elephant y 0.8 s 1.25 -> cage y 0.555, people y 0.55 s 0.55), ice_fireplace, ice_cupboard, ice_block, sheepskin, pearl_necklace, reindeer, goat, ostracon (label "case" = museum case), scorpion, sore_eye, willow, wood_chair, furnace. "gravestone" takes a label (e.g. "THE LEG").
+
+## Added 1 Jan 2027 (The Weirdest Habits of Elizabeth I)
+- Looks: elizabeth (white painted face, red curls, crown, lace ruff + pearls), elizabeth_plain, elizabeth_young, elizabeth_wigless (grey hair, no wig/makeup), elizabeth_old, melville, aylmer (bishop), fenotus (doctor), oxford, essex, essex_muddy, cecil, dudley, egerton, hentzner, lady_in_waiting, lady_in_waiting_2, mary_scots, jonson, aubrey. Skin "white" (painted face). Jewel "ruff" / "ruff_pearls" (Elizabethan lace ruff).
+- Things: virginals (keyboard with music notes), holly_bush (actor dressed as a bush), mermaid (lake float with Triton), cushions, portrait_queen (label "young" = Mask of Youth, "old" = wrinkled grey queen).
+- "calendar" shows Roman names: for "N years" use sign label "7 YEARS". A look's own head overrides a per-person "head".

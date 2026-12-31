@@ -12,7 +12,7 @@ import cairo, math, random
 
 INK = (0.13, 0.10, 0.09)
 SKINS = {"light": (0.98, 0.84, 0.74), "fair": (0.96, 0.80, 0.68), "tan": (0.88, 0.66, 0.50),
-         "olive": (0.80, 0.60, 0.44), "brown": (0.66, 0.45, 0.31), "dark": (0.46, 0.30, 0.20)}
+         "white": (0.99, 0.96, 0.94), "olive": (0.80, 0.60, 0.44), "brown": (0.66, 0.45, 0.31), "dark": (0.46, 0.30, 0.20)}
 HAIRS = {"black": (0.10, 0.09, 0.10), "brown": (0.38, 0.23, 0.13), "auburn": (0.55, 0.24, 0.12),
          "blonde": (0.93, 0.76, 0.40), "grey": (0.74, 0.73, 0.72), "white": (0.95, 0.94, 0.92), "red": (0.78, 0.33, 0.14)}
 CLOTH = {"white": (0.97, 0.96, 0.93), "linen": (0.93, 0.89, 0.80), "purple": (0.50, 0.18, 0.42), "red": (0.72, 0.16, 0.14),
@@ -555,6 +555,18 @@ def person(c, x, y, s=1.0, outfit="egypt_dress", cloth="white", cloth2=None, ski
         for k in range(11):
             a = math.pi * (0.12 + k * 0.076)
             ellipse(c, math.cos(a) * 36, nk + 6 + math.sin(a) * 26, 6.5, 6.5, (0.98, 0.97, 0.93), 2.5)
+    elif jewel in ("ruff", "ruff_pearls"):   # Elizabethan lace ruff (fan-shaped standing collar behind the head + pleated band)
+        c.new_path(); c.save(); c.translate(0, nk - 40); c.scale(150, 120); c.arc(0, 0, 1, math.pi * 0.95, math.pi * 2.05); c.restore(); c.close_path()
+        fill_stroke(c, (0.98, 0.97, 0.95), 4)
+        for k in range(13):
+            a = math.pi * (1.0 + k / 12.0)
+            c.set_source_rgba(0.75, 0.72, 0.7, 0.8); c.set_line_width(2.5); c.new_path(); c.move_to(0, nk - 40); c.line_to(math.cos(a) * 145, nk - 40 + math.sin(a) * 115); c.stroke()
+        for k in range(9):
+            ellipse(c, -64 + k * 16, nk + 4, 11, 13, (0.98, 0.97, 0.95), 2.5)
+        if jewel == "ruff_pearls":
+            for k in range(11):
+                a = math.pi * (0.12 + k * 0.076)
+                ellipse(c, math.cos(a) * 44, nk + 26 + math.sin(a) * 34, 6.5, 6.5, (0.98, 0.97, 0.93), 2.5)
     elif jewel == "cross":
         c.set_source_rgb(*INK); c.set_line_width(3); c.new_path(); c.move_to(-22, nk + 2); c.line_to(0, nk + 60); c.line_to(22, nk + 2); c.stroke()
         c.set_source_rgb(*GOLD); c.set_line_width(7); c.new_path(); c.move_to(0, nk + 52); c.line_to(0, nk + 88); c.move_to(-12, nk + 64); c.line_to(12, nk + 64); c.stroke()
@@ -6789,3 +6801,96 @@ LOOKS.update({
     "king_prussia": dict(outfit="victorian", cloth=(0.15, 0.15, 0.3), cloth2="gold", skin="light", hair="short", haircol="brown", head="crown", female=False),
     "army_surgeon": dict(outfit="victorian", cloth=(0.3, 0.3, 0.3), cloth2="white", skin="light", hair="short", haircol="brown", female=False),
 })
+
+
+# ---- 1 Jan 2027: The Weirdest Habits of Elizabeth I ----
+def _virginals(c, t, lab):                 # Tudor virginals: box keyboard on a table stand, painted lid open
+    wd = (0.5, 0.3, 0.16)
+    for lx in (-200, 200): poly(c, [(lx - 12, 0), (lx + 12, 0), (lx + 10, -220), (lx - 10, -220)], wd, 4)
+    poly(c, [(-260, -220), (260, -220), (260, -330), (-260, -330)], (0.62, 0.38, 0.2), 6)
+    poly(c, [(-260, -330), (260, -330), (230, -560), (-230, -560)], (0.2, 0.42, 0.35), 6)
+    poly(c, [(-215, -360), (215, -360), (195, -530), (-195, -530)], (0.85, 0.75, 0.5), 4)
+    for k in range(3): blob(c, [(-150 + k * 140, -400), (-110 + k * 140, -480), (-70 + k * 140, -400)], (0.35, 0.55, 0.3), 3, .5)
+    poly(c, [(-220, -300), (220, -300), (220, -255), (-220, -255)], (0.96, 0.94, 0.88), 4)
+    for k in range(22):
+        x = -210 + k * 20
+        c.set_source_rgb(*INK); c.set_line_width(2); c.new_path(); c.move_to(x, -300); c.line_to(x, -255); c.stroke()
+        if k % 7 not in (2, 6): poly(c, [(x + 6, -300), (x + 15, -300), (x + 15, -278), (x + 6, -278)], INK, 1)
+    for k in range(3):   # floating music notes
+        y = -620 - ((t * 60 + k * 70) % 200); x = -120 + k * 120 + math.sin(t * 2 + k) * 20
+        ellipse(c, x, y, 14, 10, INK, 0, stroke=False); _line(c, [(x + 12, y), (x + 12, y - 45)], 4)
+
+
+def _holly_bush(c, t, lab):                # actor dressed as a holly bush ("Deep Desire"), face peeking out
+    blob(c, [(-170, 0), (-210, -200), (-150, -420), (0, -500), (150, -420), (210, -200), (170, 0)], (0.15, 0.42, 0.2), 6, .4)
+    rnd = random.Random(7)
+    for k in range(26):
+        x = rnd.uniform(-160, 160); y = rnd.uniform(-460, -40)
+        blob(c, [(x - 22, y), (x, y - 12), (x + 22, y), (x, y + 12)], (0.2, 0.55, 0.25), 2, .3)
+        if k % 3 == 0: ellipse(c, x + 8, y + 8, 9, 9, (0.85, 0.12, 0.12), 2)
+    ellipse(c, 0, -330, 55, 60, SKINS["fair"], 5)
+    for sx in (-1, 1): ellipse(c, sx * 20, -340, 7, 9, INK, 0, stroke=False)
+    c.set_source_rgb(*INK); c.set_line_width(4); c.new_path(); c.arc(0, -320, 22, 0.2, math.pi - 0.2); c.stroke()
+
+
+def _mermaid(c, t, lab):                   # giant mermaid float on the lake with Triton riding it
+    w = math.sin(t * 2) * 8
+    c.set_source_rgba(0.3, 0.55, 0.8, 0.9); c.new_path(); c.rectangle(-420, -40, 840, 60); c.fill()
+    blob(c, [(-380, -30 + w), (-200, -150 + w), (60, -170 + w), (250, -110 + w), (380, -60 + w), (250, -20), (-300, -10)], (0.25, 0.6, 0.55), 6, .4)
+    for k in range(8): c.set_source_rgba(0.15, 0.4, 0.38, 0.7); c.new_path(); c.arc(-250 + k * 70, -60 + w, 22, math.pi, 2 * math.pi); c.set_line_width(4); c.stroke()
+    blob(c, [(-380, -30 + w), (-470, -140 + w), (-430, -60 + w), (-480, 10 + w)], (0.25, 0.6, 0.55), 5, .4)
+    poly(c, [(220, -110 + w), (300, -110 + w), (290, -260 + w), (230, -260 + w)], SKINS["fair"], 5)
+    ellipse(c, 262, -300 + w, 45, 45, SKINS["fair"], 5); blob(c, [(215, -310 + w), (262, -360 + w), (310, -310 + w), (330, -200 + w), (200, -200 + w)], HAIRS["blonde"], 4, .4)
+    ellipse(c, 262, -300 + w, 40, 40, SKINS["fair"], 0, stroke=False)
+    for sx in (-1, 1): ellipse(c, 262 + sx * 14, -305 + w, 5, 6, INK, 0, stroke=False)
+    # Triton with a trident on the back
+    poly(c, [(-60, -160 + w), (0, -160 + w), (-5, -290 + w), (-55, -290 + w)], (0.4, 0.62, 0.75), 5)
+    ellipse(c, -30, -325 + w, 38, 38, SKINS["tan"], 5); blob(c, [(-60, -310 + w), (-30, -270 + w), (0, -310 + w), (-30, -295 + w)], HAIRS["grey"], 3, .4)
+    _line(c, [(10, -150 + w), (40, -420 + w)], 7, GOLD)
+    for dx in (-18, 0, 18): _line(c, [(40 + dx, -420 + w), (40 + dx * 1.2, -460 + w)], 5, GOLD)
+
+
+def _cushions(c, t, lab):                  # heap of embroidered floor cushions
+    for (x, y, w, cc) in ((-150, -40, 130, (0.7, 0.15, 0.2)), (120, -40, 140, (0.2, 0.3, 0.6)), (-20, -100, 150, (0.85, 0.65, 0.2)), (-130, -150, 110, (0.4, 0.2, 0.45))):
+        blob(c, [(x - w, y + 30), (x - w - 10, y - 30), (x, y - 50), (x + w + 10, y - 30), (x + w, y + 30), (x, y + 45)], cc, 5, .4)
+        ellipse(c, x, y, 10, 10, GOLD, 2)
+
+
+EXTRA_THINGS.update({"virginals": _virginals, "holly_bush": _holly_bush, "mermaid": _mermaid, "cushions": _cushions})
+LOOKS.update({
+    "elizabeth": dict(outfit="gown", cloth="white", cloth2="gold", skin="white", hair="short_curly", haircol="red", head="crown", jewel="ruff_pearls", female=True),
+    "elizabeth_plain": dict(outfit="gown", cloth=(0.15, 0.12, 0.18), cloth2="gold", skin="white", hair="short_curly", haircol="red", jewel="ruff_pearls", female=True),
+    "elizabeth_young": dict(outfit="gown", cloth=(0.55, 0.1, 0.15), cloth2="gold", skin="light", hair="long", haircol="red", head="french_hood", headcloth="black", jewel="pearls", female=True),
+    "elizabeth_wigless": dict(outfit="gown", cloth=(0.95, 0.93, 0.88), cloth2="cream", skin="fair", hair="short", haircol="grey", female=True),
+    "elizabeth_old": dict(outfit="gown", cloth=(0.15, 0.12, 0.18), cloth2="grey", skin="fair", hair="short", haircol="grey", jewel="pearls", female=True),
+    "melville": dict(outfit="tunic", cloth=(0.18, 0.18, 0.22), cloth2="grey", skin="fair", hair="short", haircol="brown", head="tudor_cap", beard="brown", jewel="ruff", female=False),
+    "aylmer": dict(outfit="robe", cloth="white", cloth2="black", skin="fair", hair="short", haircol="grey", beard="grey", head="plain_cap", headcloth="black", female=False),
+    "fenotus": dict(outfit="robe", cloth=(0.2, 0.15, 0.3), skin="fair", hair="short", haircol="black", beard="black", head="plain_cap", headcloth="black", female=False),
+    "oxford": dict(outfit="tunic", cloth=(0.3, 0.12, 0.35), cloth2="gold", skin="fair", hair="short_curly", haircol="brown", head="tudor_cap", jewel="ruff", female=False),
+    "essex": dict(outfit="tunic", cloth=(0.85, 0.85, 0.82), cloth2="gold", skin="fair", hair="short", haircol="auburn", beard="auburn", jewel="ruff", female=False),
+    "essex_muddy": dict(outfit="tunic", cloth=(0.45, 0.38, 0.28), cloth2="brown", skin="fair", hair="short", haircol="auburn", beard="auburn", head="wet_mud", female=False),
+    "cecil": dict(outfit="robe", cloth="black", cloth2="black", skin="fair", hair="short", haircol="brown", beard="brown", head="tudor_cap", jewel="ruff", female=False),
+    "dudley": dict(outfit="tunic", cloth=(0.15, 0.3, 0.5), cloth2="gold", skin="fair", hair="short", haircol="grey", beard="grey", head="tudor_cap", jewel="ruff", female=False),
+    "egerton": dict(outfit="robe", cloth=(0.2, 0.2, 0.2), cloth2="black", skin="fair", hair="receding", haircol="grey", beard="grey", jewel="ruff", female=False),
+    "hentzner": dict(outfit="tunic", cloth=(0.35, 0.3, 0.22), cloth2="brown", skin="fair", hair="short", haircol="blonde", head="plain_cap", female=False),
+    "lady_in_waiting": dict(outfit="gown", cloth=(0.25, 0.3, 0.5), cloth2="cream", skin="light", hair="bun", haircol="brown", head="french_hood", headcloth="black", jewel="ruff", female=True),
+    "lady_in_waiting_2": dict(outfit="gown", cloth=(0.45, 0.15, 0.2), cloth2="cream", skin="light", hair="bun", haircol="blonde", head="french_hood", headcloth="black", jewel="ruff", female=True),
+    "mary_scots": dict(outfit="gown", cloth="black", cloth2="white", skin="light", hair="long_wavy", haircol="auburn", head="tiara", jewel="pearls", female=True),
+    "jonson": dict(outfit="tunic", cloth=(0.3, 0.25, 0.2), cloth2="brown", skin="fair", hair="short", haircol="brown", beard="brown", female=False),
+    "aubrey": dict(outfit="victorian", cloth=(0.25, 0.2, 0.15), cloth2="white", skin="fair", hair="short", haircol="brown", female=False),
+})
+
+
+def _portrait_queen(c, t, lab):            # framed royal portrait of Elizabeth: label "young" (Mask of Youth) or "old" (wrinkled, grey)
+    poly(c, [(-230, 0), (230, 0), (230, -600), (-230, -600)], GOLD, 8)
+    poly(c, [(-195, -35), (195, -35), (195, -565), (-195, -565)], (0.12, 0.14, 0.2), 6)
+    c.save(); c.rectangle(-195, -565, 390, 530); c.clip()
+    look = "elizabeth" if lab != "old" else "elizabeth_old"
+    person(c, 0, 170, 1.12, look=look, emo="smug" if lab != "old" else "sad", pose="stand", t=0.4)
+    if lab == "old":
+        for k in range(3): _line(c, [(-48 + k * 6, -390 + k * 14), (-28 + k * 6, -388 + k * 14)], 2.5)
+    c.restore()
+    for (x, y) in ((-215, -20), (215, -20), (-215, -580), (215, -580)): ellipse(c, x, y, 14, 14, (1, 0.9, 0.4), 3)
+
+
+EXTRA_THINGS["portrait_queen"] = _portrait_queen

@@ -1,0 +1,20 @@
+import sys, cairo, math
+sys.argv = ['x', 'none']; sys.path.insert(0, '/home/claude/det13')
+exec(open('/home/claude/det13/ep13.py').read().split("if __name__ == '__main__':")[0])
+import mltext
+s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+c.save(); c.translate(W/2, 720); c.scale(1.5, 1.5); c.translate(-960, -700)
+bgs.paint(c, 'off13'); desk(c)
+glow(c, 960, 700, 380, (1, 0.9, 0.5), 0.45)
+cashbox(c, 960, DESK[1] + 4, 1.1, 1.0, 'paper', 0, 0.4, 1.0)
+human(c, 1260, F + 120, SI*1.2, SHERIN, dict(face=-1, expr='smug', arm_l='hip', arm_r='down'), 0.6)
+human(c, 600, F + 120, SI*1.2, XAVIER, dict(face=1, expr='shock', arm_l='up', arm_r='up'), 0.6)
+human(c, 410, F + 140, SI*1.2, ARJUN, dict(face=1, expr='shock', arm_l='hip', arm_r='point'), 0.6)
+sparkles(c, 880, 700, 200, 120, 0.7, 30, 5, 1.6)
+text(c, '?', 960, 600, 200, '#ffd23f')
+c.restore()
+c.rectangle(0, 0, W, 300); c.set_source_rgba(0, 0, 0, 1); c.fill()
+mltext.draw(c, 'ആരാണ് *സമ്മാനത്തുക* മോഷ്ടിച്ചത്?', W/2, 150, 150, color=(1, 1, 1), stroke=None, hi=(1, 0.82, 0.25), max_w=1800, max_lines=1)
+s.write_to_png(OUT + '/thumb_full.png')
+from PIL import Image
+im = Image.open(OUT + '/thumb_full.png').convert('RGB').resize((1280, 720), Image.LANCZOS); im.save(OUT + '/KP_Who_Stole_the_Carnival_Prize_Money_thumb.jpg', quality=92); im.resize((320, 180), Image.LANCZOS).save(OUT + '/thumb_small.png')

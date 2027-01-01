@@ -180,6 +180,13 @@ def hair_back(c, cx, cy, r, style, hc, lw):
                     ellipse(c, cx + side * r * 1.05, cy + r * (0.2 + k * 0.38), r * 0.17, r * 0.2, shade(hc, 1.25), lw * 0.7)
     elif style == "bun":
         ellipse(c, cx, cy - r * 1.05, r * 0.42, r * 0.36, hc, lw)
+    elif style == "wild":        # bushy, messy composer hair (Beethoven)
+        pts = []
+        for k in range(17):
+            a = math.pi * (0.78 + k * 0.09); rr = r * (1.42 if k % 2 else 1.18)
+            pts.append((cx + math.cos(a) * rr, cy - r * 0.05 + math.sin(a) * rr * 0.95))
+        pts += [(cx + r * 1.1, cy + r * 0.75), (cx - r * 1.1, cy + r * 0.75)]
+        blob(c, pts, hc, lw, 0.25)
     elif style == "periwig":     # big curly baroque wig (Louis XIV era men)
         for side in (-1, 1):
             for k in range(6):
@@ -211,6 +218,12 @@ def hair_front(c, cx, cy, r, style, hc, lw):
             pts.append((cx + math.cos(a) * rr, cy - r * 0.05 + math.sin(a) * rr))
         pts += [(cx + r * 0.85, cy - r * 0.2), (cx + r * 0.3, cy - r * 0.55), (cx - r * 0.4, cy - r * 0.5), (cx - r * 0.95, cy - r * 0.15)]
         blob(c, pts, hc, lw, 0.3 if style != "short" else 0.5)
+    elif style == "wild":
+        pts = [(cx - r * 1.0, cy - r * 0.05)]
+        for k in range(7):
+            x = cx - r * 0.9 + k * r * 0.3; pts += [(x, cy - r * (0.95 + 0.1 * (k % 2))), (x + r * 0.15, cy - r * (0.45 + 0.15 * (k % 3)))]
+        pts += [(cx + r * 1.0, cy - r * 0.05), (cx + r * 0.9, cy - r * 1.05), (cx, cy - r * 1.25), (cx - r * 0.9, cy - r * 1.05)]
+        blob(c, pts, hc, lw, 0.2)
     elif style == "periwig":
         for k in range(7):
             a = math.pi * (1.1 + k * 0.133)
@@ -7611,3 +7624,244 @@ LOOKS.update({
 def _cone_held(c, t, lab): c.scale(0.45, 0.45); c.translate(0, 120); _waffle_cone(c, t, lab)
 def _lick_held(c, t, lab): c.scale(0.6, 0.6); c.translate(0, 60); _penny_lick(c, t, lab)
 EXTRA_THINGS.update({"cone_held": _cone_held, "lick_held": _lick_held})
+
+
+# ---- Added 2 Jan 2027 Shorts (Montgolfier balloon animals, Versailles 1783) ----
+def _sheep(c, t, lab):              # fluffy sheep; label "kick" = back leg kicking out, "hero" = medal ribbon, "scared"
+    kick = lab == "kick"
+    for k, lx in enumerate((-70, -35, 45, 75)):
+        if kick and k == 0: poly(c, [(-80, -95), (-66, -105), (-170, -60), (-180, -75)], (0.25, 0.22, 0.2), 4)
+        else: poly(c, [(lx - 9, -100), (lx + 9, -100), (lx + 8, 0), (lx - 8, 0)], (0.25, 0.22, 0.2), 4)
+    for k in range(9):
+        a = k / 9 * 2 * math.pi; ellipse(c, 95 * math.cos(a) * 0.95, -140 + 48 * math.sin(a), 46, 40, (0.97, 0.96, 0.92), 5)
+    ellipse(c, 0, -140, 100, 52, (0.97, 0.96, 0.92), 0, stroke=False)
+    ellipse(c, 120, -190, 42, 36, (0.25, 0.22, 0.2), 5)
+    ellipse(c, 95, -222, 16, 9, (0.25, 0.22, 0.2), 4)
+    for ex in (112, 135):
+        ellipse(c, ex, -198, 9 if lab != "scared" else 12, 10 if lab != "scared" else 13, (1, 1, 1), 3); ellipse(c, ex + 2, -197, 4, 4, INK, 0, stroke=False)
+    for k in range(3): ellipse(c, 95 + k * 20, -232, 18, 14, (0.97, 0.96, 0.92), 4)
+    if lab == "hero":
+        poly(c, [(60, -150), (80, -150), (90, -95), (70, -105), (50, -95)], (0.2, 0.35, 0.8), 3)
+        ellipse(c, 70, -85, 22, 22, (0.98, 0.8, 0.2), 4)
+
+
+def _duck(c, t, lab):               # white farm duck
+    c.set_source_rgb(0.95, 0.6, 0.15); c.set_line_width(8)
+    for lx in (-15, 20): c.new_path(); c.move_to(lx, -40); c.line_to(lx, -4); c.move_to(lx - 18, 0); c.line_to(lx + 20, 0); c.stroke()
+    blob(c, [(-110, -110), (-60, -150), (40, -150), (90, -110), (60, -45), (-40, -40), (-100, -70)], (0.97, 0.97, 0.95), 6, 0.45)
+    blob(c, [(-70, -110), (0, -130), (40, -100), (-10, -75)], (0.9, 0.9, 0.88), 4)
+    blob(c, [(40, -140), (50, -230), (110, -240), (120, -170), (80, -130)], (0.97, 0.97, 0.95), 6, 0.45)
+    poly(c, [(112, -215), (170, -205), (165, -190), (112, -192)], (0.96, 0.62, 0.15), 4)
+    ellipse(c, 92, -212, 10, 11, (1, 1, 1), 3); ellipse(c, 94, -211, 5, 5, INK, 0, stroke=False)
+
+
+def _wicker_cage(c, t, lab, w=150, h=170):   # round wicker basket-cage; label "animals" = sheep/duck/rooster inside, "broken" = smashed open
+    if lab == "animals":
+        c.save(); c.translate(-45, -10); c.scale(0.6, 0.6); _sheep(c, t, "scared"); c.restore()
+        c.save(); c.translate(75, -12); c.scale(0.42, 0.42); _duck(c, t, None); c.restore()
+        c.save(); c.translate(10, -12); c.scale(0.38, 0.38); thing(c, "rooster", 0, 0, 1.0, t); c.restore()
+    if lab == "broken":
+        poly(c, [(-w, 0), (w, 0), (w * 0.9, -h * 0.45), (-w * 0.95, -h * 0.5)], (0.78, 0.6, 0.32), 6)
+        for k in range(6): _line(c, [(-w + k * w * 0.38, -8), (-w + k * w * 0.38 + 25, -h * 0.48 - (k % 2) * 30)], 5, (0.55, 0.4, 0.2))
+        return
+    ellipse(c, 0, -h, w, 28, (0.75, 0.58, 0.3), 6)
+    c.set_source_rgb(0.5, 0.36, 0.18); c.set_line_width(6)
+    for k in range(9):
+        x = -w + k * w / 4; c.new_path(); c.move_to(x, -h); c.line_to(x * 0.97, -4); c.stroke()
+    _line(c, [(-w, -h * 0.5), (w, -h * 0.5)], 6, (0.5, 0.36, 0.18))
+    _line(c, [(-w, -4), (w, -4)], 10, (0.55, 0.4, 0.2))
+
+
+def _balloon(c, t, lab):            # Montgolfier "Reveillon" balloon: blue with gold decorations, cage hanging below
+    sw = 6 * math.sin(t * 1.3)
+    c.save(); c.translate(sw, 0)
+    _line(c, [(-140, -175), (-120, -330)], 4, INK); _line(c, [(140, -175), (120, -330)], 4, INK); _line(c, [(0, -175), (0, -330)], 4, INK)
+    _wicker_cage(c, t, "animals")
+    if lab == "rip": poly(c, [(-130, -330), (130, -330), (160, -420), (-160, -420)], (0.2, 0.25, 0.55), 6)
+    else:
+        poly(c, [(-120, -330), (120, -330), (150, -420), (-150, -420)], (0.2, 0.25, 0.55), 6)
+    blob(c, [(-150, -420), (-330, -620), (-380, -900), (-280, -1130), (0, -1210), (280, -1130), (380, -900), (330, -620), (150, -420)], (0.18, 0.3, 0.72), 8, 0.42)
+    for k, yy in enumerate((-520, -700, -900, -1080)):
+        wd = [230, 340, 370, 250][k]
+        c.set_source_rgb(0.96, 0.78, 0.22); c.set_line_width(16); c.new_path(); c.move_to(-wd, yy); c.curve_to(-wd / 2, yy + 30, wd / 2, yy + 30, wd, yy); c.stroke()
+    for k in range(5):
+        a = -0.9 + k * 0.45; ellipse(c, 250 * math.sin(a), -800 + 40 * math.cos(a * 2), 26, 26, (0.96, 0.78, 0.22), 4)
+    c.select_font_face("Bebas Neue"); c.set_font_size(70); c.set_source_rgb(0.96, 0.78, 0.22)
+    ellipse(c, 0, -960, 70, 70, (0.96, 0.78, 0.22), 5); ellipse(c, 0, -960, 40, 40, (0.88, 0.5, 0.15), 4)
+    if lab == "rip":
+        blob(c, [(180, -950), (290, -990), (270, -860), (200, -880)], (0.12, 0.12, 0.2), 5)
+    c.restore()
+
+
+def _bonfire(c, t, lab):            # smoky bonfire of straw, wool, old shoes and rotten meat
+    for k in range(7):
+        poly(c, [(-180 + k * 55, 0), (-160 + k * 55, -120 - (k % 3) * 20), (-130 + k * 55, 0)], (0.9, 0.78, 0.35), 3)
+    c.save(); c.translate(-90, -50); c.rotate(-0.3); _shoe(c); c.restore()
+    c.save(); c.translate(100, -60); c.rotate(0.4); _shoe(c); c.restore()
+    blob(c, [(-20, -60), (50, -90), (90, -50), (40, -20), (-30, -25)], (0.6, 0.45, 0.35), 5)
+    ellipse(c, 20, -55, 14, 10, (0.85, 0.8, 0.7), 3)
+    for k in range(3):
+        fl = 30 * math.sin(t * 6 + k)
+        blob(c, [(-120 + k * 90, -60), (-90 + k * 90, -220 - fl), (-40 + k * 90, -320 + fl), (-10 + k * 90, -200), (20 + k * 90, -60)], (0.98, 0.55 + k * 0.1, 0.15), 5, 0.4)
+    for k in range(4):
+        ellipse(c, -40 + 30 * math.sin(t + k), -380 - k * 130, 110 + k * 30, 70 + k * 20, (0.45, 0.43, 0.42), 0, stroke=False)
+
+
+def _shoe(c):
+    blob(c, [(-70, 0), (-70, -50), (-20, -55), (10, -30), (70, -25), (80, 0)], (0.35, 0.22, 0.12), 5)
+    ellipse(c, -45, -50, 18, 6, (0.2, 0.12, 0.06), 0, stroke=False)
+
+
+def _old_shoes(c, t, lab):
+    c.save(); c.translate(-70, 0); c.scale(1.4, 1.4); _shoe(c); c.restore()
+    c.save(); c.translate(80, -10); c.rotate(0.2); c.scale(1.3, 1.3); _shoe(c); c.restore()
+
+
+def _rotten_meat(c, t, lab):
+    blob(c, [(-150, 0), (-130, -90), (0, -130), (140, -80), (160, 0)], (0.55, 0.5, 0.35), 6)
+    blob(c, [(-90, -50), (-40, -100), (60, -95), (100, -40)], (0.6, 0.35, 0.3), 5)
+    ellipse(c, 60, -60, 26, 20, (0.92, 0.88, 0.78), 4)
+    for k in range(3): ellipse(c, -60 + k * 60, -40, 10, 7, (0.35, 0.5, 0.2), 0, stroke=False)
+
+
+def _bg_balloon_sky(c, W, H, rnd, t):   # open sky over Versailles, clouds, tiny palace far below
+    _vgrad(c, W, 0, H, (0.45, 0.72, 0.95), (0.85, 0.93, 0.98))
+    for k in range(6):
+        cx, cy = rnd.uniform(0, W), rnd.uniform(H * 0.05, H * 0.7)
+        for j in range(4): ellipse(c, cx + j * W * 0.05 + 20 * math.sin(t * 0.3), cy + (j % 2) * 20, W * 0.07, W * 0.045, (1, 1, 1), 0, stroke=False)
+    poly(c, [(0, H * 0.88), (W, H * 0.86), (W, H), (0, H)], (0.45, 0.65, 0.35), 4)
+    for k in range(5): poly(c, [(W * (0.3 + k * 0.08), H * 0.87), (W * (0.34 + k * 0.08), H * 0.87), (W * (0.34 + k * 0.08), H * 0.85), (W * (0.3 + k * 0.08), H * 0.85)], (0.95, 0.88, 0.7), 2)
+
+
+def _bg_woods(c, W, H, rnd, t):         # Wood of Vaucresson clearing
+    _vgrad(c, W, 0, H * 0.7, (0.6, 0.8, 0.95), (0.85, 0.92, 0.9))
+    for k in range(9):
+        x = rnd.uniform(0, W); h = rnd.uniform(H * 0.35, H * 0.6)
+        poly(c, [(x - 18, H * 0.75), (x + 18, H * 0.75), (x + 12, H * 0.75 - h * 0.5), (x - 12, H * 0.75 - h * 0.5)], (0.45, 0.3, 0.18), 3)
+        for j in range(3): ellipse(c, x + (j - 1) * 60, H * 0.75 - h * 0.6 - (j % 2) * 60, 110, 90, (0.25 + rnd.uniform(0, 0.1), 0.5 + rnd.uniform(0, 0.15), 0.25), 4)
+    poly(c, [(0, H * 0.72), (W, H * 0.7), (W, H), (0, H)], (0.42, 0.62, 0.3), 4)
+    for k in range(30): ellipse(c, rnd.uniform(0, W), rnd.uniform(H * 0.74, H), 14, 6, (0.35, 0.55, 0.25), 0, stroke=False)
+
+
+EXTRA_THINGS.update({"sheep": _sheep, "duck": _duck, "wicker_cage": _wicker_cage, "balloon": _balloon, "bonfire": _bonfire,
+                     "old_shoes": _old_shoes, "rotten_meat": _rotten_meat})
+EXTRA_BGS.update({"balloon_sky": _bg_balloon_sky, "woods": _bg_woods})
+LOOKS.update({
+    "montgolfier_joseph": dict(outfit="victorian", cloth=(0.35, 0.25, 0.2), cloth2="white", skin="light", hair="receding", haircol="brown", head="wig_white", female=False),
+    "montgolfier_etienne": dict(outfit="victorian", cloth=(0.2, 0.3, 0.45), cloth2="white", skin="light", hair="short", haircol="brown", head="wig_white", female=False),
+    "pilatre": dict(outfit="victorian", cloth=(0.55, 0.2, 0.2), cloth2="white", skin="light", hair="short", haircol="brown", female=False),
+})
+
+
+# ---- Added 2 Jan 2027 Shorts (Edison's "hello", Beethoven's 60 coffee beans) ----
+def _old_phone(c, t, lab):          # 1870s wooden wall telephone: box, crank, bells, earpiece on a cord; label "ring" = ringing
+    sh = 6 * math.sin(t * 40) if lab == "ring" else 0
+    c.save(); c.translate(sh, 0)
+    poly(c, [(-110, 0), (110, 0), (110, -330), (-110, -330)], (0.55, 0.32, 0.16), 7)
+    poly(c, [(-85, -30), (85, -30), (85, -300), (-85, -300)], (0.62, 0.38, 0.2), 4)
+    for bx in (-45, 45): ellipse(c, bx, -270, 34, 30, (0.85, 0.7, 0.3), 5); ellipse(c, bx, -270, 10, 9, (0.5, 0.4, 0.2), 0, stroke=False)
+    ellipse(c, 0, -150, 40, 40, (0.2, 0.18, 0.18), 5); ellipse(c, 0, -150, 18, 18, (0.4, 0.38, 0.36), 0, stroke=False)
+    _line(c, [(110, -200), (150, -200), (150, -150)], 8, (0.3, 0.3, 0.3)); ellipse(c, 150, -145, 12, 12, (0.15, 0.12, 0.1), 3)
+    c.set_source_rgb(0.1, 0.1, 0.1); c.set_line_width(5); c.new_path(); c.move_to(-110, -120); c.curve_to(-180, -80, -200, -200, -170, -230); c.stroke()
+    poly(c, [(-185, -230), (-155, -230), (-150, -290), (-190, -290)], (0.15, 0.13, 0.12), 4)
+    c.restore()
+    if lab == "ring":
+        c.set_source_rgb(0.95, 0.75, 0.15); c.set_line_width(8)
+        for k in range(3):
+            for sx in (-1, 1): c.new_path(); c.arc(sx * 150, -270, 40 + k * 30, -0.6 if sx > 0 else math.pi - 0.6, 0.6 if sx > 0 else math.pi + 0.6); c.stroke()
+
+
+def _phone_book(c, t, lab):         # thin 1878 directory card/booklet; label = lines separated by |
+    poly(c, [(-170, 0), (170, 0), (170, -420), (-170, -420)], (0.93, 0.88, 0.75), 6)
+    poly(c, [(-170, -420), (170, -420), (170, -370), (-170, -370)], (0.55, 0.25, 0.2), 4)
+    lines = (lab or "DIRECTORY|50 NAMES").split("|")
+    c.select_font_face("Bebas Neue")
+    for k, ln in enumerate(lines):
+        fs = 64 if k == 0 else 50; c.set_font_size(fs); tw = c.text_extents(ln).x_advance
+        if tw > 300: c.set_font_size(fs * 300 / tw); tw = 300
+        c.set_source_rgb(0.2, 0.15, 0.12); c.move_to(-tw / 2, -300 + k * 75); c.show_text(ln)
+
+
+def _coffee_beans(c, t, lab):       # beans counted in neat rows on a dish; label = number shown (e.g. "60")
+    ellipse(c, 0, -30, 250, 50, (0.95, 0.95, 0.92), 6)
+    n = 0
+    for r in range(5):
+        for k in range(12):
+            if n >= 60: break
+            x = -200 + k * 36 + (r % 2) * 10; y = -55 + r * 13 - 30
+            ellipse(c, x, y, 15, 10, (0.42, 0.24, 0.12), 2.5); n += 1
+    if lab:
+        c.select_font_face("Bebas Neue"); c.set_font_size(150); tw = c.text_extents(lab).x_advance
+        c.move_to(-tw / 2, -140); c.text_path(lab); c.set_source_rgb(0, 0, 0); c.set_line_width(12); c.stroke_preserve(); c.set_source_rgb(1, 0.86, 0.2); c.fill()
+
+
+def _coffee_bean(c, t, lab):        # one big coffee bean (for counting close-ups)
+    ellipse(c, 0, -110, 85, 110, (0.45, 0.26, 0.13), 7)
+    c.set_source_rgb(0.2, 0.1, 0.05); c.set_line_width(9); c.new_path(); c.move_to(0, -210); c.curve_to(30, -150, -30, -70, 0, -10); c.stroke()
+
+
+def _glass_coffee_maker(c, t, lab):  # glass coffee machine: flask over a spirit flame, glass globe on top
+    poly(c, [(-120, 0), (120, 0), (100, -40), (-100, -40)], (0.5, 0.35, 0.2), 5)
+    blob(c, [(-50, -40), (-20, -80), (20, -80), (50, -40)], (0.98, 0.6, 0.2), 3)
+    ellipse(c, 0, -160, 95, 85, (0.75, 0.88, 0.95), 5); ellipse(c, 0, -135, 80, 50, (0.3, 0.15, 0.07), 0, stroke=False)
+    poly(c, [(-18, -245), (18, -245), (18, -300), (-18, -300)], (0.75, 0.88, 0.95), 4)
+    ellipse(c, 0, -370, 70, 75, (0.78, 0.9, 0.96), 5)
+    for k in range(3): ellipse(c, -20 + k * 20, -200 - k * 25 - (t * 60 % 40), 7, 7, (1, 1, 1), 2)
+    _glint(c, -40, -390, 14)
+
+
+def _piano(c, t, lab):              # grand piano with music notes; label "coffee" = coffee spilled on it, "paper" = music sheets scattered
+    poly(c, [(-300, -180), (220, -180), (320, -260), (300, -330), (-300, -330)], (0.12, 0.1, 0.1), 7)
+    poly(c, [(-300, -180), (220, -180), (220, -130), (-300, -130)], (0.18, 0.15, 0.15), 5)
+    poly(c, [(-290, -180), (100, -180), (100, -215), (-290, -215)], (0.97, 0.97, 0.95), 4)
+    for k in range(14): _line(c, [(-290 + k * 28, -180), (-290 + k * 28, -215)], 2, INK)
+    for k in range(10): poly(c, [(-275 + k * 38, -200), (-262 + k * 38, -200), (-262 + k * 38, -215), (-275 + k * 38, -215)], (0.1, 0.1, 0.1), 0)
+    for lx in (-270, 190): poly(c, [(lx, -130), (lx + 30, -130), (lx + 22, 0), (lx + 8, 0)], (0.12, 0.1, 0.1), 5)
+    poly(c, [(-80, -330), (60, -330), (50, -420), (-70, -420)], (0.95, 0.93, 0.85), 4)
+    if lab == "coffee":
+        blob(c, [(-150, -330), (-60, -340), (-20, -300), (-90, -280), (-170, -300)], (0.35, 0.18, 0.08), 3)
+        c.save(); c.translate(-40, -335); c.rotate(1.3); thing(c, "cup", 0, 0, 0.5, t); c.restore()
+    for k in range(3):
+        y = -460 - k * 70 - 20 * math.sin(t * 2 + k); x = -160 + k * 150
+        ellipse(c, x, y, 20, 15, INK, 0, stroke=False); _line(c, [(x + 18, y), (x + 18, y - 60)], 5, INK)
+
+
+def _bg_beethoven_room(c, W, H, rnd, t):   # messy Vienna lodging: green walls, window, papers on the floor
+    _vgrad(c, W, 0, H * 0.72, (0.55, 0.62, 0.45), (0.45, 0.5, 0.36))
+    poly(c, [(W * 0.6, H * 0.12), (W * 0.9, H * 0.12), (W * 0.9, H * 0.45), (W * 0.6, H * 0.45)], (0.7, 0.82, 0.92), 6)
+    _line(c, [(W * 0.75, H * 0.12), (W * 0.75, H * 0.45)], 5); _line(c, [(W * 0.6, H * 0.285), (W * 0.9, H * 0.285)], 5)
+    poly(c, [(W * 0.08, H * 0.15), (W * 0.3, H * 0.15), (W * 0.3, H * 0.32), (W * 0.08, H * 0.32)], (0.75, 0.6, 0.35), 6)
+    poly(c, [(W * 0.1, H * 0.17), (W * 0.28, H * 0.17), (W * 0.28, H * 0.3), (W * 0.1, H * 0.3)], (0.55, 0.65, 0.5), 3)
+    _floor(c, W, H, H * 0.72, (0.6, 0.45, 0.3), "planks")
+    for k in range(10):
+        x, y = rnd.uniform(0, W), rnd.uniform(H * 0.76, H * 0.98)
+        c.save(); c.translate(x, y); c.rotate(rnd.uniform(-0.5, 0.5)); poly(c, [(-40, -28), (40, -28), (40, 28), (-40, 28)], (0.97, 0.95, 0.88), 3)
+        for j in range(3): _line(c, [(-30, -12 + j * 12), (30, -12 + j * 12)], 2, (0.3, 0.3, 0.3))
+        c.restore()
+
+
+def _bg_telegraph_office(c, W, H, rnd, t):  # 1870s office: brick wall, wires, desk with telegraph key
+    _vgrad(c, W, 0, H * 0.7, (0.72, 0.48, 0.38), (0.62, 0.4, 0.3))
+    for r in range(14):
+        for k in range(8):
+            x = k * W / 7 + (r % 2) * W / 14; y = r * H * 0.05
+            c.set_source_rgba(0.45, 0.25, 0.18, 0.5); c.rectangle(x, y, W / 7 - 6, H * 0.05 - 6); c.stroke()
+    c.set_source_rgb(0.15, 0.15, 0.15); c.set_line_width(4)
+    for k in range(3): c.new_path(); c.move_to(0, H * (0.08 + k * 0.03)); c.curve_to(W * 0.3, H * (0.12 + k * 0.03), W * 0.7, H * (0.12 + k * 0.03), W, H * (0.08 + k * 0.03)); c.stroke()
+    poly(c, [(W * 0.62, H * 0.2), (W * 0.92, H * 0.2), (W * 0.92, H * 0.42), (W * 0.62, H * 0.42)], (0.8, 0.88, 0.92), 6)
+    _floor(c, W, H, H * 0.7, (0.5, 0.38, 0.26), "planks")
+
+
+EXTRA_THINGS.update({"old_phone": _old_phone, "phone_book": _phone_book, "coffee_beans": _coffee_beans, "coffee_bean": _coffee_bean,
+                     "glass_coffee_maker": _glass_coffee_maker, "piano": _piano})
+EXTRA_BGS.update({"beethoven_room": _bg_beethoven_room, "telegraph_office": _bg_telegraph_office})
+LOOKS.update({
+    "bell": dict(outfit="victorian", cloth=(0.2, 0.2, 0.25), cloth2="white", skin="light", hair="short_curly", haircol="black", beard="black", female=False),
+    "bell_old": dict(outfit="victorian", cloth=(0.25, 0.25, 0.3), cloth2="white", skin="light", hair="short_curly", haircol="white", beard="white", female=False),
+    "edison": dict(outfit="victorian", cloth=(0.3, 0.28, 0.25), cloth2="white", skin="light", hair="short", haircol="brown", female=False),
+    "telegraph_boss": dict(outfit="victorian", cloth="navy", cloth2="white", skin="fair", hair="receding", haircol="grey", beard="grey", female=False),
+    "phone_lady": dict(outfit="gown", cloth=(0.45, 0.2, 0.35), cloth2="cream", skin="light", hair="bun", haircol="brown", female=True),
+    "beethoven": dict(outfit="victorian", cloth=(0.2, 0.3, 0.25), cloth2="white", skin="light", hair="wild", haircol=(0.3, 0.28, 0.27), jewel="cravat", female=False),
+    "beethoven_cook": dict(outfit="gown", cloth=(0.5, 0.35, 0.3), cloth2="white", skin="light", hair="bun", haircol="brown", head="cap", female=True),
+    "schindler": dict(outfit="victorian", cloth=(0.3, 0.25, 0.35), cloth2="white", skin="light", hair="short", haircol="brown", female=False),
+})

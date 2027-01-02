@@ -451,3 +451,6 @@ Engine for the Kunjikadhakal mystery/riddle Shorts and long videos.
 
 ## Baby-crocodile Which Door Short (9:16, added 2 Jan 2027, Kandupidi run B)
 - `pz/door_hatch.py`: imports door_whaleshark (which brings door_bees/door_vulture/door_eels). SAFE door is 2 (own answer corridor states + end card 'വാതിൽ 2!'). New art: `baby_croc()` hatchling (big eye, bands, short snout), `egg()` whole/shell/hatch (head peeking out, body clipped inside), `croc_eyes()` glowing eye pairs that never show size, `room_babies(show=)`, `eggs_scene()` with 'ഇന്ന് രാവിലെ' clock chip, `banana()` size comparison + 30 സെ.മീ. measure, `insect()`, `tiny_fish()`, diet card, wade scene. ANSWER: door 2 (hatchlings < 30 cm, eat insects/tiny fish). 56.9 s, -15.2 LUFS, bed 23 dB under the voice.
+
+## Teak-mill whodunit (9:16, added 2 Jan 2027, Kandupidi run C)
+- `pz/case_teak.py`: coir-case pattern (imports case_circus + case_kathakali patches). 1 TRUTH case: Sainudheen "Shobha is lying" / Shobha "Dileep did it" / Dileep "Sainudheen didn't". New flat() location 'teak' (Nilambur teak depot at night: teak forest, fireflies, tin-roofed sawmill with spinning `saw()` blade, red-glowing door, `log_stack()` of ringed `log_end()`s, മരമില്ല board, നിലമ്പൂർ sign). ANSWER: Sainudheen. 51.3 s, -15 LUFS.

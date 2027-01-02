@@ -364,6 +364,11 @@ def arm(ctx, spec, g, side, mode, pose, t):
         ctx.move_to(cx_, cy_); ctx.line_to(hx, hy); shade(ctx, spec['skin'], hx - w2, hx + w2); ctx.set_line_width(w2*0.62); ctx.stroke()
         ctx.arc(cx_, cy_, w2*0.52, 0, 2*math.pi); ctx.set_source_rgba(*hexc(dk(fc, 0.18))); ctx.fill()
         if spec['top'] == 'blazer': ctx.arc(cx_, cy_, w2*0.4, 0, 2*math.pi); ctx.set_source_rgba(*hexc(spec['shirt'])); ctx.fill()
+    wt = spec.get('watch')                  # optional wrist watch: 'R' = on the character's right wrist (screen-left arm when frontal)
+    if wt and ((wt == 'R' and side < 0) or (wt == 'L' and side > 0)):
+        wx_, wy_ = hx - (hx - ex)*0.2, hy - (hy - ey)*0.2; dx_, dy_ = (hx - ex)*0.07, (hy - ey)*0.07
+        ctx.move_to(wx_ - dx_, wy_ - dy_); ctx.line_to(wx_ + dx_, wy_ + dy_); ctx.set_source_rgba(*hexc(spec.get('watch_col', '#c8ccd4'))); ctx.set_line_width(w2*0.78); ctx.stroke()
+        ctx.arc(wx_, wy_, w2*0.3, 0, 2*math.pi); ctx.set_source_rgba(*hexc('#1a1e2a')); ctx.fill_preserve(); ctx.set_source_rgba(*hexc(spec.get('watch_col', '#c8ccd4'))); ctx.set_line_width(w2*0.1); ctx.stroke()
     # hand
     ctx.arc(hx, hy, hh*0.15, 0, 2*math.pi); shade(ctx, spec.get('hand', spec['skin']), hx - hh*0.15, hx + hh*0.15); ctx.fill_preserve(); outline(ctx, 2, 0.4)
     if mode == 'point':

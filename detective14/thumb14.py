@@ -1,0 +1,20 @@
+import sys, cairo, math
+sys.argv = ['x', 'none']; sys.path.insert(0, '/home/claude/det14')
+exec(open('/home/claude/det14/ep14.py').read().split("if __name__ == '__main__':")[0])
+import mltext
+s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+c.save(); c.translate(W/2, 760); c.scale(1.45, 1.45); c.translate(-960, -720)
+off_world(c, 1.0, B[0], (), 1.0, 'cut', True, 0.0, None, (12, 20), 'cut')
+glow(c, 960, 640, 420, (1, 0.9, 0.5), 0.35)
+human(c, 1270, F + 110, SI*1.25, KUNJ, dict(face=-1, expr='scared', arm_l='up', arm_r='down'), 0.6)
+human(c, 990, F + 130, SI*1.2, SREE, dict(face=-1, expr='shock', arm_l='up'), 0.6)
+human(c, 560, F + 140, SI*1.25, ARJUN, dict(face=1, expr='shock', arm_l='hip', arm_r='point'), 0.6)
+c.restore()
+phone(c, 300, 760, 0.62, wa_screen(1.0, True))
+c.save(); c.translate(300, 760); glow(c, 0, 0, 260, (1, 0.9, 0.4), 0.25); c.restore()
+text(c, '?', 1700, 620, 220, '#ffd23f')
+c.rectangle(0, 0, W, 300); c.set_source_rgba(0, 0, 0, 1); c.fill()
+mltext.draw(c, 'ആരാണ് *ചോദ്യപേപ്പർ* മോഷ്ടിച്ചത്?', W/2, 150, 150, color=(1, 1, 1), stroke=None, hi=(1, 0.82, 0.25), max_w=1820, max_lines=1)
+s.write_to_png(OUT + '/thumb_full.png')
+from PIL import Image
+im = Image.open(OUT + '/thumb_full.png').convert('RGB').resize((1280, 720), Image.LANCZOS); im.save(OUT + '/KP_Who_Stole_the_Exam_Question_Paper_thumb.jpg', quality=92); im.resize((320, 180), Image.LANCZOS).save(OUT + '/thumb_small.png')
